@@ -65,10 +65,12 @@ Example stimulus from Stone, Nicenboim et al. (2023)
 
 </div>
 
-Download the folder `data` from the repository. This contains the raw
-EEG recordings in [BIDS](https://bids.neuroimaging.io/index.html)
-format, with each subject’s data in their own folder. Edit the paths
-below to match the directory you saved the data folder in.
+TODO: Automatise this section somehow Download subject 33’s data from
+the [Zenodo repository](https://zenodo.org/record/6992085). This
+contains the raw EEG recordings in
+[BIDS](https://bids.neuroimaging.io/index.html) format, with each
+subject’s data in their own folder. Edit the paths below to match the
+directory you saved the data folder in.
 
 `eeguana` can read file type from most EEG recording software. Today’s
 data was recorded in BrainVision, so has three files per participant:
@@ -334,20 +336,7 @@ dat$.events
 
 # or 
 
-events_tbl(dat)
-##         .id       .type .description     .initial       .final .channel
-##       <int>      <char>       <char> <sample_int> <sample_int>   <char>
-##    1:     1 New Segment                         1            1     <NA>
-##    2:     1    Stimulus         s111        64271        64271     <NA>
-##    3:     1    Stimulus         s130        66282        66282     <NA>
-##    4:     1    Stimulus         s131        67445        67445     <NA>
-##    5:     1    Stimulus          s60        69959        69959     <NA>
-##   ---                                                                  
-## 2080:     8    Stimulus         s133       203764       203764     <NA>
-## 2081:     8    Stimulus         s134       204608       204608     <NA>
-## 2082:     8    Stimulus         s122       204757       204757     <NA>
-## 2083:     8    Stimulus         s102       204780       204780     <NA>
-## 2084:     9 New Segment                         1            1     <NA>
+# events_tbl(dat)
 ```
 
 and the `.segments` table, where epoched segments are stored. Segments
@@ -375,18 +364,7 @@ dat$.segments
 
 # or
 
-segments_tbl(dat)
-##      .id .recording segment
-##    <int>      <num>   <int>
-## 1:     1         33       1
-## 2:     2         33       2
-## 3:     3         33       3
-## 4:     4         33       4
-## 5:     5         33       5
-## 6:     6         33       6
-## 7:     7         33       7
-## 8:     8         33       8
-## 9:     9         33       9
+# segments_tbl(dat)
 ```
 
 Other useful summary functions:
@@ -561,6 +539,9 @@ filter. `eeguana` also has options for high or low pass-only filters
 chapter on filtering.
 
 ``` r
+
+#| cache: TRUE
+
 dat_filt <- eeg_filt_band_pass(dat, -EOGH, -EOGV, .freq = c(.01, 30))
 ```
 
@@ -602,6 +583,9 @@ large amplitude blinks and marking these as artifacts may actually
 impede ICA.
 
 ``` r
+
+#| cache: TRUE
+
 dat_s <- eeg_segment(dat_filt, 
                         .description == "s131", 
                         .end = .description == "s132") |>
@@ -618,6 +602,9 @@ seed means you’ll get the same component IDs each time you run it. If
 the ICA fails, try a different seed.
 
 ``` r
+
+#| cache: TRUE
+
 set.seed(123)
 
 dat_ica <- dat_s |>
@@ -1095,7 +1082,7 @@ m1 <- lmer(.value ~ condition +
 summary(m1)
 ```
 
-# Exercises
+# Extension exercises
 
 1.  Try the above on a dataset with less clear eye artifacts:
     subject 10. How did you decide which component, if any, to remove?
