@@ -5,14 +5,16 @@ Kate Stone & Bruno Nicenboim
 
 # Getting started
 
-You need to have `eeguana`, `dplyr` and `ggplot2` installed. Information
-for installing `eeguana` can be found on the package website:
-<https://bruno.nicenboim.me/eeguana/>
+For this tutorial, you need to install `eeguana` via `devtools`.
+Instructions for installing `eeguana` can be found on the package
+website: <https://bruno.nicenboim.me/eeguana/>. The `tidyverse` packages
+`dplyr`, `ggplot2`, `readr`, and `stringr` are also needed. `curl` is
+used to download the raw EEG data from Zenodo.
 
-The `job` package is also handy as it allows you to run long code chunks
-in the background while you continue working in the console. `job` is on
+The `job` package is handy as it allows you to run long code chunks in
+the background while you continue working in the console. `job` is on
 CRAN so can be installed with `install.packages()`. `lme4` is also on
-CRAN and is used in the final stages of this script for plotting and
+CRAN and is used in the final stages of the tutorial for plotting and
 analysis.
 
 ``` r
@@ -22,19 +24,20 @@ analysis.
 library(dplyr)
 library(ggplot2)
 library(readr)
+library(stringr)
 library(eeguana)
 library(job)
 library(lme4)
 # library(kableExtra)
 library(knitr)
-library(stringr)
 ```
 
 ## Loading the data
 
 The data come from an experiment manipulating predictability (high/low
 cloze) and constraint (strong/weak constraint, as measured with entropy
-at the target word) (Stone et al. 2023). (**table1?**) gives an example
+at the target word) (Stone et al. 2023).
+<a href="#tbl-table1" class="quarto-xref">Table 1</a> gives an example
 stimulus quartet.
 
 <div id="tbl-table1">
@@ -43,21 +46,12 @@ Table 1
 
 <div class="cell-output-display">
 
-| condition | constraint | cloze | context                             | critical |
-|:---------:|:----------:|:-----:|:------------------------------------|:---------|
-|     a     |   strong   | high  | On Annett’s terrace shone in summer |          |
-
-too much sun in order to sit outside. Therefore she bought herself
-\|a.<sub>MASC</sub> large.<sub>MASC</sub> umbrella.<sub>MASC</sub> and …
-\| \| b \| strong \| low \|On Annett’s terrace shone in summer too much
-sun in order to sit outside. Therefore she bought herself
-\|a.<sub>MASC</sub> large.<sub>MASC</sub> hat.<sub>MASC</sub> and … \|
-\| c \| weak \| low \|Annett likes it really cozy when she finds some
-time for herself. Therefore she bought herself \|a.<sub>MASC</sub>
-large.<sub>MASC</sub> umbrella.<sub>MASC</sub> and … \| \| d \| weak \|
-low \|Annett likes it really cozy when she finds some time for herself.
-Therefore she bought herself \|a.<sub>MASC</sub> large.<sub>MASC</sub>
-hat.<sub>MASC</sub> and … \|
+| condition | constraint | cloze | context | critical |
+|:--:|:--:|:--:|:---|:---|
+| a | strong | high | On Annett’s terrace shone in summer too much sun in order to sit outside. Therefore she bought herself | a.<sub>MASC</sub> large.<sub>MASC</sub> umbrella.<sub>MASC</sub> and … |
+| b | strong | low | On Annett’s terrace shone in summer too much sun in order to sit outside. Therefore she bought herself | a.<sub>MASC</sub> large.<sub>MASC</sub> hat.<sub>MASC</sub> and … |
+| c | weak | low | Annett likes it really cozy when she finds some time for herself. Therefore she bought herself | a.<sub>MASC</sub> large.<sub>MASC</sub> umbrella.<sub>MASC</sub> and … |
+| d | weak | low | Annett likes it really cozy when she finds some time for herself. Therefore she bought herself | a.<sub>MASC</sub> large.<sub>MASC</sub> hat.<sub>MASC</sub> and … |
 
 Example stimulus from Stone, Nicenboim et al. (2023)
 
@@ -65,17 +59,36 @@ Example stimulus from Stone, Nicenboim et al. (2023)
 
 </div>
 
-TODO: Automatise this section somehow Download subject 33’s data from
-the [Zenodo repository](https://zenodo.org/record/6992085). This
-contains the raw EEG recordings in
-[BIDS](https://bids.neuroimaging.io/index.html) format, with each
-subject’s data in their own folder. Edit the paths below to match the
-directory you saved the data folder in.
+Download subject 33’s data from the [Zenodo
+repository](https://zenodo.org/record/6992085). Why 33? They have nice,
+clearly identifiable noise artifacts, unlike many EEG participants :)
+The following code saves the raw EEG recordings in
+[BIDS](https://bids.neuroimaging.io/index.html) format, where each
+subject’s data is in its own directory. Edit the paths below and make
+directories as per your needs:
 
-`eeguana` can read file type from most EEG recording software. Today’s
+``` r
+
+#| eval: FALSE
+
+rawdata <- c("https://zenodo.org/records/6992085/files/33.eeg?download=1",
+             "https://zenodo.org/records/6992085/files/33.vhdr?download=1",
+             "https://zenodo.org/records/6992085/files/33.vmrk?download=1")
+
+for(r in rawdata){
+  
+  curl::curl_download(
+    r,
+    paste0("data/eeg/sub-33/", sub("\\?.*$", "", basename(r)))
+  )
+
+}
+```
+
+`eeguana` can read file types from most EEG recording software. Today’s
 data was recorded in BrainVision, so has three files per participant:
-`1.vhdr`,`1.vmrk`, and `1.eeg`. The header file (`1.vhdr`) contains the
-metadata and links to the other two files, the marker file (`.vmrk`)
+`33.vhdr`,`33.vmrk`, and `33.eeg`. The header file (`33.vhdr`) contains
+the metadata and links to the other two files, the marker file (`.vmrk`)
 contains the triggers and other events in the samples, and the EEG file
 (`.eeg`) contains the signals at every sample for every channel
 recorded. Loading the header file (`.vhdr`) will therefore automatically
@@ -93,233 +106,16 @@ filename <- paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], ".vhdr")
 dat <- read_vhdr(filename, .recording = subjects[1])
 ```
 
-An `eeguana` data object, called an `eeg_lst`, has three tables; the
-`.signal` table, where the EEG amplitudes for each electrodes are
-stored:
+An `eeguana` data object, called an `eeg_lst`, has three tables. The
+first is the `.signal` table, where the EEG amplitudes for each
+electrodes are stored. There shouldn’t be any need (and it is strongly
+discouraged) to edit the `.signal` table. The `.events` table stores
+triggers and markers from the recording software. It is useful to see,
+but is also not usually edited manually:
 
 ``` r
 
-dat$.signal
-##            .id      .sample           Fp1           Fpz           Fp2
-##          <int> <sample_int> <channel_dbl> <channel_dbl> <channel_dbl>
-##       1:     1            1     -12836.18     -18655.20     -6999.620
-##       2:     1            2     -12826.84     -18649.28     -6994.471
-##       3:     1            3     -12840.80     -18664.29     -7005.101
-##       4:     1            4     -12866.55     -18695.15     -7034.138
-##       5:     1            5     -12880.74     -18714.31     -7055.931
-##      ---                                                             
-## 2836926:     9        74276     -12213.87     -14646.84     -5034.428
-## 2836927:     9        74277     -12226.50     -14661.00     -5048.184
-## 2836928:     9        74278     -12234.46     -14669.15     -5056.147
-## 2836929:     9        74279     -12238.27     -14674.06     -5059.365
-## 2836930:     9        74280     -12232.59     -14666.94     -5054.253
-##                     F7            F3            Fz            F4            F8
-##          <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl>
-##       1:     -14452.79     -14051.32     -7635.767     -6874.017     -1090.067
-##       2:     -14437.02     -14045.69     -7630.968     -6868.316     -1083.833
-##       3:     -14443.32     -14056.18     -7646.893     -6880.085     -1090.361
-##       4:     -14460.28     -14076.55     -7673.559     -6901.418     -1109.671
-##       5:     -14466.99     -14087.66     -7690.551     -6913.224     -1118.792
-##      ---                                                                      
-## 2836926:     -15573.76     -20399.97    -11581.306    -12420.735      1215.119
-## 2836927:     -15578.56     -20412.92    -11599.787    -12433.773      1208.425
-## 2836928:     -15581.04     -20419.71    -11610.986    -12442.767      1201.621
-## 2836929:     -15585.82     -20422.21    -11614.389    -12448.081      1200.021
-## 2836930:     -15587.79     -20417.22    -11605.213    -12442.473      1199.469
-##                    FC5           FC1           FC2           FC6            M1
-##          <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl>
-##       1:     -11688.26     -9357.071     -6353.451     -2131.254             0
-##       2:     -11679.03     -9350.653     -6347.566     -2126.215             0
-##       3:     -11684.05     -9358.781     -6355.878     -2130.684             0
-##       4:     -11700.75     -9375.131     -6373.533     -2146.242             0
-##       5:     -11707.85     -9385.632     -6383.445     -2154.812             0
-##      ---                                                                      
-## 2836926:     -20527.93    -20396.146    -12552.426     -3182.077             0
-## 2836927:     -20535.03    -20407.732    -12565.428     -3191.897             0
-## 2836928:     -20538.67    -20412.789    -12572.195     -3198.996             0
-## 2836929:     -20540.51    -20416.340    -12576.333     -3201.570             0
-## 2836930:     -20539.26    -20412.479    -12573.316     -3200.007             0
-##                     T7            C3            Cz            C4            T8
-##          <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl>
-##       1:     -4853.176     -7186.132     -6705.398     -5291.337     -372.9860
-##       2:     -4852.128     -7178.739     -6699.698     -5284.551     -365.6300
-##       3:     -4854.684     -7184.643     -6704.829     -5288.449     -366.4759
-##       4:     -4865.461     -7197.368     -6719.504     -5304.449     -382.2362
-##       5:     -4866.527     -7202.444     -6725.425     -5312.081     -396.4700
-##      ---                                                                      
-## 2836926:     -7284.702    -21227.100    -16523.820    -15570.722     -735.8759
-## 2836927:     -7290.127    -21235.355    -16532.445    -15579.218     -744.2249
-## 2836928:     -7291.948    -21237.895    -16537.611    -15584.496     -748.0684
-## 2836929:     -7294.504    -21238.262    -16538.789    -15587.953     -752.6292
-## 2836930:     -7293.603    -21234.088    -16536.105    -15586.353     -753.2544
-##                     M2           CP5           CP1           CP2           CP6
-##          <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl>
-##       1:     -554.8447     -9831.294     -5062.804     -6033.428     -10708.18
-##       2:     -548.4266     -9825.152     -5057.839     -6028.500     -10705.09
-##       3:     -547.8013     -9826.642     -5059.972     -6031.000     -10705.94
-##       4:     -552.4540     -9841.703     -5074.003     -6043.837     -10716.87
-##       5:     -555.0286     -9843.523     -5079.152     -6048.379     -10726.32
-##      ---                                                                      
-## 2836926:      447.8517    -16431.961     -9595.112     -8707.794     -19321.79
-## 2836927:      443.1439    -16437.811     -9604.913     -8715.021     -19326.97
-## 2836928:      442.7025    -16438.986     -9607.028     -8718.203     -19330.67
-## 2836929:      439.8152    -16440.127     -9608.003     -8721.017     -19334.00
-## 2836930:      436.1005    -16435.787     -9605.115     -8718.442     -19331.26
-##                     P7            P3            Pz            P4            P8
-##          <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl>
-##       1:     -29323.39     -13167.88     -13464.31     -7784.910     -9207.983
-##       2:     -29319.10     -13162.68     -13459.90     -7780.864     -9203.312
-##       3:     -29319.01     -13164.43     -13461.88     -7783.844     -9203.147
-##       4:     -29332.80     -13179.25     -13474.19     -7794.877     -9208.738
-##       5:     -29332.25     -13181.97     -13477.48     -7800.174     -9213.795
-##      ---                                                                      
-## 2836926:     -26248.03     -19221.52     -20573.78    -12731.600    -16714.947
-## 2836927:     -26257.04     -19228.33     -20581.26    -12738.367    -16720.684
-## 2836928:     -26253.12     -19229.14     -20584.11    -12741.861    -16724.473
-## 2836929:     -26254.80     -19229.95     -20586.01    -12744.619    -16726.643
-## 2836930:     -26253.53     -19224.94     -20582.47    -12740.611    -16724.088
-##                    POz            O1            Oz            O2          EOGH
-##          <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl>
-##       1:     -3606.666     -13423.87     -15097.18     -13907.35    -16256.761
-##       2:     -3603.024     -13421.26     -15093.15     -13905.78    -16242.232
-##       3:     -3605.838     -13419.04     -15091.61     -13903.01    -16244.530
-##       4:     -3619.869     -13433.75     -15107.05     -13919.08    -16236.752
-##       5:     -3623.363     -13435.53     -15108.93     -13921.97    -16221.525
-##      ---                                                                      
-## 2836926:     -5548.208     -19422.62     -19763.70     -19685.87     -9203.129
-## 2836927:     -5555.987     -19427.88     -19770.96     -19691.90     -9216.131
-## 2836928:     -5558.396     -19427.73     -19770.98     -19691.85     -9218.245
-## 2836929:     -5559.315     -19429.66     -19773.28     -19694.48     -9220.011
-## 2836930:     -5557.017     -19428.36     -19772.36     -19692.90     -9210.963
-##                   EOGV
-##          <channel_dbl>
-##       1:     -3353.674
-##       2:     -3338.392
-##       3:     -3360.589
-##       4:     -3447.426
-##       5:     -3486.064
-##      ---              
-## 2836926:    -12014.316
-## 2836927:    -12032.265
-## 2836928:    -12043.630
-## 2836929:    -12045.396
-## 2836930:    -12042.986
-
-# or 
-
-signal_tbl(dat)
-##            .id      .sample           Fp1           Fpz           Fp2
-##          <int> <sample_int> <channel_dbl> <channel_dbl> <channel_dbl>
-##       1:     1            1     -12836.18     -18655.20     -6999.620
-##       2:     1            2     -12826.84     -18649.28     -6994.471
-##       3:     1            3     -12840.80     -18664.29     -7005.101
-##       4:     1            4     -12866.55     -18695.15     -7034.138
-##       5:     1            5     -12880.74     -18714.31     -7055.931
-##      ---                                                             
-## 2836926:     9        74276     -12213.87     -14646.84     -5034.428
-## 2836927:     9        74277     -12226.50     -14661.00     -5048.184
-## 2836928:     9        74278     -12234.46     -14669.15     -5056.147
-## 2836929:     9        74279     -12238.27     -14674.06     -5059.365
-## 2836930:     9        74280     -12232.59     -14666.94     -5054.253
-##                     F7            F3            Fz            F4            F8
-##          <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl>
-##       1:     -14452.79     -14051.32     -7635.767     -6874.017     -1090.067
-##       2:     -14437.02     -14045.69     -7630.968     -6868.316     -1083.833
-##       3:     -14443.32     -14056.18     -7646.893     -6880.085     -1090.361
-##       4:     -14460.28     -14076.55     -7673.559     -6901.418     -1109.671
-##       5:     -14466.99     -14087.66     -7690.551     -6913.224     -1118.792
-##      ---                                                                      
-## 2836926:     -15573.76     -20399.97    -11581.306    -12420.735      1215.119
-## 2836927:     -15578.56     -20412.92    -11599.787    -12433.773      1208.425
-## 2836928:     -15581.04     -20419.71    -11610.986    -12442.767      1201.621
-## 2836929:     -15585.82     -20422.21    -11614.389    -12448.081      1200.021
-## 2836930:     -15587.79     -20417.22    -11605.213    -12442.473      1199.469
-##                    FC5           FC1           FC2           FC6            M1
-##          <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl>
-##       1:     -11688.26     -9357.071     -6353.451     -2131.254             0
-##       2:     -11679.03     -9350.653     -6347.566     -2126.215             0
-##       3:     -11684.05     -9358.781     -6355.878     -2130.684             0
-##       4:     -11700.75     -9375.131     -6373.533     -2146.242             0
-##       5:     -11707.85     -9385.632     -6383.445     -2154.812             0
-##      ---                                                                      
-## 2836926:     -20527.93    -20396.146    -12552.426     -3182.077             0
-## 2836927:     -20535.03    -20407.732    -12565.428     -3191.897             0
-## 2836928:     -20538.67    -20412.789    -12572.195     -3198.996             0
-## 2836929:     -20540.51    -20416.340    -12576.333     -3201.570             0
-## 2836930:     -20539.26    -20412.479    -12573.316     -3200.007             0
-##                     T7            C3            Cz            C4            T8
-##          <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl>
-##       1:     -4853.176     -7186.132     -6705.398     -5291.337     -372.9860
-##       2:     -4852.128     -7178.739     -6699.698     -5284.551     -365.6300
-##       3:     -4854.684     -7184.643     -6704.829     -5288.449     -366.4759
-##       4:     -4865.461     -7197.368     -6719.504     -5304.449     -382.2362
-##       5:     -4866.527     -7202.444     -6725.425     -5312.081     -396.4700
-##      ---                                                                      
-## 2836926:     -7284.702    -21227.100    -16523.820    -15570.722     -735.8759
-## 2836927:     -7290.127    -21235.355    -16532.445    -15579.218     -744.2249
-## 2836928:     -7291.948    -21237.895    -16537.611    -15584.496     -748.0684
-## 2836929:     -7294.504    -21238.262    -16538.789    -15587.953     -752.6292
-## 2836930:     -7293.603    -21234.088    -16536.105    -15586.353     -753.2544
-##                     M2           CP5           CP1           CP2           CP6
-##          <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl>
-##       1:     -554.8447     -9831.294     -5062.804     -6033.428     -10708.18
-##       2:     -548.4266     -9825.152     -5057.839     -6028.500     -10705.09
-##       3:     -547.8013     -9826.642     -5059.972     -6031.000     -10705.94
-##       4:     -552.4540     -9841.703     -5074.003     -6043.837     -10716.87
-##       5:     -555.0286     -9843.523     -5079.152     -6048.379     -10726.32
-##      ---                                                                      
-## 2836926:      447.8517    -16431.961     -9595.112     -8707.794     -19321.79
-## 2836927:      443.1439    -16437.811     -9604.913     -8715.021     -19326.97
-## 2836928:      442.7025    -16438.986     -9607.028     -8718.203     -19330.67
-## 2836929:      439.8152    -16440.127     -9608.003     -8721.017     -19334.00
-## 2836930:      436.1005    -16435.787     -9605.115     -8718.442     -19331.26
-##                     P7            P3            Pz            P4            P8
-##          <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl>
-##       1:     -29323.39     -13167.88     -13464.31     -7784.910     -9207.983
-##       2:     -29319.10     -13162.68     -13459.90     -7780.864     -9203.312
-##       3:     -29319.01     -13164.43     -13461.88     -7783.844     -9203.147
-##       4:     -29332.80     -13179.25     -13474.19     -7794.877     -9208.738
-##       5:     -29332.25     -13181.97     -13477.48     -7800.174     -9213.795
-##      ---                                                                      
-## 2836926:     -26248.03     -19221.52     -20573.78    -12731.600    -16714.947
-## 2836927:     -26257.04     -19228.33     -20581.26    -12738.367    -16720.684
-## 2836928:     -26253.12     -19229.14     -20584.11    -12741.861    -16724.473
-## 2836929:     -26254.80     -19229.95     -20586.01    -12744.619    -16726.643
-## 2836930:     -26253.53     -19224.94     -20582.47    -12740.611    -16724.088
-##                    POz            O1            Oz            O2          EOGH
-##          <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl>
-##       1:     -3606.666     -13423.87     -15097.18     -13907.35    -16256.761
-##       2:     -3603.024     -13421.26     -15093.15     -13905.78    -16242.232
-##       3:     -3605.838     -13419.04     -15091.61     -13903.01    -16244.530
-##       4:     -3619.869     -13433.75     -15107.05     -13919.08    -16236.752
-##       5:     -3623.363     -13435.53     -15108.93     -13921.97    -16221.525
-##      ---                                                                      
-## 2836926:     -5548.208     -19422.62     -19763.70     -19685.87     -9203.129
-## 2836927:     -5555.987     -19427.88     -19770.96     -19691.90     -9216.131
-## 2836928:     -5558.396     -19427.73     -19770.98     -19691.85     -9218.245
-## 2836929:     -5559.315     -19429.66     -19773.28     -19694.48     -9220.011
-## 2836930:     -5557.017     -19428.36     -19772.36     -19692.90     -9210.963
-##                   EOGV
-##          <channel_dbl>
-##       1:     -3353.674
-##       2:     -3338.392
-##       3:     -3360.589
-##       4:     -3447.426
-##       5:     -3486.064
-##      ---              
-## 2836926:    -12014.316
-## 2836927:    -12032.265
-## 2836928:    -12043.630
-## 2836929:    -12045.396
-## 2836930:    -12042.986
-```
-
-the `.events` table, where triggers and markers from the recording
-software are stored:
-
-``` r
-
-dat$.events 
+events_tbl(dat)
 ##         .id       .type .description     .initial       .final .channel
 ##       <int>      <char>       <char> <sample_int> <sample_int>   <char>
 ##    1:     1 New Segment                         1            1     <NA>
@@ -333,23 +129,20 @@ dat$.events
 ## 2082:     8    Stimulus         s122       204757       204757     <NA>
 ## 2083:     8    Stimulus         s102       204780       204780     <NA>
 ## 2084:     9 New Segment                         1            1     <NA>
-
-# or 
-
-# events_tbl(dat)
 ```
 
-and the `.segments` table, where epoched segments are stored. Segments
-will start/end anywhere a boundary is marked in the data, either during
-the recording process (e.g., the recording was paused to check some
-electrodes), or during preprocessing (e.g., you might be working with a
-dataset that has already had breaks or non-relevant conditions/blocks
-removed). Any epoching you do during processing will also be reflected
-in the `.segments` table:
+Finally, the `.segments` table is where epoched segments are stored.
+Segments will start/end anywhere a boundary is marked in the data,
+either during the recording process (e.g., the recording was paused to
+check some electrodes), or during preprocessing (e.g., you might be
+working with a dataset that has already had breaks or non-relevant
+conditions/blocks removed). Any epoching you do during processing will
+also be reflected in the `.segments` table and any new variables you
+create will be stored here:
 
 ``` r
 
-dat$.segments
+segments_tbl(dat)
 ##      .id .recording segment
 ##    <int>      <num>   <int>
 ## 1:     1         33       1
@@ -361,10 +154,6 @@ dat$.segments
 ## 7:     7         33       7
 ## 8:     8         33       8
 ## 9:     9         33       9
-
-# or
-
-# segments_tbl(dat)
 ```
 
 Other useful summary functions:
@@ -432,11 +221,14 @@ channel_names(dat)
 
 ## Viewing the recording
 
-Always a good idea to look at the data:
+It is always a good idea to look at the data. You can do this via manual
+inspection in the data viewer, which opens a separate browser window:
 
 ``` r
 eeg_browse(dat)
 ```
+
+<img src="eeg_browse.png" style="height:80.0%" />
 
 # Pre-processing
 
@@ -445,9 +237,10 @@ eeg_browse(dat)
 Some intervals may be marked as “bad” by BrainVision because someone did
 some pre-processing before you, so you can remove them from the data.
 
-Note that `eeguana` has wrappers for many dplyr commands for the EEG
-data. These commands always return an entire `eeg_lst` object so that
-they can be piped using `magrittr`’s pipe, `|>`.
+Note that `eeguana` has uses the style of `dplyr` commands like `mutate`
+and `summarise` for the EEG data (`eeg_mutate` and `eeg_summarise`).
+These commands always return an entire `eeg_lst` object so that they can
+be piped using `magrittr`’s pipe, `|>`.
 
 ``` r
 
@@ -535,7 +328,7 @@ create artifacts at the edges of a segment. The default is a finite
 impulse response (FIR) filter, but you can change it to various methods
 of infinite impulse response (IIR) filtering, including the Butterworth
 filter. `eeguana` also has options for high or low pass-only filters
-(`eeg_filt_low_pass`, `eeg_filt_high_pass`). Luck (2005) has a thorough
+(`eeg_filt_low_pass`, `eeg_filt_high_pass`). (Luck 2005) has a thorough
 chapter on filtering.
 
 ``` r
@@ -615,7 +408,6 @@ dat_ica <- dat_s |>
 We can manually inspect the ICA components:
 
 ``` r
-
 dat_ica |> plot_components()
 ```
 
@@ -1093,6 +885,13 @@ summary(m1)
 #### References
 
 <div id="refs" class="references csl-bib-body hanging-indent">
+
+<div id="ref-luck2005a" class="csl-entry">
+
+Luck, Steven J. 2005. *An Introduction to the Event-Related Potential
+Technique*. MIT Press.
+
+</div>
 
 <div id="ref-stoneUnderstandingEffectsConstraint2023" class="csl-entry">
 
