@@ -18,25 +18,21 @@ CRAN and is used in the final stages of the tutorial for plotting and
 analysis.
 
 ``` r
-# devtools::install_github("bnicenboim/eeguana")
-# devtools::install_github("bnicenboim/eeguana@experimental-fast")
 
 library(dplyr)
 library(ggplot2)
 library(readr)
 library(stringr)
+library(curl)
 library(eeguana)
 library(job)
 library(lme4)
-# library(kableExtra)
 library(knitr)
 ```
 
-## Loading the data
-
-The data come from an experiment manipulating predictability (high/low
-cloze) and constraint (strong/weak constraint, as measured with entropy
-at the target word) (Stone et al. 2023).
+The data used in the tutorial come from an experiment manipulating
+predictability (high/low cloze) and constraint (strong/weak, as measured
+with entropy) of a target word (Stone et al. 2023).
 <a href="#tbl-table1" class="quarto-xref">Table 1</a> gives an example
 stimulus quartet.
 
@@ -48,21 +44,24 @@ Table 1
 
 | condition | constraint | cloze | context | critical |
 |:--:|:--:|:--:|:---|:---|
-| a | strong | high | On Annett’s terrace shone in summer too much sun in order to sit outside. Therefore she bought herself | a.<sub>MASC</sub> large.<sub>MASC</sub> umbrella.<sub>MASC</sub> and … |
-| b | strong | low | On Annett’s terrace shone in summer too much sun in order to sit outside. Therefore she bought herself | a.<sub>MASC</sub> large.<sub>MASC</sub> hat.<sub>MASC</sub> and … |
-| c | weak | low | Annett likes it really cozy when she finds some time for herself. Therefore she bought herself | a.<sub>MASC</sub> large.<sub>MASC</sub> umbrella.<sub>MASC</sub> and … |
-| d | weak | low | Annett likes it really cozy when she finds some time for herself. Therefore she bought herself | a.<sub>MASC</sub> large.<sub>MASC</sub> hat.<sub>MASC</sub> and … |
+| a | strong | high | On Annett’s terrace shone in summer too much sun in order to sit outside. Therefore she bought herself | a.<sub>MASC</sub> large.<sub>MASC</sub> <b>umbrella</b>.<sub>MASC</sub> and … |
+| b | strong | low | On Annett’s terrace shone in summer too much sun in order to sit outside. Therefore she bought herself | a.<sub>MASC</sub> large.<sub>MASC</sub> <b>hat</b>.<sub>MASC</sub> and … |
+| c | weak | low | Annett likes it really cozy when she finds some time for herself. Therefore she bought herself | a.<sub>MASC</sub> large.<sub>MASC</sub> <b>umbrella</b>.<sub>MASC</sub> and … |
+| d | weak | low | Annett likes it really cozy when she finds some time for herself. Therefore she bought herself | a.<sub>MASC</sub> large.<sub>MASC</sub> <b>hat</b>.<sub>MASC</sub> and … |
 
-Example stimulus from Stone, Nicenboim et al. (2023)
+Example stimulus from Stone, Nicenboim et al. (2023). The target word is
+bolded.
 
 </div>
 
 </div>
+
+## Loading the data
 
 Download subject 33’s data from the [Zenodo
 repository](https://zenodo.org/record/6992085). Why 33? They have nice,
-clearly identifiable noise artifacts, unlike many EEG participants :)
-The following code saves the raw EEG recordings in
+clearly identifiable noise artifacts, unlike many EEG participants. The
+following code saves the raw EEG recordings in
 [BIDS](https://bids.neuroimaging.io/index.html) format, where each
 subject’s data is in its own directory. Edit the paths below and make
 directories as per your needs:
@@ -111,11 +110,66 @@ first is the `.signal` table, where the EEG amplitudes for each
 electrodes are stored. There shouldn’t be any need (and it is strongly
 discouraged) to edit the `.signal` table. The `.events` table stores
 triggers and markers from the recording software. It is useful to see,
-but is also not usually edited manually:
+but is also not usually edited manually.
+
+Finally, the `.segments` table is where epoched segments are stored.
+Segments will start/end anywhere a boundary is marked in the data,
+either during the recording process (e.g., the recording was paused to
+check some electrodes), or during preprocessing (e.g., you might be
+working with a dataset that has already had breaks or non-relevant
+conditions/blocks removed). Any epoching you do during processing will
+also be reflected in the `.segments` table and any new variables you
+create will be stored here:
 
 ``` r
 
-events_tbl(dat)
+dat
+## # EEG data:
+## 
+## # Signal table:
+##            .id      .sample           Fp1           Fpz           Fp2
+##          <int> <sample_int> <channel_dbl> <channel_dbl> <channel_dbl>
+##       1:     1            1     -12836.18     -18655.20     -6999.620
+##       2:     1            2     -12826.84     -18649.28     -6994.471
+##       3:     1            3     -12840.80     -18664.29     -7005.101
+##       4:     1            4     -12866.55     -18695.15     -7034.138
+##       5:     1            5     -12880.74     -18714.31     -7055.931
+##      ---                                                             
+## 2836926:     9        74276     -12213.87     -14646.84     -5034.428
+## 2836927:     9        74277     -12226.50     -14661.00     -5048.184
+## 2836928:     9        74278     -12234.46     -14669.15     -5056.147
+## 2836929:     9        74279     -12238.27     -14674.06     -5059.365
+## 2836930:     9        74280     -12232.59     -14666.94     -5054.253
+##                     F7            F3            Fz            F4            F8
+##          <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl> <channel_dbl>
+##       1:     -14452.79     -14051.32     -7635.767     -6874.017     -1090.067
+##       2:     -14437.02     -14045.69     -7630.968     -6868.316     -1083.833
+##       3:     -14443.32     -14056.18     -7646.893     -6880.085     -1090.361
+##       4:     -14460.28     -14076.55     -7673.559     -6901.418     -1109.671
+##       5:     -14466.99     -14087.66     -7690.551     -6913.224     -1118.792
+##      ---                                                                      
+## 2836926:     -15573.76     -20399.97    -11581.306    -12420.735      1215.119
+## 2836927:     -15578.56     -20412.92    -11599.787    -12433.773      1208.425
+## 2836928:     -15581.04     -20419.71    -11610.986    -12442.767      1201.621
+## 2836929:     -15585.82     -20422.21    -11614.389    -12448.081      1200.021
+## 2836930:     -15587.79     -20417.22    -11605.213    -12442.473      1199.469
+##                    FC5           FC1
+##          <channel_dbl> <channel_dbl>
+##       1:     -11688.26     -9357.071
+##       2:     -11679.03     -9350.653
+##       3:     -11684.05     -9358.781
+##       4:     -11700.75     -9375.131
+##       5:     -11707.85     -9385.632
+##      ---                            
+## 2836926:     -20527.93    -20396.146
+## 2836927:     -20535.03    -20407.732
+## 2836928:     -20538.67    -20412.789
+## 2836929:     -20540.51    -20416.340
+## 2836930:     -20539.26    -20412.479
+## # ... and 24 more channels: FC2, FC6, M1, T7, C3, Cz, C4, T8, M2, CP5, CP1, CP2, CP6, P7, P3, Pz, P4, P8, POz, O1, Oz, O2, EOGH, EOGV
+## # Use print(.max_channels = ...) or options(eeguana.print_max_channels = ...) to see more.
+## 
+## # Events table:
 ##         .id       .type .description     .initial       .final .channel
 ##       <int>      <char>       <char> <sample_int> <sample_int>   <char>
 ##    1:     1 New Segment                         1            1     <NA>
@@ -129,20 +183,8 @@ events_tbl(dat)
 ## 2082:     8    Stimulus         s122       204757       204757     <NA>
 ## 2083:     8    Stimulus         s102       204780       204780     <NA>
 ## 2084:     9 New Segment                         1            1     <NA>
-```
-
-Finally, the `.segments` table is where epoched segments are stored.
-Segments will start/end anywhere a boundary is marked in the data,
-either during the recording process (e.g., the recording was paused to
-check some electrodes), or during preprocessing (e.g., you might be
-working with a dataset that has already had breaks or non-relevant
-conditions/blocks removed). Any epoching you do during processing will
-also be reflected in the `.segments` table and any new variables you
-create will be stored here:
-
-``` r
-
-segments_tbl(dat)
+## 
+## # Segments table:
 ##      .id .recording segment
 ##    <int>      <num>   <int>
 ## 1:     1         33       1
@@ -224,18 +266,20 @@ channel_names(dat)
 It is always a good idea to look at the data. You can do this via manual
 inspection in the data viewer, which opens a separate browser window:
 
+TODO: crop the top off
+
 ``` r
 eeg_browse(dat)
 ```
 
-<img src="eeg_browse.png" style="height:80.0%" />
+<img src="eeg_browse.png" style="height:60.0%" />
 
 # Pre-processing
 
 ## Using any existing pre-processing
 
-Some intervals may be marked as “bad” by BrainVision because someone did
-some pre-processing before you, so you can remove them from the data.
+Some intervals may be marked as “bad” because someone did some
+pre-processing before you, so you can remove them from the data.
 
 Note that `eeguana` has uses the style of `dplyr` commands like `mutate`
 and `summarise` for the EEG data (`eeg_mutate` and `eeg_summarise`).
@@ -250,8 +294,8 @@ dat <- dat |> eeg_events_to_NA(.type == "Bad Interval") # or whatever the interv
 ## Downsampling
 
 To increase computational speed, EEG data is commonly downsampled from
-its original recording rate. Or there may be discrepancies in the
-original recording rate that need to be fixed (e.g., the EEG was
+its original recording rate. Alternatively, there may be discrepancies
+in the original recording rate that need to be fixed (e.g., the EEG was
 accidentally recorded using a different experiment’s parameters). This
 step could be skipped, however, if compute is not an issue.
 
@@ -275,7 +319,7 @@ component of the `.signal` table:
 
 ``` r
 
-# there are no actual channels LO2 and IO2, this is just an example:
+# there are no channels LO2 and IO2, this is just an example:
 channels_tbl(dat) <- mutate(channels_tbl(dat),
                             .channel = replace(.channel, 
                                                .channel=="LO2", "EOGH"),
@@ -291,7 +335,7 @@ channel_names(dat)
 
 It is sometimes the case that the recording software doesn’t include the
 online reference channel, to which all other channels were referenced
-during recording. But you might need it - for example, in our data, the
+during recording. But you might need it: for example, in our data, the
 right mastoid was used as the online reference, but later we want to
 compute a new, offline reference which is the average of the right and
 left mastoids. So we can add a channel of zeros for the online reference
@@ -299,7 +343,7 @@ here:
 
 ``` r
 
-dat <- dat %>% eeg_mutate(M2 = channel_dbl(0))
+dat <- dat |> eeg_mutate(M2 = channel_dbl(0))
 ```
 
 ## Add channel positions
@@ -315,21 +359,21 @@ The data frame can then be added to the channel table as below.
 
 ``` r
 
-channels_tbl(dat) <- select(channels_tbl(dat), .channel) %>%
+channels_tbl(dat) <- select(channels_tbl(dat), .channel) |>
   left_join(layout_32_1020)
 ```
 
 ## Filtering
 
 For word or sentence processing experiments, a common band pass filter
-is 0.1 to 30 Hz. We apply it here to all channels except the eye
-channels. We don’t segment yet, because discontinuities in the signal
-create artifacts at the edges of a segment. The default is a finite
-impulse response (FIR) filter, but you can change it to various methods
-of infinite impulse response (IIR) filtering, including the Butterworth
-filter. `eeguana` also has options for high or low pass-only filters
-(`eeg_filt_low_pass`, `eeg_filt_high_pass`). (Luck 2005) has a thorough
-chapter on filtering.
+is 0.1 to 30 Hz (**Luck2005a?**). We apply it here to all channels
+except the eye channels. We don’t segment yet, because discontinuities
+in the signal create artifacts at the edges of a segment. The default is
+a finite impulse response (FIR) filter, but you can change it to various
+methods of infinite impulse response (IIR) filtering, including the
+Butterworth filter. `eeguana` also has options for high or low pass-only
+filters (`eeg_filt_low_pass`, `eeg_filt_high_pass`). (Luck 2005) has a
+thorough chapter (Ch. 5) on filtering.
 
 ``` r
 
@@ -348,26 +392,28 @@ eeg_browse(dat_filt)
 
 It is typical to compute a new, average reference for the offline data,
 because the online reference is often only a single electrode, which can
-bias the data depending on its location. Here we reference to the
-average of the left and right mastoid electrodes:
+bias the data depending on its location. Here we use the typical
+reference of the average of the left and right mastoid electrodes:
 
 ``` r
 
-dat_filt <- dat_filt %>%
+dat_filt <- dat_filt |>
   eeg_rereference(-EOGH, -EOGV, .ref = c("M1", "M2"))
 ```
 
 ## Removing eye artifacts with independent component analysis (ICA)
 
-We want to apply ICA to as much data as possible, but to
-“representative” data, i.e., to reading during the experiment rather
-than reading the instructions or taking a break. For the same reason, we
-want to the ignore artifacts that we are sure do not represent brain
-activity due to extreme amplitudes.
+There are various ways to remove or correct eye-blink and -movement
+artifact from EEG data; here we use ICA (Hyvärinen and Oja 2000). We
+want to apply ICA to as much data as possible, but to “representative”
+data, i.e., to reading of the experimental stimuli rather than reading
+of the instructions or taking a break. For the same reason, we want to
+the ignore artifacts that we are sure do not represent brain activity
+because they have extreme amplitudes.
 
 First we cut the data into segments that reflect whole sentences using
-`eeg_segment()`. We use the sentence beginning `s131` and end `s132`
-triggers, meaning that every else is excluded.
+`eeg_segment()`. We use the experimental sentence beginning `s131` and
+end `s132` triggers, meaning that every else is excluded.
 
 Optional: Mark large artifacts with `eeg_artif_minmax()`: the definition
 of a large artifact here is a differences of 200 microvolts between
@@ -405,7 +451,10 @@ dat_ica <- dat_s |>
           .ignore = .type == "artifact")
 ```
 
-We can manually inspect the ICA components:
+We can manually inspect the ICA components with the code below. Steven
+J. Luck’s lab has a [good
+guide](https://labeling.ucsd.edu/tutorial/labels) to manually
+identifying different components.
 
 ``` r
 dat_ica |> plot_components()
@@ -413,84 +462,34 @@ dat_ica |> plot_components()
 
 ![](README_files/figure-commonmark/plot_ica-1.png)
 
-and look at the correlation with the eye channels:
+We can also look at the correlation with the eye channels. Note that
+there are values for both the vertical (EOGV) and horizontal (EOGH)
+electrodes, placed under and to the right of the right eye,
+respectively:
 
 ``` r
 
-eeg_ica_summary_tbl(dat_ica)
-##     .recording    EOG   .ICA           cor          var
-##          <num> <char> <char>         <num>        <num>
-##  1:         33   EOGH   ICA3 -0.0305647831  0.413386526
-##  2:         33   EOGV   ICA3  0.0009800926  0.413386526
-##  3:         33   EOGV   ICA4 -0.0107957553  0.052645053
-##  4:         33   EOGH   ICA4  0.0016088465  0.052645053
-##  5:         33   EOGH  ICA13  0.0463245646  0.039580368
-##  6:         33   EOGV  ICA13 -0.0199493848  0.039580368
-##  7:         33   EOGV  ICA20  0.0565270376  0.031585044
-##  8:         33   EOGH  ICA20 -0.0068990262  0.031585044
-##  9:         33   EOGH  ICA24  0.0337267277  0.022074582
-## 10:         33   EOGV  ICA24 -0.0191450629  0.022074582
-## 11:         33   EOGH  ICA25 -0.0664990314  0.020688529
-## 12:         33   EOGV  ICA25  0.0250307476  0.020688529
-## 13:         33   EOGV   ICA8  0.2166393012  0.019160881
-## 14:         33   EOGH   ICA8 -0.1199707558  0.019160881
-## 15:         33   EOGV   ICA1 -0.0544337802  0.015762224
-## 16:         33   EOGH   ICA1 -0.0299427306  0.015762224
-## 17:         33   EOGV   ICA9  0.0697458526  0.015745118
-## 18:         33   EOGH   ICA9 -0.0417204485  0.015745118
-## 19:         33   EOGH   ICA2  0.0702979178  0.014940169
-## 20:         33   EOGV   ICA2 -0.0609261927  0.014940169
-## 21:         33   EOGH   ICA5  0.0712047860  0.013858857
-## 22:         33   EOGV   ICA5 -0.0071345754  0.013858857
-## 23:         33   EOGV  ICA21  0.0251040888  0.012988613
-## 24:         33   EOGH  ICA21 -0.0188249285  0.012988613
-## 25:         33   EOGV  ICA16 -0.0605012126  0.011917511
-## 26:         33   EOGH  ICA16  0.0489117158  0.011917511
-## 27:         33   EOGV  ICA30  0.0315614364  0.011146401
-## 28:         33   EOGH  ICA30 -0.0238600102  0.011146401
-## 29:         33   EOGV   ICA6 -0.0969547111  0.010148792
-## 30:         33   EOGH   ICA6  0.0446186164  0.010148792
-## 31:         33   EOGV  ICA15 -0.0254164480  0.009769114
-## 32:         33   EOGH  ICA15  0.0125893840  0.009769114
-## 33:         33   EOGV  ICA26 -0.0591365866  0.009707792
-## 34:         33   EOGH  ICA26  0.0165128566  0.009707792
-## 35:         33   EOGV  ICA10  0.0696358229  0.008069138
-## 36:         33   EOGH  ICA10 -0.0440571763  0.008069138
-## 37:         33   EOGV  ICA11  0.0446984493  0.006119974
-## 38:         33   EOGH  ICA11 -0.0441925761  0.006119974
-## 39:         33   EOGH  ICA22 -0.0195052283  0.005985769
-## 40:         33   EOGV  ICA22  0.0088688370  0.005985769
-## 41:         33   EOGV  ICA12 -0.1559277111  0.005969467
-## 42:         33   EOGH  ICA12  0.0782280438  0.005969467
-## 43:         33   EOGH  ICA28 -0.0374869140  0.005427296
-## 44:         33   EOGV  ICA28  0.0330403350  0.005427296
-## 45:         33   EOGH   ICA7 -0.0294741615  0.004540291
-## 46:         33   EOGV   ICA7  0.0291455740  0.004540291
-## 47:         33   EOGH  ICA27 -0.0090410249  0.001967638
-## 48:         33   EOGV  ICA27 -0.0013004436  0.001967638
-## 49:         33   EOGV  ICA23 -0.0513366906 -0.001540050
-## 50:         33   EOGH  ICA23  0.0093675853 -0.001540050
-## 51:         33   EOGV  ICA19 -0.0553981569 -0.001704106
-## 52:         33   EOGH  ICA19  0.0129446777 -0.001704106
-## 53:         33   EOGV  ICA14  0.0563741446 -0.002818211
-## 54:         33   EOGH  ICA14 -0.0551060905 -0.002818211
-## 55:         33   EOGV  ICA18 -0.0489633472 -0.006357407
-## 56:         33   EOGH  ICA18  0.0127808550 -0.006357407
-## 57:         33   EOGH  ICA29 -0.0251119549 -0.012304414
-## 58:         33   EOGV  ICA29  0.0250200992 -0.012304414
-## 59:         33   EOGH  ICA17  0.0328680955 -0.066059597
-## 60:         33   EOGV  ICA17 -0.0046705635 -0.066059597
-##     .recording    EOG   .ICA           cor          var
-##          <num> <char> <char>         <num>        <num>
+head(eeg_ica_summary_tbl(dat_ica))
+##    .recording    EOG   .ICA           cor        var
+##         <num> <char> <char>         <num>      <num>
+## 1:         33   EOGH   ICA3 -0.0305647831 0.41338653
+## 2:         33   EOGV   ICA3  0.0009800926 0.41338653
+## 3:         33   EOGV   ICA4 -0.0107957553 0.05264505
+## 4:         33   EOGH   ICA4  0.0016088465 0.05264505
+## 5:         33   EOGH  ICA13  0.0463245646 0.03958037
+## 6:         33   EOGV  ICA13 -0.0199493848 0.03958037
 ```
 
 It might be unclear from the above which component, if any, reflects eye
 artifact. So we can look more closely at the components that are likely
-to be related to eye movements:
+to be related to eye movements using the data viewer (opens in a web
+browser):
 
 ``` r
 to_remove <- eeg_browse(dat_ica)
 ```
+
+<img src="ica_browse.png" style="height:60.0%" />
 
 The clearest eye component is ICA3, so remove just that one. You might
 consider saving an intermediate file at this point, especially if the
@@ -508,10 +507,9 @@ saveRDS(dat_icaed, paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_ic
 
 # log the component(s) removed
 write_csv(
-  data.frame(
-    removed_components = "ICA3"
-  ), 
-  paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_ica_removed.csv"))
+  data.frame(removed_components = "ICA3"), 
+  paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_ica_removed.csv")
+  )
 ```
 
 Visually inspect the data to see that eye movement correction has
@@ -531,11 +529,11 @@ eeg_browse(dat_icaed)
 
 Before we do the final artifact rejection step, we can cut down the data
 to just the target stimulus; in our case, the target word. Target words
-are indicated by the triggers `sx1-sx4`, each `x` corresponding to a
-number for one of the four conditions. the `.lim` argument defines the
-size of the epoch; in our case, 200 ms before stimulus onset to 1000 ms
-after onset. We keep a pre-stimulus period because this is later used as
-a baseline.
+are indicated by the triggers `sab`-`sab`, where `a` indicates one of
+the four conditions and `b` the word number in the critical region. The
+`.lim` argument defines the size of the epoch; in our case, 200 ms
+before stimulus onset to 1000 ms after onset. We keep a pre-stimulus
+period because this is later used as a baseline.
 
 We can also use `dplyr`-like verbs to give the epochs more meaningful
 labels.
@@ -583,8 +581,7 @@ dat_clean <- dat_art |>
   eeg_events_to_NA(.type == "artifact", .entire_seg = TRUE, .all_chs = FALSE, .drop_events = TRUE)
 
 # save the rejected segment IDs (good for reproducibility and reporting proportion of data excluded)
-write_csv(data.frame(rejected_segs = bad,
-                     cond = affected_conds), 
+write_csv(data.frame(rejected_segs = bad, cond = affected_conds), 
           paste0("./data/eeg/sub-", 
                  subjects[1], "/", subjects[1], "_rejected_segs.csv"))
 ```
@@ -598,7 +595,8 @@ eeg_browse(dat_clean)
 ## Baseline correction
 
 Finally, we correct the post-stimulus signal using the average of the
-pre-stimulus baseline:
+pre-stimulus baseline. The lower limit of -199 ms is used here instead
+of -200 ms as sometimes the edge value of the epoch is cut off:
 
 ``` r
 
@@ -614,7 +612,7 @@ The fully pre-processed file can now be saved:
 saveRDS(dat_clean, paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_clean.rds"))
 ```
 
-# Visualisation
+# Computing and visualising the ERP
 
 With some `ggplot` skills, we can create customised plots. `ggplot` is
 overloaded to work on an `eeg_lst` by first downsampling the signal when
@@ -646,7 +644,7 @@ dat_clean |>
 ## 5 Stimulus           s20         b
 ## 6 Stimulus           s20         b
 
-# plot our file:
+# plot by electrode:
 dat_clean |>
   eeg_select(Cz, CP1, CP2, P3, Pz, P4) |>
   ggplot(aes(x = .time, y = .value)) +
@@ -656,6 +654,7 @@ dat_clean |>
     aes(color = condition)
   ) +
   facet_wrap(~.key) +
+  scale_x_continuous(breaks = c(0, .5, 1), labels = c(0, .5, 1)) +
   geom_vline(xintercept = 0, linetype = "dashed") +
   geom_vline(xintercept = .17, linetype = "dotted") +
   theme(legend.position = "bottom")
@@ -664,7 +663,7 @@ dat_clean |>
 ![](README_files/figure-commonmark/plot_raw-1.png)
 
 We can investigate the signal by averaging the channels of the occipital
-and parietal lobes using `transmute()`, and the special function,
+and parietal lobes using `eeg_transmute()`, and the special function,
 `chs_mean()`, a wrapper for `rowMeans()`, which takes as arguments the
 relevant channels and whether missing values should be omitted from the
 calculations.
@@ -682,6 +681,7 @@ dat_clean |>
     fun = "mean", geom = "line", alpha = 1, size = 1,
     aes(color = condition)
   ) +
+  scale_x_continuous(breaks = seq(0, 1, .25), labels = seq(0, 1, .25)) +
   facet_wrap(~.key) +
   theme(legend.position = "bottom")
 ```
@@ -703,6 +703,8 @@ erps_plot <- erps |>
   facet_wrap(~.key) +
   theme(legend.position = "bottom") +
   ggtitle("ERPs by condition") +
+  scale_x_continuous(breaks = c(0, .5, 1), labels = c(0, .5, 1)) +
+  scale_y_continuous(breaks = c(25, 0, -25), labels = c(25, 0, -25)) +
   theme_eeguana()
 
 erps_plot |> plot_in_layout()
@@ -712,10 +714,9 @@ erps_plot |> plot_in_layout()
 
 Another possibility is to create a topographic plot, by first extracting
 segments that include only the N400 window, creating a table with
-interpolated amplitudes and using the ggplot wrapper `plot_topo()`.
+interpolated amplitudes and using the `ggplot` `plot_topo()`.
 
 ``` r
-
 dat_clean |>
   filter(condition %in% c("a","b","c","d")) |>
   eeg_filter(between(as_time(.sample, .unit = "s"), .3, .5)) |>
@@ -762,7 +763,6 @@ head(df_avg)
 Then we can use the dataframe with `ggplot`:
 
 ``` r
-
 df_avg |>
   filter(i.description %in% c("s13","s23","s33","s43")) |>
   ggplot(aes(.time, amplitude)) +
@@ -831,9 +831,9 @@ dat_clean <- readRDS(cleanfile)
 df_N400 <- dat_clean |>
   transmute(posterior = chs_mean(Cz, CP1, CP2, P3, Pz, P4, POz, na.rm = TRUE)) |>
   as_tibble() |>
-  subset(between(.time, .3, .5)) %>%
-  group_by(.recording, segment, condition, i.description) %>%
-  summarise(mean_amplitude = mean(.value, na.rm = TRUE)) %>%
+  subset(between(.time, .3, .5)) |>
+  group_by(.recording, segment, condition, i.description) |>
+  summarise(mean_amplitude = mean(.value, na.rm = TRUE)) |>
   arrange(.recording, segment, condition)
 
 write_csv(df_N400, paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_n400data.csv"))
@@ -885,6 +885,15 @@ summary(m1)
 #### References
 
 <div id="refs" class="references csl-bib-body hanging-indent">
+
+<div id="ref-hyvarinenIndependentComponentAnalysis2000"
+class="csl-entry">
+
+Hyvärinen, A., and E. Oja. 2000. “Independent Component Analysis:
+Algorithms and Applications.” *Neural Networks* 13 (4): 411–30.
+<https://doi.org/10.1016/S0893-6080(00)00026-5>.
+
+</div>
 
 <div id="ref-luck2005a" class="csl-entry">
 
