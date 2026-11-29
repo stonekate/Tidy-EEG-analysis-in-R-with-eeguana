@@ -76,10 +76,7 @@ rawdata <- c("https://zenodo.org/records/6992085/files/33.eeg?download=1",
 
 for(r in rawdata){
   
-  curl::curl_download(
-    r,
-    paste0("data/eeg/sub-33/", sub("\\?.*$", "", basename(r)))
-  )
+  curl::curl_download(r, paste0("data/eeg/sub-33/", sub("\\?.*$", "", basename(r))))
 
 }
 ```
@@ -153,20 +150,7 @@ dat
 ## 2836928:     -15581.04     -20419.71    -11610.986    -12442.767      1201.621
 ## 2836929:     -15585.82     -20422.21    -11614.389    -12448.081      1200.021
 ## 2836930:     -15587.79     -20417.22    -11605.213    -12442.473      1199.469
-##                    FC5           FC1
-##          <channel_dbl> <channel_dbl>
-##       1:     -11688.26     -9357.071
-##       2:     -11679.03     -9350.653
-##       3:     -11684.05     -9358.781
-##       4:     -11700.75     -9375.131
-##       5:     -11707.85     -9385.632
-##      ---                            
-## 2836926:     -20527.93    -20396.146
-## 2836927:     -20535.03    -20407.732
-## 2836928:     -20538.67    -20412.789
-## 2836929:     -20540.51    -20416.340
-## 2836930:     -20539.26    -20412.479
-## # ... and 24 more channels: FC2, FC6, M1, T7, C3, Cz, C4, T8, M2, CP5, CP1, CP2, CP6, P7, P3, Pz, P4, P8, POz, O1, Oz, O2, EOGH, EOGV
+## # ... and 26 more channels: FC5, FC1, FC2, FC6, M1, T7, C3, Cz, C4, T8, M2, CP5, CP1, CP2, CP6, P7, P3, Pz, P4, P8, POz, O1, Oz, O2, EOGH, EOGV
 ## # Use print(.max_channels = ...) or options(eeguana.print_max_channels = ...) to see more.
 ## 
 ## # Events table:
@@ -266,13 +250,11 @@ channel_names(dat)
 It is always a good idea to look at the data. You can do this via manual
 inspection in the data viewer, which opens a separate browser window:
 
-TODO: crop the top off
-
 ``` r
 eeg_browse(dat)
 ```
 
-<img src="eeg_browse.png" style="height:60.0%" />
+<img src="eeg_browse.png" style="height:50.0%" />
 
 # Pre-processing
 
@@ -281,10 +263,10 @@ eeg_browse(dat)
 Some intervals may be marked as “bad” because someone did some
 pre-processing before you, so you can remove them from the data.
 
-Note that `eeguana` has uses the style of `dplyr` commands like `mutate`
-and `summarise` for the EEG data (`eeg_mutate` and `eeg_summarise`).
-These commands always return an entire `eeg_lst` object so that they can
-be piped using `magrittr`’s pipe, `|>`.
+Note that `eeguana` uses the style of `dplyr` verbs like `mutate` and
+`summarise` for the EEG data (`eeg_mutate` and `eeg_summarise`). These
+commands always return an entire `eeg_lst` object so that they can be
+piped using `magrittr`’s pipe, `|>`.
 
 ``` r
 
@@ -670,6 +652,9 @@ calculations.
 
 ``` r
 
+#| fig.height: 4
+#| fig.width: 6
+
 dat_clean |>
   eeg_transmute(
     Frontal = chs_mean(across(starts_with("F")), na.rm = TRUE), 
@@ -693,6 +678,9 @@ we’ll add the same theme that plot uses for `eeg_lst`s):
 
 ``` r
 
+#| fig.height: 6
+#| fig.width: 6
+
 erps <- dat_clean |>
   eeg_group_by(.sample, condition) |>
   eeg_summarize(across_ch(mean, na.rm = TRUE))
@@ -705,7 +693,9 @@ erps_plot <- erps |>
   ggtitle("ERPs by condition") +
   scale_x_continuous(breaks = c(0, .5, 1), labels = c(0, .5, 1)) +
   scale_y_continuous(breaks = c(25, 0, -25), labels = c(25, 0, -25)) +
-  theme_eeguana()
+  theme_eeguana() +
+  theme(axis.text = element_text(size = 6),
+        legent.position = "bottom")
 
 erps_plot |> plot_in_layout()
 ```
@@ -723,7 +713,7 @@ dat_clean |>
   eeg_group_by(condition) |>
   eeg_summarize(across_ch(mean, na.rm = TRUE)) |>
   plot_topo() +
-  annotate_head() +
+  annotate_head(size = .9) +
   geom_contour() +
   annotate_electrodes(colour = "black") +
   facet_grid(~condition)

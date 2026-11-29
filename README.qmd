@@ -18,7 +18,7 @@ knitr::opts_chunk$set(
   warning = FALSE
 )
 
-options(eeguana.print_max_channels=10)
+options(eeguana.print_max_channels=8)
 
 ```
 
@@ -87,10 +87,7 @@ rawdata <- c("https://zenodo.org/records/6992085/files/33.eeg?download=1",
 
 for(r in rawdata){
   
-  curl::curl_download(
-    r,
-    paste0("data/eeg/sub-33/", sub("\\?.*$", "", basename(r)))
-  )
+  curl::curl_download(r, paste0("data/eeg/sub-33/", sub("\\?.*$", "", basename(r))))
 
 }
 
@@ -133,8 +130,6 @@ channel_names(dat)
 
 It is always a good idea to look at the data. You can do this via manual inspection in the data viewer, which opens a separate browser window:
 
-TODO: crop the top off 
-
 ```{r browse}
 #| eval: FALSE
 
@@ -142,9 +137,7 @@ eeg_browse(dat)
 
 ```
 
-![](eeg_browse.png){width=40%, height=60%}
-
-
+![](eeg_browse.png){width="40%," height="50%"}
 
 # Pre-processing
 
@@ -152,7 +145,7 @@ eeg_browse(dat)
 
 Some intervals may be marked as “bad” because someone did some pre-processing before you, so you can remove them from the data.
 
-Note that `eeguana` has uses the style of `dplyr` commands like `mutate` and `summarise` for the EEG data (`eeg_mutate` and `eeg_summarise`). These commands always return an entire `eeg_lst` object so that they can be piped using `magrittr`’s pipe, `|>`.
+Note that `eeguana` uses the style of `dplyr` verbs like `mutate` and `summarise` for the EEG data (`eeg_mutate` and `eeg_summarise`). These commands always return an entire `eeg_lst` object so that they can be piped using `magrittr`’s pipe, `|>`.
 
 ```{r remove_existing}
 
@@ -311,7 +304,7 @@ to_remove <- eeg_browse(dat_ica)
 
 ```
 
-![](ica_browse.png){width=40%, height=60%}
+![](ica_browse.png){width="40%," height="60%"}
 
 The clearest eye component is ICA3, so remove just that one. You might consider saving an intermediate file at this point, especially if the datasets are large and ICA takes a long time.
 
@@ -458,6 +451,9 @@ We can investigate the signal by averaging the channels of the occipital and par
 
 ```{r plot_raw_regions}
 
+#| fig.height: 4
+#| fig.width: 6
+
 dat_clean |>
   eeg_transmute(
     Frontal = chs_mean(across(starts_with("F")), na.rm = TRUE), 
@@ -479,6 +475,9 @@ We can also calculate the ERPs and then plot them in their layout (and we’ll a
 
 ```{r plot_inlayout}
 
+#| fig.height: 6
+#| fig.width: 6
+
 erps <- dat_clean |>
   eeg_group_by(.sample, condition) |>
   eeg_summarize(across_ch(mean, na.rm = TRUE))
@@ -491,17 +490,19 @@ erps_plot <- erps |>
   ggtitle("ERPs by condition") +
   scale_x_continuous(breaks = c(0, .5, 1), labels = c(0, .5, 1)) +
   scale_y_continuous(breaks = c(25, 0, -25), labels = c(25, 0, -25)) +
-  theme_eeguana()
+  theme_eeguana() +
+  theme(axis.text = element_text(size = 6),
+        legent.position = "bottom")
 
 erps_plot |> plot_in_layout()
 
 ```
 
-Another possibility is to create a topographic plot, by first extracting segments that include only the N400 window, creating a table with interpolated amplitudes and using the `ggplot`  `plot_topo()`.
+Another possibility is to create a topographic plot, by first extracting segments that include only the N400 window, creating a table with interpolated amplitudes and using the `ggplot` `plot_topo()`.
 
 ```{r plot_topo}
-#| fig.width: 6
-#| fig.height: 3
+#| fig.width: 7
+#| fig.height: 2
 
 dat_clean |>
   filter(condition %in% c("a","b","c","d")) |>
@@ -509,7 +510,7 @@ dat_clean |>
   eeg_group_by(condition) |>
   eeg_summarize(across_ch(mean, na.rm = TRUE)) |>
   plot_topo() +
-  annotate_head() +
+  annotate_head(size = .9) +
   geom_contour() +
   annotate_electrodes(colour = "black") +
   facet_grid(~condition)
@@ -538,8 +539,8 @@ head(df_avg)
 Then we can use the dataframe with `ggplot`:
 
 ```{r plot_mean}
-#| fig.height: 5
-#| fig.width: 7
+#| fig.height: 3
+#| fig.width: 5
 
 df_avg |>
   filter(i.description %in% c("s13","s23","s33","s43")) |>
