@@ -451,8 +451,8 @@ We can investigate the signal by averaging the channels of the occipital and par
 
 ```{r plot_raw_regions}
 
-#| fig.height: 4
-#| fig.width: 6
+#| fig.height: 3
+#| fig.width: 5
 
 dat_clean |>
   eeg_transmute(
@@ -475,8 +475,8 @@ We can also calculate the ERPs and then plot them in their layout (and we’ll a
 
 ```{r plot_inlayout}
 
-#| fig.height: 6
-#| fig.width: 6
+#| fig.height: 7
+#| fig.width: 5
 
 erps <- dat_clean |>
   eeg_group_by(.sample, condition) |>
@@ -492,7 +492,7 @@ erps_plot <- erps |>
   scale_y_continuous(breaks = c(25, 0, -25), labels = c(25, 0, -25)) +
   theme_eeguana() +
   theme(axis.text = element_text(size = 6),
-        legent.position = "bottom")
+        legend.position = "bottom")
 
 erps_plot |> plot_in_layout()
 
@@ -510,7 +510,7 @@ dat_clean |>
   eeg_group_by(condition) |>
   eeg_summarize(across_ch(mean, na.rm = TRUE)) |>
   plot_topo() +
-  annotate_head(size = .9) +
+  annotate_head(size = .7) +
   geom_contour() +
   annotate_electrodes(colour = "black") +
   facet_grid(~condition)

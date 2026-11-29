@@ -652,8 +652,8 @@ calculations.
 
 ``` r
 
-#| fig.height: 4
-#| fig.width: 6
+#| fig.height: 3
+#| fig.width: 5
 
 dat_clean |>
   eeg_transmute(
@@ -678,8 +678,8 @@ we’ll add the same theme that plot uses for `eeg_lst`s):
 
 ``` r
 
-#| fig.height: 6
-#| fig.width: 6
+#| fig.height: 7
+#| fig.width: 5
 
 erps <- dat_clean |>
   eeg_group_by(.sample, condition) |>
@@ -695,7 +695,7 @@ erps_plot <- erps |>
   scale_y_continuous(breaks = c(25, 0, -25), labels = c(25, 0, -25)) +
   theme_eeguana() +
   theme(axis.text = element_text(size = 6),
-        legent.position = "bottom")
+        legend.position = "bottom")
 
 erps_plot |> plot_in_layout()
 ```
@@ -713,7 +713,7 @@ dat_clean |>
   eeg_group_by(condition) |>
   eeg_summarize(across_ch(mean, na.rm = TRUE)) |>
   plot_topo() +
-  annotate_head(size = .9) +
+  annotate_head(size = .7) +
   geom_contour() +
   annotate_electrodes(colour = "black") +
   facet_grid(~condition)
