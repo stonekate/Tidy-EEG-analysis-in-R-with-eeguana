@@ -644,7 +644,7 @@ An analysis can then be carried out using your preferred method. Here we use a l
 ```{r analysis}
 #| eval: FALSE
 
-m1 <- lmer(.value ~ condition + 
+m1 <- lmer(mean_amplitude ~ condition +
              (condition | .recording) + 
              (condition | segment),
            data = data_n400)
