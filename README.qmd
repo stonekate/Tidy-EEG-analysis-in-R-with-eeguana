@@ -284,7 +284,7 @@ dat_ica <- dat_s |>
 
 ```
 
-We can manually inspect the ICA components with the code below. Steven J. Luck's lab has a [good guide](https://labeling.ucsd.edu/tutorial/labels) to manually identifying different components.
+We can manually inspect the ICA components with the code below. The Swartz Center for Computational Neuroscience (SCCN) has a [good guide](https://labeling.ucsd.edu/tutorial/labels) to manually identifying different components.
 
 ```{r plot_ica}
 #| fig.width: 5
