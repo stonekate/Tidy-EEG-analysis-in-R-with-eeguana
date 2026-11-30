@@ -344,7 +344,7 @@ eeg_browse(dat_icaed)
 
 ## Epoching
 
-Before we do the final artifact rejection step, we can cut down the data to just the target stimulus; in our case, the target word. Target words are indicated by the triggers `sab`-`sab`, where `a` indicates one of the four conditions and `b` the word number in the critical region. The `.lim` argument defines the size of the epoch; in our case, 200 ms before stimulus onset to 1000 ms after onset. (By default the unit is seconds). We keep a pre-stimulus period because this is later used as a baseline.
+Before we do the final artifact rejection step, we can cut down the data to the words of the critical region, which includes the target word. These words are indicated by the triggers `s10` to `s44`: the first digit (1 to 4) indicates one of the four conditions, and the second digit (0 to 4) the position of the word in the critical region. The `.lim` argument defines the size of the epoch; in our case, 200 ms before stimulus onset to 1000 ms after onset. (By default the unit is seconds). We keep a pre-stimulus period because this is later used as a baseline.
 
 We can also use `dplyr`-like verbs to give the epochs more meaningful labels.
 
