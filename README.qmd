@@ -596,7 +596,7 @@ write_csv(df_region_avg, paste0("./data/eeg/sub-", subjects[1], "/", subjects[1]
 
 # Analysis
 
-As for the plotting data, to adhere to BIDS, the first step is to compute a file of ERP data per participant. These separate files are read in later in a loop. Contrary to the plotting data above, here we compute one average EEG amplitude value per item for the whole N400 time window (300-500 ms), rather than extract EEG amplitude at every time point. This is a common way of analysing the N400, but there are other methods.
+As for the plotting data, to adhere to BIDS, the first step is to compute a file of ERP data per participant. These separate files are read in later in a loop. Contrary to the plotting data above, here we compute one average EEG amplitude value per trial for the whole N400 time window (300-500 ms), rather than extract EEG amplitude at every time point. This is a common way of analysing the N400, but there are other methods.
 
 ```{r analysis_data}
 
