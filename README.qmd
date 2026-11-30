@@ -26,7 +26,7 @@ options(eeguana.print_max_channels=8)
 
 For this tutorial, you need to install `eeguana` via `devtools`. Instructions for installing `eeguana` can be found on the package website: <https://bruno.nicenboim.me/eeguana/>. The `tidyverse` packages `dplyr`, `ggplot2`, `readr`, and `stringr` are also needed. `curl` is used to download the raw EEG data from Zenodo.
 
-The `job` package is handy as it allows you to run long code chunks in the background while you continue working in the console. `job` is on CRAN so can be installed with `install.packages()`. `lme4` is also on CRAN and is used in the final stages of the tutorial for plotting and analysis.
+The `job` package is handy as it allows you to run long code chunks in the background while you continue working in the console. `job` is on CRAN, so it can be installed with `install.packages()`. `lme4` is also on CRAN and is used in the final stage of the tutorial for the analysis.
 
 ```{r}
 #| echo: FALSE
@@ -106,13 +106,13 @@ dat <- read_vhdr(filename, .recording = subjects[1])
 
 ```
 
-An `eeguana` data object is a type of list, called an `eeg_lst`, and has three tables. There shouldn't be any need (and it is strongly discouraged) to edit the tables directly, instead use the provided functions. 
+An `eeguana` data object is a type of list, called an `eeg_lst`, and has three tables. There shouldn't be any need (and it is strongly discouraged) to edit the tables directly; instead, use the provided functions. 
 
-The `.events` table stores triggers and markers from the recording software. It can be accessed and manipulated `events_tbl(dat)`, and stores information about the artifacts detected.
+The `.events` table stores triggers and markers from the recording software. It can be accessed and manipulated with `events_tbl(dat)`, and stores information about the artifacts detected.
 
 The `.segments` table is where epoched segments are stored. Segments will start/end anywhere a boundary is marked in the data, either during the recording process (e.g., the recording was paused to check some electrodes), or during preprocessing (e.g., you might be working with a dataset that has already had breaks or non-relevant conditions/blocks removed). Any epoching you do during processing will also be reflected in the `.segments` table and any new variables you create will be stored here. The function `segments_tbl()` displays only this table.
 
-Finally, the `.signal` table is where the EEG amplitudes for each electrodes are stored. The function `signal_tbl()` displays only this table, and `eeg_` functions can be used to manipulate it, and this functions might have side-effects for the `.segments` and `.events` tables. The function `channels_tbl()` displays only the channel information, which is a component of the `.signal` table.
+Finally, the `.signal` table is where the EEG amplitudes for each electrode are stored. The function `signal_tbl()` displays only this table, and `eeg_` functions can be used to manipulate it; these functions might have side effects for the `.segments` and `.events` tables. The function `channels_tbl()` displays only the channel information, which is a component of the `.signal` table.
 
 An overview of the data object can be obtained with `dat`:
 
@@ -150,7 +150,7 @@ eeg_browse(dat)
 
 Some intervals may be marked as “bad” because someone did some pre-processing before you, so you can remove them from the data.
 
-Note that `eeguana` uses the style of `dplyr` verbs like `mutate` and `summarise` for the EEG data (`eeg_mutate` and `eeg_summarise`). These commands always return an entire `eeg_lst` object so that they can be piped using `magrittr`’s pipe, `%>%` or R internal pipe `|>`.
+Note that `eeguana` uses the style of `dplyr` verbs like `mutate` and `summarise` for the EEG data (`eeg_mutate` and `eeg_summarise`). These commands always return an entire `eeg_lst` object so that they can be piped using `magrittr`’s pipe, `%>%`, or R's native pipe, `|>`.
 
 ```{r remove_existing}
 
@@ -161,7 +161,7 @@ dat <- dat |> eeg_events_to_NA(.type == "Bad Interval")
 
 ## Downsampling
 
-To increase computational speed, EEG data is commonly downsampled from its original recording rate. Alternatively, there may be discrepancies in the original recording rate that need to be fixed (e.g., the EEG was accidentally recorded using a different experiment's parameters). This step could be skipped, however, if compute is not an issue. The code below only downsamples recordings made at 1000 Hz; our data were recorded at 512 Hz, so they stay unchanged.
+To increase computational speed, EEG data is commonly downsampled from its original recording rate. Another reason is that there may be discrepancies in the original recording rate that need to be fixed (e.g., the EEG was accidentally recorded using a different experiment's parameters). This step could be skipped, however, if computation time is not an issue. The code below only downsamples recordings made at 1000 Hz; our data were recorded at 512 Hz, so they stay unchanged.
 
 ```{r downsample}
 
@@ -205,7 +205,7 @@ dat <- dat |> eeg_mutate(M2 = channel_dbl(0))
 
 If channel spatial positions are not contained in the raw data, you can add them manually. `layout_32_1020` is already an object in `eeguana`, but you could add your own.
 
-Fieldtrip has a [range of standard layouts](https://www.fieldtriptoolbox.org/template/layout/) which can be exported as a text file and imported into R as a data frame or tibble. The data frame can then be added to the channel table as below.
+FieldTrip has a [range of standard layouts](https://www.fieldtriptoolbox.org/template/layout/) which can be exported as a text file and imported into R as a data frame or tibble. The data frame can then be added to the channel table as below.
 
 ```{r channel_pos}
 
@@ -247,11 +247,11 @@ dat_filt <- dat_filt |>
 
 ## Removing eye artifacts with independent component analysis (ICA)
 
-There are various ways to remove or correct eye-blink and -movement artifact from EEG data; here we use ICA [@hyvarinenIndependentComponentAnalysis2000]. We want to apply ICA to as much data as possible, but to “representative” data, i.e., to reading of the experimental stimuli rather than reading of the instructions or taking a break. For the same reason, we want to the ignore artifacts that we are sure do not represent brain activity because they have extreme amplitudes.
+There are various ways to remove or correct artifacts caused by eye blinks and movements in EEG data; here we use ICA [@hyvarinenIndependentComponentAnalysis2000]. We want to apply ICA to as much data as possible, but to “representative” data, i.e., to reading of the experimental stimuli rather than reading of the instructions or taking a break. For the same reason, we want to ignore the artifacts that we are sure do not represent brain activity because they have extreme amplitudes.
 
-First we cut the data into segments that reflect whole sentences using `eeg_segment()`. We use the experimental sentence beginning `s131` and end `s132` triggers, meaning that every else is excluded.
+First we cut the data into segments that reflect whole sentences using `eeg_segment()`. We use the experimental sentence beginning `s131` and end `s132` triggers, meaning that everything else is excluded.
 
-Optional: Mark large artifacts with `eeg_artif_minmax()`: the definition of a large artifact here is a differences of 200 microvolts between peaks in a 200 ms time window. Optional because some people have very large amplitude blinks and marking these as artifacts may actually impede ICA.
+Optional: Mark large artifacts with `eeg_artif_minmax()`: the definition of a large artifact here is a peak-to-peak difference of more than 200 microvolts within a 200 ms time window. Optional because some people have very large amplitude blinks and marking these as artifacts may actually impede ICA.
 
 ```{r ica_prep}
 #| cache: TRUE
@@ -267,7 +267,7 @@ dat_s <- eeg_segment(dat_filt,
 
 ```
 
-Now we can run ICA, removing the eye and reference electrodes, and ignoring the artifacts (artifacts are ignored by default). Setting a seed means you'll get the same component IDs each time you run it. If the ICA fails, try a different seed.
+Now we can run ICA, excluding the eye and reference electrodes, and ignoring the artifacts (artifacts are ignored by default). Setting a seed means you'll get the same component IDs each time you run it. If the ICA fails, try a different seed.
 
 ```{r ica}
 #| cache: TRUE
@@ -340,7 +340,7 @@ eeg_browse(dat_icaed)
 
 ## Epoching
 
-Before we do the final artifact rejection step, we can cut down the data to the words of the critical region, which includes the target word. These words are indicated by the triggers `s10` to `s44`: the first digit (1 to 4) indicates one of the four conditions, and the second digit (0 to 4) the position of the word in the critical region. The `.lim` argument defines the size of the epoch; in our case, 200 ms before stimulus onset to 1000 ms after onset. (By default the unit is seconds). We keep a pre-stimulus period because this is later used as a baseline.
+Before we do the final artifact rejection step, we can cut down the data to the words of the critical region, which includes the target word. These words are indicated by the triggers `s10` to `s44`: the first digit (1 to 4) indicates one of the four conditions, and the second digit (0 to 4) the position of the word in the critical region. The `.lim` argument defines the size of the epoch; in our case, 200 ms before stimulus onset to 1000 ms after onset. (By default, the unit is seconds.) We keep a pre-stimulus period because this is later used as a baseline.
 
 We can also use `dplyr`-like verbs to give the epochs more meaningful labels.
 
@@ -423,7 +423,7 @@ saveRDS(dat_clean, paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_cl
 
 # Computing and visualising the ERP
 
-With some `ggplot()` skills, we can create customised plots. `ggplot()` is overloaded to work on an `eeg_lst` by first downsampling the signal when necessary, and converting it to a long-format data frame that is feed into `ggplot()`. This object can then be customised. Notice that the channels, or component names are in a `.key` column and their amplitude in `.value` column, and instead of samples there are now `.time` in seconds.
+With some `ggplot()` skills, we can create customised plots. `ggplot()` is overloaded to work on an `eeg_lst` by first downsampling the signal when necessary, and converting it to a long-format data frame that is fed into `ggplot()`. This object can then be customised. Notice that the channel or component names are in a `.key` column, their amplitude is in a `.value` column, and the samples are replaced by a `.time` column in seconds.
 
 Underlying this is the data frame that ggplot uses. The code below shows the first few rows of the data frame for the first three segments:
 
