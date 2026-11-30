@@ -41,6 +41,7 @@ We use subjects 10 and 33 as an example. Add the other subjects of the
 needed:
 
 ``` r
+
 subjects <- c(10, 33)
 ```
 
@@ -71,7 +72,7 @@ for(s in subjects){
 }
 ```
 
-# Pre-processing stage 1: Raw data to ICA
+# From the raw data to ICA
 
 ICA is the slowest step, so we save its output for each subject in a
 file called `_ica_fit.rds`. If the file already exists, the loop skips
@@ -160,7 +161,7 @@ for(s in subjects){
 saveRDS(comps_to_remove, "data/eeg/comps_to_remove.rds")
 ```
 
-# Pre-processing stage 2: ICA to clean epochs
+# From ICA to the clean epochs
 
 For each subject, we load the saved ICA and remove the chosen components
 with `eeg_ica_keep()`. Then `as_eeg_lst()` drops the ICA information
@@ -332,6 +333,18 @@ stimuli <- read_tsv("experimental_stimuli.tsv") |>
   select(item, condition = cond_label, context:continuation)
 
 glimpse(stimuli)
+## Rows: 896
+## Columns: 10
+## $ item         <dbl> 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 5, 5, 5, 5, 6, 6, 6, …
+## $ condition    <chr> "a", "b", "c", "d", "a", "b", "c", "d", "a", "b", "c", "d…
+## $ context      <chr> "Auf_Annetts_Terrasse schien im_Sommer zu_viel_Sonne, um …
+## $ sentence     <chr> "Daher kaufte sie", "Daher kaufte sie", "Daher kaufte sie…
+## $ pre_critical <chr> "sich", "sich", "sich", "sich", "in", "in", "in", "in", "…
+## $ determiner   <chr> "einen", "einen", "einen", "einen", "ein", "ein", "ein", …
+## $ adj          <chr> "großen", "großen", "großen", "großen", "bekanntes", "bek…
+## $ noun         <chr> "Schirm", "Hut", "Schirm", "Hut", "Geschäft,", "Center,",…
+## $ post_noun    <chr> "und", "und", "und", "und", "um", "um", "um", "um", "komb…
+## $ continuation <chr> "eine Liege.", "einen Schirm.", "eine Liege.", "einen Sch…
 ```
 
 Each row is one stimulus, and its text is divided into eight columns:
@@ -356,6 +369,20 @@ stimuli_long <- stimuli |>
                values_drop_na = TRUE)
 
 stimuli_long
+## # A tibble: 7,163 × 4
+##     item condition region       word                                            
+##    <dbl> <chr>     <chr>        <chr>                                           
+##  1     1 a         context      Auf_Annetts_Terrasse schien im_Sommer zu_viel_S…
+##  2     1 a         sentence     Daher kaufte sie                                
+##  3     1 a         pre_critical sich                                            
+##  4     1 a         determiner   einen                                           
+##  5     1 a         adj          großen                                          
+##  6     1 a         noun         Schirm                                          
+##  7     1 a         post_noun    und                                             
+##  8     1 a         continuation eine Liege.                                     
+##  9     1 b         context      Auf_Annetts_Terrasse schien im_Sommer zu_viel_S…
+## 10     1 b         sentence     Daher kaufte sie                                
+## # ℹ 7,153 more rows
 ```
 
 The context, the beginning of the sentence, and the continuation still
@@ -374,6 +401,34 @@ words <- stimuli_long |>
 words |>
   filter(item == 1, condition == "a") |>
   print(n = Inf)
+## # A tibble: 25 × 4
+##     item condition region       word    
+##    <dbl> <chr>     <chr>        <chr>   
+##  1     1 a         context      Auf     
+##  2     1 a         context      Annetts 
+##  3     1 a         context      Terrasse
+##  4     1 a         context      schien  
+##  5     1 a         context      im      
+##  6     1 a         context      Sommer  
+##  7     1 a         context      zu      
+##  8     1 a         context      viel    
+##  9     1 a         context      Sonne,  
+## 10     1 a         context      um      
+## 11     1 a         context      noch    
+## 12     1 a         context      draußen 
+## 13     1 a         context      sitzen  
+## 14     1 a         context      zu      
+## 15     1 a         context      können. 
+## 16     1 a         sentence     Daher   
+## 17     1 a         sentence     kaufte  
+## 18     1 a         sentence     sie     
+## 19     1 a         pre_critical sich    
+## 20     1 a         determiner   einen   
+## 21     1 a         adj          großen  
+## 22     1 a         noun         Schirm  
+## 23     1 a         post_noun    und     
+## 24     1 a         continuation eine    
+## 25     1 a         continuation Liege.
 ```
 
 ### Computing the log probabilities
@@ -425,6 +480,19 @@ the noun:
 ``` r
 lp_critical |>
   filter(item == 1, condition %in% c("a", "b"))
+## # A tibble: 10 × 6
+##     item condition region       word       lp position
+##    <dbl> <chr>     <chr>        <chr>   <dbl>    <dbl>
+##  1     1 a         pre_critical sich   -1.33         0
+##  2     1 a         determiner   einen  -1.81         1
+##  3     1 a         adj          großen -4.12         2
+##  4     1 a         noun         Schirm -5.14         3
+##  5     1 a         post_noun    und    -1.37         4
+##  6     1 b         pre_critical sich   -1.33         0
+##  7     1 b         determiner   einen  -1.81         1
+##  8     1 b         adj          großen -4.12         2
+##  9     1 b         noun         Hut    -5.61         3
+## 10     1 b         post_noun    und    -0.915        4
 ```
 
 The words before the noun are the same in both conditions, and they have
@@ -460,6 +528,7 @@ the condition. The logs code the conditions as 0 to 3, so we convert
 them to the letters that we used for the EEG data.
 
 ``` r
+
 trials <- list()
 
 for(s in subjects){
@@ -481,6 +550,7 @@ trials <- bind_rows(trials)
 We start from the mean amplitudes that we saved above:
 
 ``` r
+
 data_n400 <- read_csv("data/eeg/all_n400data.csv")
 ```
 
@@ -496,6 +566,7 @@ that the trials of the logs and of the EEG recording are in the same
 order.
 
 ``` r
+
 data_lp <- data_n400 |>
   mutate(position = as.numeric(substr(i.description, 3, 3))) |>
   group_by(.recording) |>
@@ -518,6 +589,7 @@ need more than the two subjects of our example, and `lmer()` warns that
 the fit is singular.
 
 ``` r
+
 m2 <- lmer(mean_amplitude ~ lp +
              (lp | .recording) +
              (lp | item),

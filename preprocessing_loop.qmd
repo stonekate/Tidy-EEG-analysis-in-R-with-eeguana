@@ -8,7 +8,7 @@ execute:
   eval: false
 ---
 
-```{R options, echo=FALSE}
+```{R options, echo=FALSE, eval=TRUE}
 
 knitr::opts_chunk$set(
   collapse = TRUE,
@@ -34,6 +34,7 @@ We can't do everything in a single loop, because we choose the ICA components to
 At the end, we fit a linear mixed effects model to the data of all the subjects.
 
 ```{r setup}
+#| eval: TRUE
 
 library(dplyr)
 library(readr)
@@ -83,7 +84,7 @@ for(s in subjects){
 
 ```
 
-# Pre-processing stage 1: Raw data to ICA
+# From the raw data to ICA
 
 ICA is the slowest step, so we save its output for each subject in a file called `_ica_fit.rds`. If the file already exists, the loop skips that subject. We can then stop the loop and restart it later, or add new subjects, without repeating the work that is already done.
 
@@ -164,7 +165,7 @@ saveRDS(comps_to_remove, "data/eeg/comps_to_remove.rds")
 
 ```
 
-# Pre-processing stage 2: ICA to clean epochs
+# From ICA to the clean epochs
 
 For each subject, we load the saved ICA and remove the chosen components with `eeg_ica_keep()`. Then `as_eeg_lst()` drops the ICA information (the mixing matrices) and returns a regular `eeg_lst`. From there on, the steps are the same as in the main tutorial: epoching, artifact rejection, and baseline correction.
 
@@ -311,6 +312,7 @@ The conditions of the experiment divide the target nouns into four groups. Inste
 The file `experimental_stimuli.tsv` contains all the items in their four conditions. We keep the columns that identify a stimulus and the columns with its text:
 
 ```{r stimuli}
+#| eval: TRUE
 
 stimuli <- read_tsv("experimental_stimuli.tsv") |>
   select(item, condition = cond_label, context:continuation)
@@ -326,6 +328,7 @@ Each row is one stimulus, and its text is divided into eight columns: the contex
 `causal_words_pred()` takes a vector of words and a vector (`by`) that indicates which text each word belongs to, so we need one row per word. We first stack the eight parts of each stimulus with `pivot_longer()`. The new column `region` tells us which part each row comes from. A few stimuli have no continuation, and `values_drop_na = TRUE` removes those empty rows.
 
 ```{r stimuli_long}
+#| eval: TRUE
 
 stimuli_long <- stimuli |>
   pivot_longer(context:continuation,
@@ -340,6 +343,7 @@ stimuli_long
 The context, the beginning of the sentence, and the continuation still have several words in one row. In the context, an underscore joins the words that appeared together on the screen. We replace the underscores with spaces, remove any repeated spaces with `str_squish()`, and then split the text at the spaces, which gives us one row per word. These are the words of the first stimulus:
 
 ```{r words}
+#| eval: TRUE
 
 words <- stimuli_long |>
   mutate(word = str_replace_all(word, "_", " "),
@@ -378,6 +382,7 @@ We run this chunk only once, and in a new R session (after creating `words` ther
 From here on, we only need the file that the chunk saved:
 
 ```{r log_prob}
+#| eval: TRUE
 
 lp_critical <- read_csv("stimuli_lp.csv")
 
@@ -386,6 +391,7 @@ lp_critical <- read_csv("stimuli_lp.csv")
 Each row is one word of the critical region of one stimulus, and the column `lp` contains the natural logarithm of its probability. These are the rows of the first item in the conditions a and b, which differ in the noun:
 
 ```{r show_lp}
+#| eval: TRUE
 
 lp_critical |>
   filter(item == 1, condition %in% c("a", "b"))
@@ -399,6 +405,7 @@ The words before the noun are the same in both conditions, and they have the sam
 The triggers in the EEG recording only tell us the condition and the position of each word in the critical region. They don't tell us which item was presented. The items are in the log files of the experiment, which are in the same Zenodo repository as the EEG data, with one file per subject:
 
 ```{r download_logs}
+#| eval: TRUE
 
 logs_zip <- "data/eeg/opensesame_logs.zip"
 
