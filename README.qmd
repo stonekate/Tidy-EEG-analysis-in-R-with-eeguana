@@ -254,7 +254,6 @@ First we cut the data into segments that reflect whole sentences using `eeg_segm
 Optional: Mark large artifacts with `eeg_artif_minmax()`: the definition of a large artifact here is a differences of 200 microvolts between peaks in a 200 ms time window. Optional because some people have very large amplitude blinks and marking these as artifacts may actually impede ICA.
 
 ```{r ica_prep}
-
 #| cache: TRUE
 
 dat_s <- eeg_segment(dat_filt, 
@@ -271,7 +270,6 @@ dat_s <- eeg_segment(dat_filt,
 Now we can run ICA, removing the eye and reference electrodes, and ignoring the artifacts (artifacts are ignored by default). Setting a seed means you'll get the same component IDs each time you run it. If the ICA fails, try a different seed.
 
 ```{r ica}
-
 #| cache: TRUE
 
 set.seed(123)
@@ -463,7 +461,6 @@ dat_clean |>
 We can investigate the signal by averaging the channels of the occipital and parietal lobes using `eeg_transmute()`, and the special function, `chs_mean()`, a wrapper for `rowMeans()`, which takes as arguments the relevant channels and whether missing values should be omitted from the calculations.
 
 ```{r plot_raw_regions}
-
 #| fig.height: 3
 #| fig.width: 5
 
@@ -487,7 +484,6 @@ dat_clean |>
 We can also calculate the ERPs and then plot them in their layout (and we’ll add the same theme that plot uses for `eeg_lst`s):
 
 ```{r plot_inlayout}
-
 #| fig.height: 7
 #| fig.width: 5
 
@@ -617,7 +613,6 @@ write_csv(df_N400, paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_n4
 These files can then be loaded iteratively to create the group analysis dataframe:
 
 ```{r analysis_compile}
-
 #| eval: FALSE
 
 # subjects <- c(33)
