@@ -567,7 +567,7 @@ df_avg |>
   ylim(11, -20) +
   # add axis labels
   ylab(expression(paste("Amplitude (", mu, "V)"))) +
-  xlab("Time (ms)") +
+  xlab("Time (s)") +
   # some aesthetic things
   theme_light() +
   theme(panel.background = element_blank(),
