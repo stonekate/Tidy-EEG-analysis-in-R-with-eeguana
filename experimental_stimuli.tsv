@@ -1,0 +1,897 @@
+item	cond	cond_label	list	context	sentence	pre_critical	determiner	adj	noun	post_noun	continuation	question	answer	stemnoun	cosine_targetContext	cloze.target	cloze.target_smth	entropy
+1	0	a	0	Auf_Annetts_Terrasse schien im_Sommer zu_viel_Sonne, um noch draußen_sitzen zu_können.	Daher kaufte sie	sich	einen	großen	Schirm	und	eine Liege.	Hat Annett eine Terrasse?	y	Schirm	0.52	0.89	0.86	0.41
+1	1	b	1	Auf_Annetts_Terrasse schien im_Sommer zu_viel_Sonne, um noch draußen_sitzen zu_können.	Daher kaufte sie	sich	einen	großen	Hut	und	einen Schirm.	Hat Annett eine Terrasse?	y	Hut	0.63	0.05	0.1	0.41
+1	2	c	2	Annett mag_es gerne_gemütlich, wenn sie etwas_Zeit für_sich_findet.	Daher kaufte sie	sich	einen	großen	Schirm	und	eine Liege.	Mag es Annett gerne gemütlich?	y	Schirm	0.42	0.03	0.03	2.45
+1	3	d	3	Annett mag_es gerne_gemütlich, wenn sie etwas_Zeit für_sich_findet.	Daher kaufte sie	sich	einen	großen	Hut	und	einen Schirm.	Mag es Annett gerne gemütlich?	y	Hut	0.6	0.03	0.03	2.45
+2	0	a	1	Jan muss sich dringend neue_Sportschuhe kaufen.	Er geht	in	ein	bekanntes	Geschäft,	um	sich beraten zu lassen.	Möchte Jan in ein Geschäft gehen?	y	Geschäft	0.46	0.79	0.76	0.73
+2	1	b	2	Jan muss sich dringend neue_Sportschuhe kaufen.	Er geht	in	ein	bekanntes	Center,	um	sich inspirieren zu lassen.	Geht Jan in ein Center?	y	Center	0.29	0.05	0.1	0.73
+2	2	c	3	Jan schaut auf_die_Uhr und bemerkt, dass er noch etwas_Zeit_hat.	Er geht	in	ein	bekanntes	Geschäft,	um	sich eine neue Hose zu kaufen.	Möchte Jan in ein Geschäft gehen?	y	Geschäft	0.38	0.1	0.12	1.55
+2	3	d	0	Jan schaut auf_die_Uhr und bemerkt, dass er noch etwas_Zeit_hat.	Er geht	in	ein	bekanntes	Center,	um	sich die Zeit zu vertreiben.	Geht Jan in ein Center?	y	Center	0.29	0.03	0.03	1.55
+3	0	a	2	Der_Ingenieur muss_häufig mit_Mitgliedern der_Geschäftsführung in_Meetings sitzen.	Er trägt daher	immer	einen	bequemen	Anzug	kombiniert	mit schicken Turnschuhen.	Trägt der Ingenieur schicke Turnschuhe?	y	Anzug	0.45	0.67	0.65	1.22
+3	1	b	3	Der_Ingenieur muss_häufig mit_Mitgliedern der_Geschäftsführung in_Meetings sitzen.	Er trägt daher	immer	einen	bequemen	Sakko	kombiniert	mit schicken Turnschuhen.	Trägt der Ingenieur schicke Turnschuhe?	y	Sakko	0.39	0.05	0.09	1.22
+3	2	c	0	Lennox bleibt_gerne bei_seinen Gewohnheiten.	Er trägt daher	immer	einen	bequemen	Anzug	kombiniert	mit schicken Turnschuhen.	Trägt Lennox schicke Turnschuhe?	y	Anzug	0.42	0.31	0.32	1.84
+3	3	d	1	Lennox bleibt_gerne bei_seinen Gewohnheiten.	Er trägt daher	immer	einen	bequemen	Sakko	kombiniert	mit schicken Turnschuhen.	Trägt Lennox schicke Turnschuhe?	y	Sakko	0.38	0.03	0.03	1.84
+5	0	a	0	Die_Hausfrau möchte die_frisch_gewaschene Wäsche glätten.	Sie	nimmt	ihr	kleines	Bügeleisen	und	stellt es auf das Bügelbrett.	Nutzt die Hausfrau ein Bügeleisen?	y	Eisen	0.42	0.95	0.91	0.2
+5	1	b	1	Die_Hausfrau möchte die_frisch_gewaschene Wäsche glätten.	Sie	nimmt	ihr	kleines	Brett	und	stellt das Bügeleisen darauf ab.	Nutzt die Hausfrau ein Brett?	y	Brett	0.45	0.05	0.09	0.2
+5	2	c	2	Monika behält gerne über_alles den_Überblick.	Sie	nimmt	ihr	kleines	Bügeleisen	und	packt es zurück in die Kiste.	Nutzt Monika ein Bügeleisen?	y	Eisen	0.32	0.03	0.03	1.45
+5	3	d	3	Monika behält gerne über_alles den_Überblick.	Sie	nimmt	ihr	kleines	Brett	und	stellt das Bügeleisen darauf ab.	Nutzt Monika ein Brett?	y	Brett	0.43	0.03	0.03	1.45
+6	0	a	1	Die_Pianistin möchte_jetzt das_neue_Klavier ausprobieren.	Sie	schlägt	eine	weiße	Taste	mit	viel Leidenschaft an.	Spielt die Pianistin mit viel Leidenschaft?	y	Taste	0.21	0.79	0.76	0.81
+6	1	b	2	Die_Pianistin möchte_jetzt das_neue_Klavier ausprobieren.	Sie	schlägt	eine	weiße	Abdeckung	mit	Schwung auf, um an das Klavier zu kommen.	Ist das Klavier abgedeckt?	y	Deckung	0.22	0.05	0.1	0.81
+6	2	c	3	Irene fühlt sich heute nicht_besonders_fit.	Sie	schlägt	eine	weiße	Taste	mit	Gleichgültigkeit auf ihrem Klavier an.	Verhält sich Irene gleichgültig?	y	Taste	0.15	0.03	0.03	2.75
+6	3	d	0	Irene fühlt sich heute nicht_besonders_fit.	Sie	schlägt	eine	weiße	Abdeckung	mit	Schwung auf, um an das Klavier zu kommen.	Ist das Klavier abgedeckt?	y	Deckung	0.21	0.03	0.03	2.75
+7	0	a	2	Der_Urmensch möchte das_Mammut erschlagen.	Er	nimmt	eine	schwere	Keule	und	drängt das Mammut in die Ecke.	Geht es um ein Mammut?	y	Keule	0.39	0.52	0.52	1.52
+7	1	b	3	Der_Urmensch möchte das_Mammut erschlagen.	Er	nimmt	eine	schwere	Kugel	und	drängt das Mammut in die Ecke.	Geht es um ein Mammut?	y	Kugel	0.37	0.05	0.09	1.52
+7	2	c	0	Dem_Mann bleibt nicht_mehr viel_Zeit.	Er	nimmt	eine	schwere	Keule	und	schwächt das Mammut.	Geht es um ein Mammut?	y	Keule	0.38	0.03	0.03	2.61
+7	3	d	1	Dem_Mann bleibt nicht_mehr viel_Zeit.	Er	nimmt	eine	schwere	Kugel	und	schwächt das Mammut.	Geht es um ein Mammut?	y	Kugel	0.38	0.03	0.03	2.61
+8	0	a	3	Bobby will einen_Zettel am_Kühlschrank befestigen.	Er	nimmt	einen	kleinen	Magnet	aus	der Kiste und befestigt den Zettel.	Nimmt Bobby einen Magnet aus der Kiste?	y	Magnet	0.4	0.68	0.67	0.99
+8	1	b	0	Bobby will einen_Zettel am_Kühlschrank befestigen.	Er	nimmt	einen	kleinen	Hocker	aus	der Kammer, um besser an den Kühlschrank zu kommen.	Holt Bobby einen Hocker aus der Kammer?	y	Hocker	0.45	0.05	0.08	0.99
+8	2	c	1	Bobby verpasst eigentlich so_gut wie_nie einen_Termin.	Er	nimmt	einen	kleinen	Magnet	aus	der Kiste und befestigt einen Zettel am Kühlschrank.	Nimmt Bobby einen Magnet aus der Kiste?	y	Magnet	0.38	0.03	0.03	2.36
+8	3	d	2	Bobby verpasst eigentlich so_gut wie_nie einen_Termin.	Er	nimmt	einen	kleinen	Hocker	aus	der Kammer, um besser an den Kühlschrank zu kommen.	Holt Bobby einen Hocker aus der Kammer?	y	Hocker	0.54	0.03	0.03	2.36
+9	0	a	0	Andi hatte_Lust, Holz für_den_Kamin zu_hacken.	Er nahm	sich	eine	abgenutzte	Axt	und	einen Hackklotz.	Verwendet Andi einen Hackklotz?	y	Axt	0.6	0.7	0.68	1.01
+9	1	b	1	Andi hatte_Lust, Holz für_den_Kamin zu_hacken.	Er nahm	sich	eine	abgenutzte	Jacke	und	eine Axt.	Verwendet Andi eine Axt?	y	Jacke	0.35	0.05	0.09	1.01
+9	2	c	2	Andi war schon den_ganzen_Morgen zugange.	Er nahm	sich	eine	abgenutzte	Axt	und	schleifte sie.	Schleifte Andi etwas?	y	Axt	0.46	0.03	0.03	2.79
+9	3	d	3	Andi war schon den_ganzen_Morgen zugange.	Er nahm	sich	eine	abgenutzte	Jacke	und	zog sie sich über.	Zieht sich Andi etwas über?	y	Jacke	0.34	0.03	0.06	2.79
+13	0	a	0	Nach_dem_Unfall sah Ursula, dass der_andere_Fahrer schwer_verletzt war.	Sie	rief	einen	einsatzbereiten	Notarzt	an	und schilderte kurz die Lage.	Hat Ursula den verletzten Fahrer bemerkt?	y	Arzt	0.48	0.7	0.68	0.98
+13	1	b	1	Nach_dem_Unfall sah Ursula, dass der_andere_Fahrer schwer_verletzt war.	Sie	rief	einen	einsatzbereiten	Notdienst	an	und schilderte kurz die Lage.	Hat Ursula den verletzten Fahrer bemerkt?	y	Dienst	0.27	0.05	0.09	0.98
+13	2	c	2	Ursula hat ein_dickes_Fell und behält immer die_Nerven.	Sie	rief	einen	einsatzbereiten	Notarzt	an	und sicherte ab, dass alle versorgt wurden.	Behält Ursula die Nerven?	y	Arzt	0.23	0.09	0.12	2.75
+13	3	d	3	Ursula hat ein_dickes_Fell und behält immer die_Nerven.	Sie	rief	einen	einsatzbereiten	Notdienst	an	und sicherte ab, dass alle versorgt wurden.	Behält Ursula die Nerven?	y	Dienst	0.26	0.03	0.06	2.75
+14	0	a	1	Karin merkt, dass der_hölzerne Gartenstuhl eine_harte Sitzfläche hat.	Sie	holt	ein	weiches	Kissen	und	macht es sich bequem.	Holt Karin ein Kissen?	y	Kissen	0.54	0.89	0.86	0.41
+14	1	b	2	Karin merkt, dass der_hölzerne Gartenstuhl eine_harte Sitzfläche hat.	Sie	holt	ein	weiches	Polster	und	macht es sich bequem.	Holt Karin ein Polster?	y	Polster	0.57	0.05	0.1	0.41
+14	2	c	3	Karin durchblättert den_Katalog mit_den_Sonderangeboten.	Sie	holt	ein	weiches	Kissen	und	benutzt es für ihren Rücken.	Holt Karin ein Kissen?	y	Kissen	0.43	0.39	0.39	1.73
+14	3	d	0	Karin durchblättert den_Katalog mit_den_Sonderangeboten.	Sie	holt	ein	weiches	Polster	und	benutzt es für ihren Rücken.	Holt Karin ein Polster?	y	Polster	0.45	0.03	0.03	1.73
+15	0	a	2	Es ist sehr_warm und die_Mutter ist_genervt, weil ihre_Söhne quengeln.	Sie kauft den	Kindern	ein	süßes	Eis,	damit	sie sich abkühlen können.	Will die Mutter ihren Söhnen Abkühlung verschaffen?	y	Eis	0.43	0.62	0.61	1.32
+15	1	b	3	Es ist sehr_warm und die_Mutter ist_genervt, weil ihre_Söhne quengeln.	Sie kauft den	Kindern	ein	süßes	Ei,	damit	sie beschäftigt sind.	Will die Mutter ihre Söhne beschäftigen?	y	Ei	0.31	0.05	0.09	1.32
+15	2	c	0	Sabine ist mit ihrem_Zeitmanagement äußerst_zufrieden.	Sie kauft den	Kindern	ein	süßes	Eis,	damit	sie den Einkauf in Ruhe beenden kann.	Will Sabine ihren Einkauf in Ruhe beenden?	y	Eis	0.37	0.12	0.15	2.58
+15	3	d	1	Sabine ist mit ihrem_Zeitmanagement äußerst_zufrieden.	Sie kauft den	Kindern	ein	süßes	Ei,	damit	sie den Einkauf in Ruhe beenden kann.	Will Sabine ihren Einkauf in Ruhe beenden?	y	Ei	0.22	0.03	0.03	2.58
+16	0	a	3	Marek sah, dass die_Wiese schon sehr_hoch gewachsen_war.	Er	holte	einen	großen	Rasenmäher	und	begann mit der Arbeit.	Hat Marek die Höhe der Wiese bemerkt?	y	Mäher	0.39	0.86	0.83	0.49
+16	1	b	0	Marek sah, dass die_Wiese schon sehr_hoch gewachsen_war.	Er	holte	einen	großen	Beutel	und	sammelte die Äpfel auf.	Hat Marek die Höhe der Wiese bemerkt?	y	Beutel	0.47	0.05	0.08	0.49
+16	2	c	1	Marek hatte an_diesem_Vormittag noch einiges zu_erledigen.	Er	holte	einen	großen	Rasenmäher	und	überprüfte ihn auf seine Funktionalität.	Hat Marek noch einiges zu erledigen?	y	Mäher	0.38	0.03	0.03	2.98
+16	3	d	2	Marek hatte an_diesem_Vormittag noch einiges zu_erledigen.	Er	holte	einen	großen	Beutel	und	sammelte die Äpfel auf.	Hat Marek noch einiges zu erledigen?	y	Beutel	0.44	0.03	0.03	2.98
+17	0	a	0	Nico will_heute mit_seinem_Date ins_Restaurant gehen.	Er	reserviert	einen	teuren	Tisch	für	zwei Personen auf der Dachterrasse.	Reserviert Nico einen Tisch?	y	Tisch	0.57	0.8	0.77	0.71
+17	1	b	1	Nico will_heute mit_seinem_Date ins_Restaurant gehen.	Er	reserviert	einen	teuren	Sitzplatz	für	die Premiere eines neuen Theaterstücks.	Reserviert Nico einen Sitzplatz?	y	Platz	0.34	0.1	0.14	0.71
+17	2	c	2	Nico recheriert schon seit_einigen_Stunden im_Internet.	Er	reserviert	einen	teuren	Tisch	für	sein geplantes Date in einem angesagten Restaurant.	Reserviert Nico einen Tisch?	y	Tisch	0.37	0.19	0.21	2.5
+17	3	d	3	Nico recheriert schon seit_einigen_Stunden im_Internet.	Er	reserviert	einen	teuren	Sitzplatz	für	die Premiere eines neuen Theaterstücks.	Reserviert Nico einen Sitzplatz?	y	Platz	0.35	0.16	0.18	2.5
+18	0	a	1	Natalie_und_Dirk wollen ihren_kleinen_Sohn heute_Abend nicht mit_ins_Restaurant nehmen.	Sie brauchen	dringend	einen	bestimmten	Babysitter,	um	alleine essen gehen zu können.	Möchten die beiden alleine essen gehen?	y	Babysitter	0.4	0.84	0.81	0.61
+18	1	b	2	Natalie_und_Dirk wollen ihren_kleinen_Sohn heute_Abend nicht mit_ins_Restaurant nehmen.	Sie brauchen	dringend	einen	bestimmten	Aufpasser,	um	alleine essen gehen zu können.	Möchten die beiden alleine essen gehen?	y	Aufpasser	0.47	0.05	0.1	0.61
+18	2	c	3	Natalie_und_Dirk haben zur_Zeit viele_Termine zu_erledigen.	Sie brauchen	dringend	einen	bestimmten	Babysitter,	um	die Betreuung ihrer Kinder abzusichern.	Muss die Betreuung der Kinder sichergestellt werden?	y	Babysitter	0.36	0.03	0.03	2.03
+18	3	d	0	Natalie_und_Dirk haben zur_Zeit viele_Termine zu_erledigen.	Sie brauchen	dringend	einen	bestimmten	Aufpasser,	um	die Betreuung ihrer Kinder abzusichern.	Muss die Betreuung der Kinder sichergestellt werden?	y	Aufpasser	0.4	0.03	0.03	2.03
+20	0	a	3	Ramona stören lose_Teeblätter in_ihrem_Tee.	Sie	verwendet	ein	besonderes	Sieb,	um	die Blätter aufzufangen.	Verwendet Ramona ein Sieb?	y	Sieb	0.11	0.77	0.75	0.9
+20	1	b	0	Ramona stören lose_Teeblätter in_ihrem_Tee.	Sie	verwendet	ein	besonderes	Aroma,	um	dem Tee eine besondere Note zu verleihen.	Verwendet Ramona ein besonderes Aroma?	y	Aroma	0.37	0.05	0.08	0.9
+20	2	c	1	Ramona liebt_es ihre_Freunde zu_verwöhnen.	Sie	verwendet	ein	besonderes	Sieb,	um	einen losen Tee aus Indien zuzubereiten.	Verwendet Ramona ein Sieb?	y	Sieb	0.07	0.03	0.03	2.49
+20	3	d	2	Ramona liebt_es ihre_Freunde zu_verwöhnen.	Sie	verwendet	ein	besonderes	Aroma,	um	dem Kuchen eine besondere Note zu verleihen.	Verwendet Ramona ein besonderes Aroma?	y	Aroma	0.22	0.03	0.06	2.49
+21	0	a	0	Jana merkt, dass ihr_Betriebssystem nicht auf_dem_neuesten Stand ist.	Sie	installiert	ein	neues	Update	und	einen Virenscanner.	Installiert Jana einen Virenscanner?	y	Update	0.36	0.5	0.5	1.09
+21	1	b	1	Jana merkt, dass ihr_Betriebssystem nicht auf_dem_neuesten Stand ist.	Sie	installiert	ein	neues	Programm	und	macht noch ein Update.	Macht Jana ein Update?	y	Programm	0.39	0.1	0.14	1.09
+21	2	c	2	Jana langweilt sich an_diesem_Wochenende sehr.	Sie	installiert	ein	neues	Update	und	kann jetzt noch mehr Apps benutzen.	Kann Jana jetzt noch mehr Apps benutzen?	y	Update	0.28	0.03	0.06	1.4
+21	3	d	3	Jana langweilt sich an_diesem_Wochenende sehr.	Sie	installiert	ein	neues	Programm	und	ist nun sicher, dass ihr Laptop gut geschützt ist.	Ist Jana sich nun sicher, dass ihr Laptop geschützt ist?	y	Programm	0.33	0.25	0.26	1.4
+24	0	a	3	Der_kleine_Bolle baut mit_seinen Klötzchen lieber in_die_Höhe als_in_die_Breite.	Gerade baut	er	einen	großen	Turm	und	dazu einen Graben.	Baut Bolle einen Graben?	y	Turm	0.34	0.95	0.92	0.18
+24	1	b	0	Der_kleine_Bolle baut mit_seinen Klötzchen lieber in_die_Höhe als_in_die_Breite.	Gerade baut	er	einen	großen	Deich	und	dazu eine Burg.	Baut Bolle eine Burg?	y	Deich	0.34	0.04	0.04	0.18
+24	2	c	1	Gustav ist gerne bei_seiner_Oma zu_Besuch.	Gerade baut	er	einen	großen	Turm	und	dazu einen Graben.	Baut Gustav einen Graben?	y	Turm	0.3	0.35	0.36	2.06
+24	3	d	2	Gustav ist gerne bei_seiner_Oma zu_Besuch.	Gerade baut	er	einen	großen	Deich	und	dazu eine Burg.	Baut Gustav eine Burg?	y	Deich	0.28	0.03	0.03	2.06
+26	0	a	1	Die_Lady möchte sich in_dem_stickigen, heißen_Salon etwas_kühle_Luft verschaffen.	Sie	nimmt	einen	edlen	Fächer	und	wedelt sich kühle Luft zu.	Nimmt die Lady einen Fächer?	y	Fächer	0.12	0.58	0.57	1.48
+26	1	b	2	Die_Lady möchte sich in_dem_stickigen, heißen_Salon etwas_kühle_Luft verschaffen.	Sie	nimmt	einen	edlen	Fön	und	stellt die kälteste Stufe ein.	Nimmt die Lady einen Fön?	y	Fön	0.2	0.05	0.1	1.48
+26	2	c	3	Die_Lady war mit_ihrer neuen_Frisur sehr zufrieden.	Sie	nimmt	einen	edlen	Fächer	und	wartet draußen auf eine Kutsche.	Nimmt die Lady einen Fächer?	y	Fächer	0.16	0.03	0.03	2.74
+26	3	d	0	Die_Lady war mit_ihrer neuen_Frisur sehr zufrieden.	Sie	nimmt	einen	edlen	Fön	und	trocknet die Haare noch etwas mehr.	Nimmt die Lady einen Fön?	y	Fön	0.18	0.03	0.03	2.74
+27	0	a	2	Tobias sieht noch_einige Wassertropfen auf_dem frisch_gespülten Weinglas.	Er	nimmt	ein	gutes	Geschirrtuch,	um	das Glas zu polieren.	Poliert Tobias ein Weinglas?	y	Tuch	NA	0.9	0.87	0.38
+27	1	b	3	Tobias sieht noch_einige Wassertropfen auf_dem frisch_gespülten Weinglas.	Er	nimmt	ein	gutes	Mittel,	um	auch die letzten Wassertropfen wegzubekommen.	Möchte Tobias die Wassertropfen wegbekommen?	y	Mittel	0.34	0.05	0.09	0.38
+27	2	c	0	Tobias erholt sich von_dem harten_Wettkampf.	Er	nimmt	ein	gutes	Geschirrtuch,	um	sich den Schweiß wegzuwischen.	Möchte sich Tobias den Schweiß entfernen?	y	Tuch	NA	0.03	0.06	2.35
+27	3	d	1	Tobias erholt sich von_dem harten_Wettkampf.	Er	nimmt	ein	gutes	Mittel,	um	etwas zu entspannen.	Möchte Tobias entspannen?	y	Mittel	0.36	0.03	0.06	2.35
+28	0	a	3	Sandra hat zu_viel eingekauft, als dass alles in_ihren_Rucksack passen_würde.	Sie	braucht	eine	große	Tüte,	um	alles bequem nach Hause zu tragen.	Ist die Tüte groß?	y	Tüte	0.43	0.77	0.75	0.54
+28	1	b	0	Sandra hat zu_viel eingekauft, als dass alles in_ihren_Rucksack passen_würde.	Sie	braucht	eine	große	Kiste,	um	alles bequem zum Auto zu bringen.	Ist die Kiste groß?	y	Kiste	0.49	0.04	0.04	0.54
+28	2	c	1	Sandra möchte ihren_Garten winterfest machen.	Sie	braucht	eine	große	Tüte,	um	den ganzen Gartenabfall zu entsorgen.	Ist die Tüte groß?	y	Tüte	0.39	0.03	0.06	2.13
+28	3	d	2	Sandra möchte ihren_Garten winterfest machen.	Sie	braucht	eine	große	Kiste,	um	einen schweren Blumentopf zu transportieren.	Ist die Kiste groß?	y	Kiste	0.46	0.03	0.03	2.13
+29	0	a	0	Vanessa möchte die_Bananenschale wegschmeißen.	Sie	sucht	einen	leeren	Mülleimer	und	wird schnell fündig.	Sucht sie einen leeren Mülleimer?	y	Eimer	0.45	0.95	0.9	0.21
+29	1	b	1	Vanessa möchte die_Bananenschale wegschmeißen.	Sie	sucht	einen	leeren	Becher	und	wird schnell fündig.	Sucht sie eine leere Tüte?	y	Becher	0.32	0.05	0.1	0.21
+29	2	c	2	Vanessa ist auf_dem_Weg nach_Hause.	Sie	sucht	einen	leeren	Mülleimer	und	wird schnell fündig.	Sucht sie einen leeren Mülleimer?	y	Eimer	0.52	0.22	0.24	2.35
+29	3	d	3	Vanessa ist auf_dem_Weg nach_Hause.	Sie	sucht	einen	leeren	Becher	und	wird schnell fündig.	Sucht sie eine leere Tüte?	y	Becher	0.38	0.03	0.03	2.35
+30	0	a	1	Tom hatte_beschlossen, dass er nach_Russland reisen_wollte.	Er	beantragte	ein	neues	Visum,	um	seinen Aufenthalt zu sichern.	Wird ein Visum beantragt?	y	Visum	0.3	0.95	0.9	0.21
+30	1	b	2	Tom hatte_beschlossen, dass er nach_Russland reisen_wollte.	Er	beantragte	ein	neues	Dokument,	um	sich auszuweisen.	Wird ein Dokument beantragt?	y	Dokument	0.3	0.05	0.05	0.21
+30	2	c	3	Tom hatte sich für_das nächste_Jahr eine_ganze_Menge vorgenommen.	Er	beantragte	ein	neues	Visum,	um	seinen Aufenthalt zu sichern.	Wird ein Visum beantragt?	y	Visum	0.15	0.16	0.18	2.89
+30	3	d	0	Tom hatte sich für_das nächste_Jahr eine_ganze_Menge vorgenommen.	Er	beantragte	ein	neues	Dokument,	um	sich auszuweisen.	Wird ein Dokument beantragt?	y	Dokument	0.27	0.03	0.06	2.89
+31	0	a	2	Der_Fernsehkoch hatte Butter, Mehl_und_Zucker bereits abgewogen.	Er	nahm	eine	große	Schüssel	samt	einem Stabmixer.	Ist die Schüssel groß?	y	Schüssel	0.71	0.52	0.52	1.66
+31	1	b	3	Der_Fernsehkoch hatte Butter, Mehl_und_Zucker bereits abgewogen.	Er	nahm	eine	große	Dose	samt	einem Stabmixer.	Ist die Dose groß?	y	Dose	0.44	0.05	0.09	1.66
+31	2	c	0	Konrad hatte sich_umgezogen und wusste_genau was_zu_tun war.	Er	nahm	eine	große	Schüssel	samt	einem Stabmixer.	Ist die Schüssel groß?	y	Schüssel	0.16	0.06	0.09	3.19
+31	3	d	1	Konrad hatte sich_umgezogen und wusste_genau was_zu_tun war.	Er	nahm	eine	große	Dose	samt	einem Stabmixer.	Ist die Dose groß?	y	Dose	0.25	0.03	0.06	3.19
+32	0	a	3	Der_Jäger erspäht mit_dem_Fernglas vom_Hochstand_aus ein_krankes_Reh.	Er	hebt	sein	schweres	Gewehr	hoch	und nimmt eine stabile Position ein.	Ist das Gewehr schwer?	y	Gewehr	0.59	0.86	0.83	0.49
+32	1	b	0	Der_Jäger erspäht mit_dem_Fernglas vom_Hochstand_aus ein_krankes_Reh.	Er	hebt	sein	schweres	Telefon	hoch	und ruft den Tierarzt an.	Ist das Telefon schwer?	y	Telefon	0.13	0.05	0.08	0.49
+32	2	c	1	Rudi hat sich_extra wetterfeste_Kleidung angezogen an_diesem_Morgen.	Er	hebt	sein	schweres	Gewehr	hoch	und packt es in die Gewehrtasche.	Ist das Gewehr schwer?	y	Gewehr	0.49	0.03	0.03	2.74
+32	3	d	2	Rudi hat sich_extra wetterfeste_Kleidung angezogen an_diesem_Morgen.	Er	hebt	sein	schweres	Telefon	hoch	und packt es in die Tasche.	Ist das Telefon schwer?	y	Telefon	0.14	0.03	0.03	2.74
+33	0	a	0	Emily wollte eigentlich die_Sonne genießen, war aber im_dichten_Wald.	Sie	suchte	eine	nahe	Lichtung,	um	sich ein bisschen zu bräunen.	Sucht Emily eine Lichtung?	y	Lichtung	0.43	0.84	0.81	0.61
+33	1	b	1	Emily wollte eigentlich die_Sonne genießen, war aber im_dichten_Wald.	Sie	suchte	eine	nahe	Bushaltestelle,	um	schnell nach Hause zu gelangen.	Sucht Emily eine Bushaltestelle?	y	Stelle	0.3	0.05	0.1	0.61
+33	2	c	2	Emily war von_der_Party noch_völlig benebelt.	Sie	suchte	eine	nahe	Lichtung,	um	sich ein bisschen zu bräunen.	Sucht Emily eine Lichtung?	y	Lichtung	0.28	0.03	0.03	1.98
+33	3	d	3	Emily war von_der_Party noch_völlig benebelt.	Sie	suchte	eine	nahe	Bushaltestelle,	um	schnell nach Hause zu gelangen.	Sucht Emily eine Bushaltestelle?	y	Stelle	0.26	0.31	0.32	1.98
+34	0	a	1	In_der_Uni fällt Erika auf, dass ihr_Handyakku leer ist.	Sie	braucht	ein	bestimmtes	Ladekabel,	aber	findet es nicht in ihrer Tasche.	Ist Erika gerade in der Uni?	y	Kabel	NA	0.58	0.57	1.13
+34	1	b	2	In_der_Uni fällt Erika auf, dass ihr_Handyakku leer ist.	Sie	braucht	ein	bestimmtes	Teil,	aber	findet es nicht in ihrer Tasche.	Ist Erika gerade in der Uni?	y	Teil	0.47	0.05	0.1	1.13
+34	2	c	3	In_der_Uni hat sich Erika mit_ihrer Kommilitonin zum_Mittagessen verabredet.	Sie	braucht	ein	bestimmtes	Ladekabel,	aber	findet es nicht in ihrer Tasche.	Ist Erika gerade in der Uni?	y	Kabel	NA	0.03	0.03	2.54
+34	3	d	0	In_der_Uni hat sich Erika mit_ihrer Kommilitonin zum_Mittagessen verabredet.	Sie	braucht	ein	bestimmtes	Teil,	aber	findet es nicht in ihrer Tasche.	Ist Erika gerade in der Uni?	y	Teil	0.41	0.03	0.03	2.54
+35	0	a	2	Der_Kutscher hat große_Eile und möchte das_Pferd antreiben.	Er	hebt	seine	braune	Peitsche	und	lässt die Pferde traben.	Ist die Peitsche braun?	y	Peitsche	0.45	0.9	0.87	0.38
+35	1	b	3	Der_Kutscher hat große_Eile und möchte das_Pferd antreiben.	Er	hebt	seine	braune	Rute	und	lässt die Pferde traben.	Ist die Rute braun?	y	Rute	0.34	0.05	0.09	0.38
+35	2	c	0	Joachim liebt seinen_Job seit_vielen_Jahren.	Er	hebt	seine	braune	Peitsche	und	lässt die Pferde traben.	Ist die Peitsche braun?	y	Peitsche	0.38	0.03	0.03	2.22
+35	3	d	1	Joachim liebt seinen_Job seit_vielen_Jahren.	Er	hebt	seine	braune	Rute	und	lässt die Pferde traben.	Ist die Rute braun?	y	Rute	0.2	0.03	0.03	2.22
+37	0	a	0	Die_Geburtstagsfeier war_vorbei und Mathilde wollte rasch nach_Hause.	Sie bestellte	sich	ein	günstiges	Taxi,	bevor	sie lange in der Kälte stehen musste.	Wollte Mathilde noch bleiben?	n	Taxi	0.41	0.85	0.82	0.59
+37	1	b	1	Die_Geburtstagsfeier war_vorbei und Mathilde wollte rasch nach_Hause.	Sie bestellte	sich	ein	günstiges	Essen,	bevor	sie nach Hause ging.	Wollte Mathilde noch bleiben?	n	Essen	0.41	0.05	0.09	0.59
+37	2	c	2	Mathilde wusste_genau, was sie als _nächstes vor hatte.	Sie bestellte	sich	ein	günstiges	Taxi,	bevor	es ihr jemand wegschnappte.	Hatte Mathilde keinen Plan?	n	Taxi	0.32	0.09	0.12	2.39
+37	3	d	3	Mathilde wusste_genau, was sie als _nächstes vor hatte.	Sie bestellte	sich	ein	günstiges	Essen,	bevor	sie nach Hause ging.	Hatte Mathilde keinen Plan?	n	Essen	0.34	0.16	0.18	2.39
+39	0	a	2	Jonas wollte seine_Ergebnisse in_der Mathe-Hausaufgabe noch_einmal überprüfen.	Er nahm	sich	einen	kleinen	Taschenrechner	und	und tippte die Zahlen ein.	Lässt Jonas die Aufgabe liegen?	n	Rechner	0.32	0.71	0.7	0.98
+39	1	b	3	Jonas wollte seine_Ergebnisse in_der Mathe-Hausaufgabe noch_einmal überprüfen.	Er nahm	sich	einen	kleinen	Saft	und	trank erstmal einen Schluck.	Verzichtet Jonas auf ein Getränk?	n	Saft	0.2	0.05	0.09	0.98
+39	2	c	0	Eine_Sache musste Jonas an_diesem_Nachmittag noch erledigen.	Er nahm	sich	einen	kleinen	Taschenrechner	und	machte sich an die letzte Aufgabe.	Lässt Jonas die Aufgabe liegen?	n	Rechner	0.28	0.03	0.03	3.12
+39	3	d	1	Eine_Sache musste Jonas an_diesem_Nachmittag noch erledigen.	Er nahm	sich	einen	kleinen	Saft	und	trank erstmal einen Schluck.	Verzichtet Jonas auf ein Getränk?	n	Saft	0.19	0.03	0.03	3.12
+40	0	a	3	Bruno möchte die_Weinflasche öffnen.	Er	holt	einen	neuen	Korkenzieher	und	macht die Flasche auf.	Möchte Bruno die Weinflasche erst später öffnen?	n	Zieher	NA	0.64	0.62	0.79
+40	1	b	0	Bruno möchte die_Weinflasche öffnen.	Er	holt	einen	neuen	Karton	und	einen Korkenzieher.	Möchte Bruno die Weinflasche erst später öffnen?	n	Karton	0.28	0.05	0.08	0.79
+40	2	c	1	Bruno hat einfach an_alles gedacht.	Er	holt	einen	neuen	Korkenzieher	und	verpackt ihn als Geschenk.	Hat Bruno etwas vergessen?	n	Zieher	NA	0.03	0.03	3.03
+40	3	d	2	Bruno hat einfach an_alles gedacht.	Er	holt	einen	neuen	Karton	und	verstaut darin seine Ordner.	Hat Bruno etwas vergessen?	n	Karton	0.33	0.03	0.03	3.03
+42	0	a	1	Der_Tischler möchte die_Holzleiste etwas verschmälern.	Er	benutzt	eine	robuste	Säge	und	halbiert die Leiste.	Soll die Leiste geviertelt werden?	n	Säge	0.35	0.58	0.57	1.31
+42	1	b	2	Der_Tischler möchte die_Holzleiste etwas verschmälern.	Er	benutzt	eine	robuste	Kelle	und	rührt vorher noch die Farbe im Topf um.	Wird eine Suppe umgerührt?	n	Kelle	0.35	0.05	0.1	1.31
+42	2	c	3	Erik ist, was seine_Arbeit betrifft, äußerst erfahren.	Er	benutzt	eine	robuste	Säge	und	kürzt eine Leiste um wenige Zentimeter.	Bleibt die Länge der Leiste unverändert?	n	Säge	0.32	0.03	0.06	2.66
+42	3	d	0	Erik ist, was seine_Arbeit betrifft, äußerst erfahren.	Er	benutzt	eine	robuste	Kelle	und	rührt damit die Farbe im Topf um.	Wird eine Suppe umgerührt?	n	Kelle	0.28	0.03	0.03	2.66
+43	0	a	2	Der_Camper möchte sein_Grillwürstchen wenden.	Er nimmt	sich	eine	große	Zange	und	dreht das Würstchen um.	Will der Camper ein Steak wenden?	n	Zange	0.38	0.86	0.83	0.57
+43	1	b	3	Der_Camper möchte sein_Grillwürstchen wenden.	Er nimmt	sich	eine	große	Gabel	und	setzt sich an den Grill.	Will der Camper ein Steak wenden?	n	Gabel	0.2	0.05	0.09	0.57
+43	2	c	0	Detlef liebt es in_der_Natur zu_sein.	Er nimmt	sich	eine	große	Zange	und	legt ein Steak auf den Grill.	Ist Detlef ein Stubenhocker?	n	Zange	0.38	0.03	0.03	2.57
+43	3	d	1	Detlef liebt es in_der_Natur zu_sein.	Er nimmt	sich	eine	große	Gabel	und	genießt seinen Salat im Freien.	Ist Detlef ein Stubenhocker?	n	Gabel	0.17	0.03	0.03	2.57
+44	0	a	3	Olivia kann mit_einem_stumpfen Bleistift nicht_zeichnen.	Sie	nimmt	einen	neuen	Anspitzer	aus	der Kiste und spitzt ihren Bleistift an.	Nimmt sich Olivia ein Blatt aus der Kiste?	n	Anspitzer	NA	0.73	0.71	0.76
+44	1	b	0	Olivia kann mit_einem_stumpfen Bleistift nicht_zeichnen.	Sie	nimmt	einen	neuen	Zeichenblock	aus	der Kiste und sucht sich den spitzesten Bleistift aus.	Nimmt sich Olivia einen Zeichenblock aus der Kiste?	n	Block	NA	0.04	0.04	0.76
+44	2	c	1	Olivia muss ihre_Unterlagen bald einreichen.	Sie	nimmt	einen	neuen	Anspitzer	aus	der Kiste und spitzt ihre Buntstifte an.	Nimmt sich Olivia ein Blatt aus der Kiste?	n	Anspitzer	NA	0.03	0.03	2.69
+44	3	d	2	Olivia muss ihre_Unterlagen bald einreichen.	Sie	nimmt	einen	neuen	Zeichenblock	aus	der Kiste und fängt an zu zeichnen.	Nimmt sich Olivia einen Zeichenblock aus der Kiste?	n	Block	NA	0.1	0.12	2.69
+45	0	a	0	Der_Koch hatte einen_frischen_Lachs gekauft, den er filetieren_wollte.	Er nahm	sich	ein	sauberes	Messer	und	ein Scheidebrett.	Möchte der Koch eine Ente zubereiten?	n	Messer	0.51	0.75	0.73	0.83
+45	1	b	1	Der_Koch hatte einen_frischen_Lachs gekauft, den er filetieren_wollte.	Er nahm	sich	ein	sauberes	Tablett	und	legte den Lachs darauf ab.	Möchte der Koch eine Ente zubereiten?	n	Tablett	0.51	0.05	0.09	0.83
+45	2	c	2	Hans-Peter war gespannt, wie seine_neueste_Kreation ankommen_würde.	Er nahm	sich	ein	sauberes	Messer	und	schnitt den Lachs in Streifen.	Möchte Hans-Peter eine Ente zubereiten?	n	Messer	0.43	0.16	0.18	1.7
+45	3	d	3	Hans-Peter war gespannt, wie seine_neueste_Kreation ankommen_würde.	Er nahm	sich	ein	sauberes	Tablett	und	legte den Lachs darauf ab.	Möchte Hans-Peter eine Ente zubereiten?	n	Tablett	0.49	0.06	0.09	1.7
+46	0	a	1	Delia geht in_den_Waschraum und möchte die_nasse_Wäsche aufhängen.	Sie	klappt	einen	großen	Wäscheständer	auf,	um die Wäsche aufzuhängen.	Geht Delia in den Keller?	n	Ständer	NA	0.89	0.86	0.41
+46	1	b	2	Delia geht in_den_Waschraum und möchte die_nasse_Wäsche aufhängen.	Sie	klappt	einen	großen	Karton	auf,	um die Wäscheleine rauszuholen.	Geht Delia in den Keller?	n	Karton	0.37	0.05	0.05	0.41
+46	2	c	3	Delia hatte versprochen, ihrer_Mutter zu_helfen.	Sie	klappt	einen	großen	Wäscheständer	auf,	um die Wäsche aufzuhängen.	Hilft Delia ihrer Mutter nicht?	n	Ständer	NA	0.03	0.03	1.76
+46	3	d	0	Delia hatte versprochen, ihrer_Mutter zu_helfen.	Sie	klappt	einen	großen	Karton	auf,	um alte Bücher darin zu verstauen.	Hilft Delia ihrer Mutter nicht?	n	Karton	0.3	0.03	0.06	1.76
+48	0	a	3	Nach_einer_Stunde Ausdauerlauf verspürte Leonie einen_besonders_starken Durst.	Sie schnappte	sich	eine	große	Flasche	und	leerte sie in einem Zug.	Lässt Leonie noch Wasser in der Flasche?	n	Flasche	0.33	0.91	0.88	0.37
+48	1	b	0	Nach_einer_Stunde Ausdauerlauf verspürte Leonie einen_besonders_starken Durst.	Sie schnappte	sich	eine	große	Kanne	und	befüllte sie mit Wasser.	Befüllt Leonie die Kanne?	n	Kanne	0.43	0.05	0.08	0.37
+48	2	c	1	Leonie fühlt sich nach_der_letzten_Sitzung noch_immer sehr_gut.	Sie schnappte	sich	eine	große	Flasche	und	verstaute sie in ihrem Rucksack.	Lässt Leonie die Flasche einfach liegen?	n	Flasche	0.31	0.16	0.18	2.71
+48	3	d	2	Leonie fühlt sich nach_der_letzten_Sitzung noch_immer sehr_gut.	Sie schnappte	sich	eine	große	Kanne	und	befüllte sie mit Wasser.	Befüllt Leonie die Kanne?	n	Kanne	0.35	0.03	0.03	2.71
+49	0	a	0	Elisabeth möchte sich zum_Fasching als_Gespenst verkleiden.	Sie	braucht	ein	altes	Bettlaken,	um	das Kostüm zu basteln.	Möchte sich Elisabeth als eine Hexe verkleiden?	n	Laken	0.32	0.9	0.86	0.33
+49	1	b	1	Elisabeth möchte sich zum_Fasching als_Gespenst verkleiden.	Sie	braucht	ein	altes	Tuch,	um	daraus einen Umhang zu basteln.	Möchte sich Elisabeth als eine Hexe verkleiden?	n	Tuch	0.33	0.05	0.05	0.33
+49	2	c	2	Elisabeth weiß_genau, was_jetzt passend wäre.	Sie	braucht	ein	altes	Bettlaken,	um	einen Umhang für ihr Kostüm zu schneidern.	Hat Elisabeth keine genaue Vorstellung?	n	Laken	0.36	0.03	0.03	2.7
+49	3	d	3	Elisabeth weiß_genau, was_jetzt passend wäre.	Sie	braucht	ein	altes	Tuch,	um	daraus ein Faschingskostüm zu basteln.	Hat Elisabeth keine genaue Vorstellung?	n	Tuch	0.34	0.03	0.06	2.7
+50	0	a	1	Die_Reifen von_Peters_Fahrrad sind alles_andere als_prall.	Er leiht sich von	Petra	eine	gute	Fahrradpumpe	und	pumpt seine Reifen auf.	Leiht Peter sich Flickzeug aus?	n	Pumpe	NA	0.89	0.86	0.41
+50	1	b	2	Die_Reifen von_Peters_Fahrrad sind alles_andere als_prall.	Er leiht sich von	Petra	eine	gute	Anleitung	und	flickt seine Reifen.	Leiht Peter sich eine Luftpumpe aus?	n	Anleitung	0.39	0.05	0.05	0.41
+50	2	c	3	Peter weiß, dass er eine_ganze_Weile unterwegs sein_wird.	Er leiht sich von	Petra	eine	gute	Fahrradpumpe	und	misst den Druck der Reifen.	Leiht Peter sich Flickzeug aus?	n	Pumpe	NA	0.03	0.03	2.62
+50	3	d	0	Peter weiß, dass er eine_ganze_Weile unterwegs sein_wird.	Er leiht sich von	Petra	eine	gute	Anleitung	und	checkt das Rad durch.	Leiht Peter sich eine Luftpumpe aus?	n	Anleitung	0.35	0.03	0.03	2.62
+52	0	a	3	Martin muss noch_ein_paar Stunden arbeiten, obwohl er schon sehr_müde ist.	Er holt	sich	einen	warmen	Kaffee,	um	wieder munter zu werden.	Kann Martin endlich ins Bett gehen?	n	Kaffee	0.43	0.45	0.46	1.23
+52	1	b	0	Martin muss noch_ein_paar Stunden arbeiten, obwohl er schon sehr_müde ist.	Er holt	sich	einen	warmen	Kakao,	um	wieder munter zu werden.	Kann Martin endlich ins Bett gehen?	n	Kakao	0.26	0.05	0.08	1.23
+52	2	c	1	Martin hat seine_Aufgaben alle erledigen_können.	Er holt	sich	einen	warmen	Kaffee,	um	den Tag ausklingen zu lassen.	Hat Martin Aufgaben vergessen?	n	Kaffee	0.33	0.35	0.36	1.47
+52	3	d	2	Martin hat seine_Aufgaben alle erledigen_können.	Er holt	sich	einen	warmen	Kakao,	um	es sich gemütlich zu machen.	Hat Martin Aufgaben vergessen?	n	Kakao	0.22	0.16	0.18	1.47
+53	0	a	0	Robert hat jetzt die_ersten Barthaare und findet, dass er damit nicht_cool aussieht.	Er kauft	sich	einen	neuen	Rasierer	und	verändert seinen Look.	Kauft sich Robert ein Aftershave?	n	Rasierer	NA	1	0.95	0
+53	1	b	1	Robert hat jetzt die_ersten Barthaare und findet, dass er damit nicht_cool aussieht.	Er kauft	sich	einen	neuen	Schal	und	möchte damit von seinem Bart ablenken.	Kauft sich Robert ein Aftershave?	n	Schal	0.34	0.05	0.05	0
+53	2	c	2	Robert hat morgen ein_gut_bezahltes Fotoshooting.	Er kauft	sich	einen	neuen	Rasierer	und	stutzt sich den Bart etwas.	Kauft sich Robert ein Aftershave?	n	Rasierer	NA	0.03	0.03	1.8
+53	3	d	3	Robert hat morgen ein_gut_bezahltes Fotoshooting.	Er kauft	sich	einen	neuen	Schal	und	hofft damit aufzufallen.	Kauft sich Robert ein Aftershave?	n	Schal	0.38	0.03	0.06	1.8
+54	0	a	1	Caroline stört_es, dass all_ihre_Bücher auf_dem_Boden liegen.	Sie kauft	sich	ein	riesiges	Regal,	um	die Bücher darin zu verstauen.	Will Caroline Aktenordner verstauen?	n	Regal	0.58	0.89	0.86	0.41
+54	1	b	2	Caroline stört_es, dass all_ihre_Bücher auf_dem_Boden liegen.	Sie kauft	sich	ein	riesiges	Brett,	um	es als Bücherregal zu nutzen.	Will Caroline Aktenordner verstauen?	n	Brett	0.44	0.05	0.05	0.41
+54	2	c	3	Caroline hat lange_gesucht, bevor sie_sich entschieden_hat.	Sie kauft	sich	ein	riesiges	Regal,	um	ihre Aktenordner darin zu verstauen.	Will Caroline Kisten verstauen?	n	Regal	0.42	0.06	0.09	2.76
+54	3	d	0	Caroline hat lange_gesucht, bevor sie_sich entschieden_hat.	Sie kauft	sich	ein	riesiges	Brett,	um	es als Bücherregal zu nutzen.	Will Caroline das Brett als Rampe nutzen?	n	Brett	0.39	0.03	0.03	2.76
+55	0	a	2	Mandy will einen_perfekten Kreis zeichnen.	Sie	nimmt	einen	herumliegenden	Zirkel	und	zeichnet einen Kreis.	Will Mandy ein Dreieck zeichnen?	n	Zirkel	0.48	0.86	0.83	0.57
+55	1	b	3	Mandy will einen_perfekten Kreis zeichnen.	Sie	nimmt	einen	herumliegenden	Stift	und	sucht nach einen runden Vorlage.	Will Mandy ein Dreieck zeichnen?	n	Stift	0.4	0.05	0.09	0.57
+55	2	c	0	Mandy hat wenig_Zeit, um_lange rumzuprobieren.	Sie	nimmt	einen	herumliegenden	Zirkel	und	zeichnet einen Kreis.	Will Mandy ein Dreieck zeichnen?	n	Zirkel	0.39	0.03	0.03	2.52
+55	3	d	1	Mandy hat wenig_Zeit, um_lange rumzuprobieren.	Sie	nimmt	einen	herumliegenden	Stift	und	zeichnet eine Skizze.	Will Mandy ein Dreieck zeichnen?	n	Stift	0.37	0.25	0.26	2.52
+56	0	a	3	Dieter hat einen_neuen_Job, daher dürfen seine_Hemden nicht zerknittert aussehen.	Er kauft	sich	ein	neues	Bügeleisen,	damit	er sein Hemd bügeln kann.	Kauft sich Dieter ein Hemd?	n	Eisen	0.26	0.77	0.75	0.84
+56	1	b	0	Dieter hat einen_neuen_Job, daher dürfen seine_Hemden nicht zerknittert aussehen.	Er kauft	sich	ein	neues	Hemd,	damit	er nicht ständig bügeln muss.	Kauft sich Dieter ein Bügeleisen?	n	Hemd	0.33	0.05	0.08	0.84
+56	2	c	1	Dieter hat sich vor_kurzem von_seiner Frau getrennt.	Er kauft	sich	ein	neues	Bügeleisen,	damit	er seine Hemden bügeln kann.	Kauft sich Dieter ein Hemd?	n	Eisen	0.32	0.03	0.03	1.6
+56	3	d	2	Dieter hat sich vor_kurzem von_seiner Frau getrennt.	Er kauft	sich	ein	neues	Hemd,	damit	er richtig vorbildlich aussieht.	Kauft sich Dieter ein Bügeleisen?	n	Hemd	0.41	0.03	0.03	1.6
+57	0	a	0	Benni möchte, dass seine_Hennen Nachwuchs bekommen.	Er	kauft	einen	besonderen	Hahn	und	ein größeres Hühnerhaus.	Kauft sich Benni eine Hundehütte?	n	Hahn	0.36	0.74	0.71	1
+57	1	b	1	Benni möchte, dass seine_Hennen Nachwuchs bekommen.	Er	kauft	einen	besonderen	Duft	und	hofft, damit die Hennen anzuregen.	Kauft sich Benni einen Hahn?	n	Duft	0.21	0.05	0.1	1
+57	2	c	2	Benni wünscht sich mehr_Gesellschaft auf_seinem_großen_Anwesen.	Er	kauft	einen	besonderen	Hahn	und	mehrere Hennen dazu.	Kauft sich Benni Ziegen?	n	Hahn	0.39	0.03	0.03	2.22
+57	3	d	3	Benni wünscht sich mehr_Gesellschaft auf_seinem_großen_Anwesen.	Er	kauft	einen	besonderen	Duft	und	hofft, dass sein Haus nun besser riecht.	Kauft sich Benni eine Kerze?	n	Duft	0.22	0.03	0.03	2.22
+58	0	a	1	Tom möchte sich zum_Frühstück eine_Scheibe Weißbrot rösten.	Er	benutzt	einen	kleinen	Toaster	und	holt aus dem Kühlschrank ein Glas Marmelade.	Ist der Toaster groß?	n	Toaster	0.35	0.74	0.71	0.93
+58	1	b	2	Tom möchte sich zum_Frühstück eine_Scheibe Weißbrot rösten.	Er	benutzt	einen	kleinen	Grill	und	holt aus dem Kühlschrank ein Glas Marmelade.	Ist der Grill groß?	n	Grill	0.45	0.05	0.1	0.93
+58	2	c	3	Tom ist heute zu_spät aufgestanden.	Er	benutzt	einen	kleinen	Toaster	und	röstet sich noch ein Toast zum Mitnehmen.	Ist der Toaster groß?	n	Toaster	0.26	0.03	0.03	1.58
+58	3	d	0	Tom ist heute zu_spät aufgestanden.	Er	benutzt	einen	kleinen	Grill	und	röstet sich noch ein Toast zum Mitnehmen.	Ist der Grill groß?	n	Grill	0.32	0.03	0.03	1.58
+59	0	a	2	Der_Verkäufer am_Marktstand sieht, dass die_Kundin das_Obst einpacken möchte.	Er gibt	ihr	eine	kleine	Tüte,	dass	sie alles verstauen kann.	Braucht die Kundin keine Tüte?	n	Tüte	0.47	0.81	0.78	0.75
+59	1	b	3	Der_Verkäufer am_Marktstand sieht, dass die_Kundin das_Obst einpacken möchte.	Er gibt	ihr	eine	kleine	Belehrung,	dass	er zunächst alles erstmal abwiegen muss.	Verzichtet der Verkäufer auf eine Belehrung?	n	Belehrung	0.2	0.05	0.09	0.75
+59	2	c	0	Der_Mann bemerkt, dass die_Frau Hilfe_benötigt.	Er gibt	ihr	eine	kleine	Tüte,	dass	sie alles verstauen kann.	Gibt der Mann der Frau einen Koffer?	n	Tüte	0.43	0.03	0.03	2.81
+59	3	d	1	Der_Mann bemerkt, dass die_Frau Hilfe_benötigt.	Er gibt	ihr	eine	kleine	Belehrung,	dass	sie sich vorsichtiger verhalten soll.	Verzichtet der Mann auf eine Belehrung?	n	Belehrung	0.18	0.03	0.03	2.81
+60	0	a	3	Der_Ornithologe möchte den_Vogel am_anderen_Flussufer genauer_betrachten.	Er	nimmt	sein	altes	Fernglas,	um	den Vogel zu beobachten.	Braucht der Ornithologe das Fernglas, um seinen Nachbarn zu beobachten?	n	Glas	0.28	0.73	0.71	0.86
+60	1	b	0	Der_Ornithologe möchte den_Vogel am_anderen_Flussufer genauer_betrachten.	Er	nimmt	sein	altes	Buch,	um	die Vogelart zu bestimmen.	Verzichtet der Ornithologe auf das Bestimmen der Vogelart?	n	Buch	0.34	0.04	0.04	0.86
+60	2	c	1	Frank hat sich heute_Nachmittag freigenommen.	Er	nimmt	sein	altes	Fernglas,	um	die Vögel zu beobachten.	Möchte Frank seine Nachbarn beobachten?	n	Glas	0.25	0.03	0.03	2.06
+60	3	d	2	Frank hat sich heute_Nachmittag freigenommen.	Er	nimmt	sein	altes	Buch,	um	etwas nachzuschlagen.	Verzichtet Frank darauf, in seinem Buch etwas nachzuschlagen?	n	Buch	0.3	0.03	0.06	2.06
+61	0	a	0	Die_Biologin möchte die_merkwürdige Bakterie ganz_genau beobachten.	Sie	braucht	ein	besonderes	Mikroskop,	um	einzelne Strukturen besser zu sehen.	Möchte die Biologin die Sterne besser sehen?	n	Mikroskop	0.25	0.6	0.59	1.37
+61	1	b	1	Die_Biologin möchte die_merkwürdige Bakterie ganz_genau beobachten.	Sie	braucht	ein	besonderes	Instrument,	um	dessen Strukturen sichtbar werden zu lassen.	Möchte die Biologin die Sterne besser sehen?	n	Instrument	0.34	0.05	0.09	1.37
+61	2	c	2	Elisa ist sich noch_nicht_sicher, was heraus_kommen_wird.	Sie	braucht	ein	besonderes	Mikroskop,	um	einzelne Strukturen besser zu sehen.	Weiß Elisa bereits, was rauskommt?	n	Mikroskop	0.21	0.03	0.03	2.9
+61	3	d	3	Elisa ist sich noch_nicht_sicher, was heraus_kommen_wird.	Sie	braucht	ein	besonderes	Instrument,	um	die Strukturen besser sichtbar zu machen.	Weiß Elisa bereits, was rauskommt?	n	Instrument	0.3	0.03	0.06	2.9
+62	0	a	1	Der_Grenzpolizist vermutet Drogen in_dem_Koffer.	Er	holt	einen	großen	Spürhund	und	lässt ihn am Koffer schnüffeln.	Holt der Grenzpolizist eine Trillerpfeife?	n	Hund	NA	0.84	0.81	0.61
+62	1	b	2	Der_Grenzpolizist vermutet Drogen in_dem_Koffer.	Er	holt	einen	großen	Hammer	und	öffnet den Koffer damit.	Holt der Grenzpolizist eine Trillerpfeife?	n	Hammer	0.44	0.05	0.1	0.61
+62	2	c	3	Ralf hält sich immer an_den_gleichen_Ablauf.	Er	holt	einen	großen	Spürhund	und	geht auf Nummer sicher.	Holt Ralf ein Pferd?	n	Hund	NA	0.03	0.03	2.86
+62	3	d	0	Ralf hält sich immer an_den_gleichen_Ablauf.	Er	holt	einen	großen	Hammer	und	überprüft die Nägel.	Holt Ralf eine Zange?	n	Hammer	0.47	0.03	0.06	2.86
+63	0	a	2	Rapunzel möchte dem_Prinzen helfen, in_ihr_Gemach zu_klettern.	Sie	macht	ihren	französischen	Zopf	auf	und lässt ihr schönes Haar herunter.	Lässt Rapunzel ein Seil herunter?	n	Zopf	0.3	0.81	0.78	0.75
+63	1	b	3	Rapunzel möchte dem_Prinzen helfen, in_ihr_Gemach zu_klettern.	Sie	macht	ihren	französischen	Balkon	auf	und lässt ihr schönes Haar herunter.	Lässt Rapunzel ein Seil herunter?	n	Balkon	0.16	0.05	0.09	0.75
+63	2	c	0	Alicia weiß nichts so_richtig mit_ihrer_Zeit anzufangen und langweilt sich.	Sie	macht	ihren	französischen	Zopf	auf	und kämmt ihr schönes Haar.	Lässt Alicia ihr Haar ungekämmt?	n	Zopf	0.33	0.31	0.32	2.35
+63	3	d	1	Alicia weiß nichts so_richtig mit_ihrer_Zeit anzufangen und langweilt sich.	Sie	macht	ihren	französischen	Balkon	auf	und legt sich in die Sonne.	Will Alicia die Sonne vermeiden?	n	Balkon	0.2	0.03	0.03	2.35
+64	0	a	3	Ursula kann_nicht_lesen, was auf_dem_Zettel steht, weil ihre_Brillengläser schmutzig sind.	Sie	nimmt	ihr	spezielles	Brillenputztuch,	um	den Schmutz zu beseitigen.	Ist das Brillenputztuch irgendeines?	n	Tuch	NA	0.86	0.83	0.55
+64	1	b	0	Ursula kann_nicht_lesen, was auf_dem_Zettel steht, weil ihre_Brillengläser schmutzig sind.	Sie	nimmt	ihr	spezielles	Spray,	um	den Schmutz zu beseitigen.	Ist das Spray irgendeines?	n	Spray	0.23	0.05	0.08	0.55
+64	2	c	1	Bevor Ursula sich ihrem_Buch widmet, muss sie noch etwas erledigen.	Sie	nimmt	ihr	spezielles	Brillenputztuch,	um	die Brillengläser sauber zu machen.	Ist das Brillenputztuch irgendeines?	n	Tuch	NA	0.1	0.12	2.66
+64	3	d	2	Bevor Ursula sich ihrem_Buch widmet, muss sie noch etwas erledigen.	Sie	nimmt	ihr	spezielles	Spray,	um	die Brillengläser sauber zu machen.	Ist das Spray irgendeines?	n	Spray	0.21	0.03	0.03	2.66
+65	0	a	0	Der_Ladenbesitzer merkt, dass oft kleinere_Artikel geklaut werden, wenn er nicht hinsieht.	Er kauft	sich	eine	neue	Überwachungskamera,	um	die Diebe damit abzuschrecken.	Ist die Überwachungskamera alt?	n	Kamera	0.17	0.7	0.68	0.61
+65	1	b	1	Der_Ladenbesitzer merkt, dass oft kleinere_Artikel geklaut werden, wenn er nicht hinsieht.	Er kauft	sich	eine	neue	Lichtschranke,	um	die Diebe damit zu entlarven.	Ist die Lichtschranke alt?	n	Schranke	NA	0.05	0.05	0.61
+65	2	c	2	Hans-Jürgen hat bereits viele_Erfahrungen sammeln_können.	Er kauft	sich	eine	neue	Überwachungskamera,	um	die Diebe damit abzuschrecken.	Ist die Überwachungskamera alt?	n	Kamera	0.13	0.03	0.03	2.94
+65	3	d	3	Hans-Jürgen hat bereits viele_Erfahrungen sammeln_können.	Er kauft	sich	eine	neue	Lichtschranke,	um	entspannt das Garagentor zu bedienen.	Ist die Lichtschranke alt?	n	Schranke	NA	0.03	0.03	2.94
+66	0	a	1	Der_Motorradfahrer fand es sehr_wichtig, beim_Fahren immer sehr auf_seine_Sicherheit zu_achten.	Er trug	stets	einen	coolen	Helm	und	einen sicheren Anzug.	Ist der Helm uncool?	n	Helm	0.42	0.84	0.81	0.54
+66	1	b	2	Der_Motorradfahrer fand es sehr_wichtig, beim_Fahren immer sehr auf_seine_Sicherheit zu_achten.	Er trug	stets	einen	coolen	Anzug	und	einen sicheren Helm.	Ist der Anzug uncool?	n	Anzug	0.41	0.11	0.14	0.54
+66	2	c	3	Falko liebt_es überall aufzufallen.	Er trug	stets	einen	coolen	Helm	und	einen schicken Anzug auf seinem Mofa.	Ist der Helm uncool?	n	Helm	0.46	0.03	0.03	1.67
+66	3	d	0	Falko liebt_es überall aufzufallen.	Er trug	stets	einen	coolen	Anzug	und	einen schicken Helm auf seinem Mofa.	Ist der Anzug uncool?	n	Anzug	0.58	0.06	0.09	1.67
+67	0	a	2	Als ich auf_den_Markt gehen_wollte, begann es plötzlich in_Strömen zu_regnen.	Zum Glück hatte	ich	meinen	guten	Regenschirm	dabei	und wurde nicht nass.	Schien die Sonne?	n	Schirm	0.58	0.76	0.74	0.93
+67	1	b	3	Als ich auf_den_Markt gehen_wollte, begann es plötzlich in_Strömen zu_regnen.	Zum Glück hatte	ich	meinen	guten	Freund	dabei	und wir teilten uns seinen Schirm.	Schien die Sonne?	n	Freund	0.65	0.05	0.09	0.93
+67	2	c	0	Die_Anderen waren nicht so_gut_ausgestattet, als sie in_der_Stadt unterwegs_waren.	Zum Glück hatte	ich	meinen	guten	Regenschirm	dabei	und eine Mütze.	Waren sie auf dem Land unterwegs?	n	Schirm	0.48	0.16	0.18	2.41
+67	3	d	1	Die_Anderen waren nicht so_gut_ausgestattet, als sie in_der_Stadt unterwegs_waren.	Zum Glück hatte	ich	meinen	guten	Freund	dabei,	der an alles gedacht hatte.	Waren sie auf dem Land unterwegs?	n	Freund	0.52	0.09	0.12	2.41
+68	0	a	3	Während_der_Arbeit im_Garten bemerkte Leon, dass seine_Nase lief.	Er nahm	sich	ein	neues	Taschentuch	und	putze sich die Nase.	Ist das Taschentuch alt?	n	Tuch	0.52	0.95	0.92	0.18
+68	1	b	0	Während_der_Arbeit im_Garten bemerkte Leon, dass seine_Nase lief.	Er nahm	sich	ein	neues	Nasenspray	und	putze sich anschließend die Nase.	Ist das Nasenspray alt?	n	Spray	0.11	0.04	0.04	0.18
+68	2	c	1	Nach_den Hausaufgaben gönnte sich Leon eine_Pause.	Er nahm	sich	ein	neues	Taschentuch	und	putze sich die Hände.	Ist das Taschentuch alt?	n	Tuch	0.42	0.03	0.03	2.45
+68	3	d	2	Nach_den Hausaufgaben gönnte sich Leon eine_Pause.	Er nahm	sich	ein	neues	Nasenspray	und	putze sich anschließend die Nase.	Ist das Nasenspray alt?	n	Sprac	0.1	0.03	0.03	2.45
+69	0	a	0	Der_alte_Mann merkte, dass er die_Schrift auf_dem_kleinen Bildschirm nicht_mehr entziffern_kann.	Er besorgt	sich	eine	neue	Lesebrille,	damit	er ganz entspannt fernsehen kann.	Ist die Lesebrille alt?	n	Brille	NA	0.95	0.91	0.2
+69	1	b	1	Der_alte_Mann merkte, dass er die_Schrift auf_dem_kleinen Bildschirm nicht_mehr entziffern_kann.	Er besorgt	sich	eine	neue	Lupe,	damit	er besser lesen kann.	Ist die Lupe alt?	n	Lupe	0.44	0.05	0.09	0.2
+69	2	c	2	Ben hat keine_Lust, immer nur zurückzustecken.	Er besorgt	sich	eine	neue	Lesebrille,	damit	er problemlos die Zeitung lesen kann.	Ist die Lesebrille alt?	n	Brille	NA	0.03	0.06	3.02
+69	3	d	3	Ben hat keine_Lust, immer nur zurückzustecken.	Er besorgt	sich	eine	neue	Lupe,	damit	sich seine Augen maximal entspannen können.	Ist die Lupe alt?	n	Lupe	0.41	0.03	0.03	3.02
+70	0	a	1	Der_Raucher möchte seine_Zigarette anzünden.	Er holte sich aus der	Jackentasche	ein	kleines	Feuerzeug	und	knipste es an.	Ist das Feuerzeug groß?	n	Zeug	0.53	0.84	0.81	0.61
+70	1	b	2	Der_Raucher möchte seine_Zigarette anzünden.	Er holte sich aus der	Jackentasche	ein	kleines	Etui	und	hoffte, dass sich darin das Feuerzeug befand.	Ist das Etui groß?	n	Etui	NA	0.05	0.05	0.61
+70	2	c	3	Der_Mann hatte gerade nichts zu_tun.	Er holte sich aus der	Jackentasche	ein	kleines	Feuerzeug	und	zündete eine Kerze an.	Ist das Feuerzeug groß?	n	Zeug	0.5	0.19	0.21	2.5
+70	3	d	0	Der_Mann hatte gerade nichts zu_tun.	Er holte sich aus der	Jackentasche	ein	kleines	Etui	und	putzte seine Brille.	Ist das Etui groß?	n	Etui	NA	0.06	0.09	2.5
+71	0	a	2	Anna möchte das_schicke_Kleid im_Laden gern anprobieren.	Sie braucht	nun	eine	freie	Umkleidekabine	und	fragt den Verkäufer.	Hat sich Anna für einen Hosenanzug entschieden?	n	Kabine	0.3	0.67	0.65	1.22
+71	1	b	3	Anna möchte das_schicke_Kleid im_Laden gern anprobieren.	Sie braucht	nun	eine	freie	Verkäuferin	und	hofft auf eine gute Beratung.	Hat sich Anna für einen Hosenanzug entschieden?	n	Verkäufer	0.39	0.05	0.09	1.22
+71	2	c	0	Anna hat endlich eine_Vorauswahl getroffen.	Sie braucht	nun	eine	freie	Umkleidekabine	und	hängt die Kleider hinein.	Verzichtet Anna auf eine Vorauswahl?	n	Kabine	0.32	0.03	0.06	2.5
+71	3	d	1	Anna hat endlich eine_Vorauswahl getroffen.	Sie braucht	nun	eine	freie	Verkäuferin	und	hofft auf eine gute Beratung.	Verzichtet Anna auf eine Vorauswahl?	n	Verkäufer	0.33	0.03	0.03	2.5
+72	0	a	3	Dennis möchte Yvonne heute_Abend bitten, ihn im_nächsten_Sommer zu_heiraten.	Er hat	bereits	einen	wunderschönen	Ring	in	seiner Hosentasche.	Möchte Dennis eine Hochzeit vermeiden?	n	Ring	0.43	0.55	0.54	1.36
+72	1	b	0	Dennis möchte Yvonne heute_Abend bitten, ihn im_nächsten_Sommer zu_heiraten.	Er hat	bereits	einen	wunderschönen	Strauß	in	einem Blumenladen binden lassen.	Möchte Dennis eine Hochzeit vermeiden?	n	Strauß	0.39	0.05	0.08	1.36
+72	2	c	1	Dennis ist in_vielen_Dingen oft sehr_zögerlich und kann sich nur_schwer entscheiden.	Er hat	bereits	einen	wunderschönen	Ring	in	dem Geschäft entdeckt und zögert ihn zu kaufen.	Kann sich Dennis schnell entscheiden?	n	Ring	0.38	0.03	0.06	2.38
+72	3	d	2	Dennis ist in_vielen_Dingen oft sehr_zögerlich und kann sich nur_schwer entscheiden.	Er hat	bereits	einen	wunderschönen	Strauß	in	dem Geschäft entdeckt und zögert ihn zu kaufen.	Kann sich Dennis schnell entscheiden?	n	Strauß	0.31	0.06	0.09	2.38
+73	0	a	0	Detlef plante_diesmal einen_Camping-Trip.	Er kaufte	sich	ein	neues	Zelt	für	seine Kroatien-Reise.	Kauft sich Detlef ein neues Auto?	n	Zelt	0.37	0.85	0.82	0.59
+73	1	b	1	Detlef plante_diesmal einen_Camping-Trip.	Er kaufte	sich	ein	neues	Auto	für	den Campinganhänger.	Kauft sich Detlef ein neues Zelt?	n	Auto	0.3	0.05	0.09	0.59
+73	2	c	2	Detlef fiel wieder_ein, was er noch_brauchte.	Er kaufte	sich	ein	neues	Zelt	für	das nächste Festival.	Kauft sich Detlef ein neues Auto?	n	Zelt	0.39	0.03	0.03	2.88
+73	3	d	3	Detlef fiel wieder_ein, was er noch_brauchte.	Er kaufte	sich	ein	neues	Auto	für	seinen Camping-Trip.	Kauft sich Detlef ein neues Zelt?	n	Auto	0.34	0.03	0.06	2.88
+74	0	a	1	Die_Putzfrau sah das_nicht_besonders saubere_Bad und ärgerte_sich darüber.	Sie	nahm	einen	frischen	Lappen	aus	dem Schrank und machte sich an die Arbeit.	Machte die Putzfrau erstmal eine Pause?	n	Lappen	0.5	0.74	0.71	0.93
+74	1	b	2	Die_Putzfrau sah das_nicht_besonders saubere_Bad und ärgerte_sich darüber.	Sie	nahm	einen	frischen	Aufsatz	aus	dem Schrank und schrubbte das Waschbecken.	Schrubbte die Putzfrau die Badewanne?	n	Aufsatz	0.28	0.05	0.1	0.93
+74	2	c	3	Claudia überlegte nicht_lange, was sie jetzt noch_tun_konnte.	Sie	nahm	einen	frischen	Lappen	aus	dem Schrank und putzte die Türen.	Putzte Claudia die Fenster?	n	Lappen	0.46	0.19	0.21	2.82
+74	3	d	0	Claudia überlegte nicht_lange, was sie jetzt noch_tun_konnte.	Sie	nahm	einen	frischen	Aufsatz	aus	dem Schrank und schrubbte das Waschbecken.	Schrubbte Claudia die Badewanne?	n	Aufsatz	0.2	0.03	0.03	2.82
+76	0	a	3	Auf_dem_Heimweg steht Petra plötzlich vor_einer_tiefen Pfütze, in_die sie nicht hineinlaufen_möchte.	Sie weicht	auf	eine	trockene	Straße	aus,	um sich nasse Schuhe zu ersparen.	Übersieht Petra die Pfütze?	n	Straße	0.33	0.59	0.58	1.39
+76	1	b	0	Auf_dem_Heimweg steht Petra plötzlich vor_einer_tiefen Pfütze, in_die sie nicht hineinlaufen_möchte.	Sie weicht	auf	eine	trockene	Bank	aus,	um sich nasse Schuhe zu ersparen.	Übersieht Petra die Pfütze?	n	Bank	0.26	0.05	0.08	1.39
+76	2	c	1	Petra hat es an_diesem_Morgen sehr_eilig.	Sie weicht	auf	eine	trockene	Straße	aus,	weil sie keine Gummistiefel trägt.	Hat Petra an diesem Morgen ausreichend Zeit?	n	Straße	0.29	0.26	0.27	2.66
+76	3	d	2	Petra hat es an_diesem_Morgen sehr_eilig.	Sie weicht	auf	eine	trockene	Bank	aus,	um auf den Bus zu warten.	Hat Petra an diesem Morgen ausreichend Zeit?	n	Bank	0.21	0.03	0.03	2.66
+78	0	a	1	Die_Hofbetreiberin stellt_fest, dass in_den_Pferdeboxen nach_der_Nacht viel_Mist liegt.	Sie	nimmt	eine	große	Mistgabel	und	säubert die Box.	Nimmt die Hofbetreiberin eine große Karre?	n	Gabel	NA	0.58	0.57	0.99
+78	1	b	2	Die_Hofbetreiberin stellt_fest, dass in_den_Pferdeboxen nach_der_Nacht viel_Mist liegt.	Sie	nimmt	eine	große	Karre	und	befüllt diese mit Kraftfutter.	Nimmt die Hofbetreiberin eine große Mistgabel?	n	Karre	0.36	0.05	0.1	0.99
+78	2	c	3	Karla hat heute eigentlich gar_nicht viel_Zeit für_die_anstehenden Aufgaben.	Sie	nimmt	eine	große	Mistgabel	und	beseitigt den Misthaufen trotzdem.	Nimmt Karla eine große Karre?	n	Gabel	NA	0.03	0.03	2.54
+78	3	d	0	Karla hat heute eigentlich gar_nicht viel_Zeit für_die_anstehenden Aufgaben.	Sie	nimmt	eine	große	Karre	und	befüllt diese mit Kraftfutter.	Nimmt Karla eine große Mistgabel?	n	Karre	0.35	0.03	0.03	2.54
+80	0	a	3	Raik muss sein_Motorrad abdecken, weil es regnet.	Er holt aus der	Garage	eine	sichere	Plane	und	spannt sie über das Motorrad.	Wird die Plane über ein Auto gespannt?	n	Plane	0.5	0.59	0.58	1.26
+80	1	b	0	Raik muss sein_Motorrad abdecken, weil es regnet.	Er holt aus der	Garage	eine	sichere	Decke	und	legt sie über das Motorrad.	Wird die Decke über ein Auto gelegt?	n	Decke	0.39	0.05	0.08	1.26
+80	2	c	1	Raik ist gerne auf_alles vorbereitet.	Er holt aus der	Garage	eine	sichere	Plane	und	verstaut sie unter dem Sitz.	Wird die Plane im Kofferraum verstaut?	n	Plane	0.58	0.03	0.06	2.56
+80	3	d	2	Raik ist gerne auf_alles vorbereitet.	Er holt aus der	Garage	eine	sichere	Decke	und	verstaut sie unter dem Sitz.	Wird die Decke im Kofferraum verstaut?	n	Decke	0.37	0.03	0.03	2.56
+81	0	a	0	Die_Kellnerin bemerkt den_Gast, der sich gerade hingesetzt_hat.	Sie	nimmt	eine	neue	Karte	aus	der Schublade und bringt sie ihm.	Ist die Karte alt?	n	Karte	0.33	0.75	0.73	0.9
+81	1	b	1	Die_Kellnerin bemerkt den_Gast, der sich gerade hingesetzt_hat.	Sie	nimmt	eine	neue	Schale	aus	dem Regal und befüllt sie mit Brot.	Ist die Schale alt?	n	Schale	0.19	0.05	0.09	0.9
+81	2	c	2	Seit_geraumer_Zeit wird das_verträumte_Mädchen beobachtet.	Sie	nimmt	eine	neue	Karte	aus	der Schublade und starrt sie ewig an.	Ist die Karte alt?	n	Karte	0.26	0.03	0.03	2.96
+81	3	d	3	Seit_geraumer_Zeit wird das_verträumte_Mädchen beobachtet.	Sie	nimmt	eine	neue	Schale	aus	dem Schrank und starrt sie ewig an.	Ist die Schale alt?	n	Schale	0.19	0.03	0.03	2.96
+82	0	a	1	Elisa ist sich nicht_sicher, ob sie schwanger_ist.	Sie kauft	sich	einen	guten	Test	für	absolute Gewissheit.	Ist Elisa sich sicher, dass sie schwanger ist?	n	Test	0.41	0.95	0.9	0.21
+82	1	b	2	Elisa ist sich nicht_sicher, ob sie schwanger_ist.	Sie kauft	sich	einen	guten	Ratgeber	für	werdende Mütter.	Ist Elisa sich sicher, dass sie schwanger ist?	n	Ratgeber	0.26	0.05	0.05	0.21
+82	2	c	3	Elisa fühlt sich seit_ein_paar_Tagen verändert.	Sie kauft	sich	einen	guten	Test	für	die Feststellung einer Schwangerschaft.	Fühlt sich Elisa unverändert?	n	Test	0.38	0.1	0.12	2.86
+82	3	d	0	Elisa fühlt sich seit_ein_paar_Tagen verändert.	Sie kauft	sich	einen	guten	Ratgeber	für	werdende Mütter.	Fühlt sich Elisa unverändert?	n	Ratgeber	0.26	0.03	0.03	2.86
+83	0	a	2	Willi wollte das_viele_Laub im_Garten beseitigen.	Er nahm	sich	eine	große	Harke	aus	dem Schuppen und machte sich an die Arbeit.	Nahm sich Willi eine große Karre?	n	Harke	0.52	0.57	0.57	1.47
+83	1	b	3	Willi wollte das_viele_Laub im_Garten beseitigen.	Er nahm	sich	eine	große	Karre	aus	dem Schuppen und befüllte sie mit Laub.	Nahm sich Willi eine große Harke?	n	Karre	0.32	0.05	0.09	1.47
+83	2	c	0	Willi ist immer voller_Tatendrang.	Er nahm	sich	eine	große	Harke	aus	dem Schuppen und reinigte den Weg.	Nahm sich Willi eine große Karre?	n	Harke	0.38	0.03	0.03	2.76
+83	3	d	1	Willi ist immer voller_Tatendrang.	Er nahm	sich	eine	große	Karre	aus	dem Schuppen und befüllte sie mit Laub.	Nahm sich Willi eine große Harke?	n	Karre	0.32	0.03	0.03	2.76
+84	0	a	3	Sophie kann nach_der_Operation ihre_Beine nicht_mehr bewegen.	Sie	braucht	einen	maßgefertigten	Rollstuhl	mit	einem elektrischen Antrieb.	Reicht irgendein Rollstuhl aus?	n	Stuhl	0.42	0.82	0.79	0.73
+84	1	b	0	Sophie kann nach_der_Operation ihre_Beine nicht_mehr bewegen.	Sie	braucht	einen	maßgefertigten	Anzug	mit	einem leicht zu öffnenden Verschluss.	Reicht irgendein Anzug aus?	n	Anzug	0.39	0.05	0.08	0.73
+84	2	c	1	Sophie geht in_das_Geschäft, um sich die_möglichen_Modelle anzuschauen.	Sie	braucht	einen	maßgefertigten	Rollstuhl	mit	einem elektrischen Antrieb.	Reicht irgendein Rollstuhl aus?	n	Stuhl	0.32	0.03	0.06	1.65
+84	3	d	2	Sophie geht in_das_Geschäft, um sich die_möglichen_Modelle anzuschauen.	Sie	braucht	einen	maßgefertigten	Anzug	mit	einem taillierten Schnitt.	Reicht irgendein Anzug aus?	n	Anzug	0.44	0.16	0.18	1.65
+88	0	a	3	Anja bemerkt, dass ihre_Jackentaschen voller benutzter_Taschentücher sind.	Sie	sucht	einen	leeren	Mülleimer,	um	ihre Taschen zu leeren.	Möchte Anja den Mülleimer leeren?	n	Eimer	0.57	0.77	0.75	0.65
+88	1	b	0	Anja bemerkt, dass ihre_Jackentaschen voller benutzter_Taschentücher sind.	Sie	sucht	einen	leeren	Beutel,	um	ihre Taschentücher darin aufzubewahren.	Möchte Anja ihre Taschentücher wegwerfen?	n	Beutel	0.47	0.04	0.04	0.65
+88	2	c	1	Anja möchte nicht, dass ihre_neue_Hose ausbeult.	Sie	sucht	einen	leeren	Mülleimer,	um	ihre Taschen zu leeren.	Lässt Anja ihre Taschen befüllt?	n	Eimer	0.42	0.1	0.12	2.29
+88	3	d	2	Anja möchte nicht, dass ihre_neue_Hose ausbeult.	Sie	sucht	einen	leeren	Beutel,	um	ihre Taschen zu leeren.	Lässt Anja ihre Taschen befüllt?	n	Beutel	0.31	0.1	0.12	2.29
+90	0	a	1	Jakob will sich eine_Zigarette anzünden.	Er	nimmt	sein	buntes	Feuerzeug	und	sucht sich einen windgeschützten Platz.	Ist Jakob Nichtraucher?	n	Zeug	0.39	0.95	0.9	0.21
+90	1	b	2	Jakob will sich eine_Zigarette anzünden.	Er	nimmt	sein	buntes	Etui	und	dreht sich eine Zigarette.	Ist Jakob Nichtraucher?	n	Etui	NA	0.05	0.1	0.21
+90	2	c	3	Jakob ist gerade zu_Hause angekommen.	Er	nimmt	sein	buntes	Feuerzeug	und	zündet eine Kerze an.	Ist Jakob noch auf der Arbeit?	n	Zeug	0.45	0.03	0.06	2.76
+90	3	d	0	Jakob ist gerade zu_Hause angekommen.	Er	nimmt	sein	buntes	Etui	und	holt die Brille raus.	Ist Jakob noch auf der Arbeit?	n	Etui	NA	0.03	0.03	2.76
+91	0	a	2	Stephanie muss das_ganze_Geschirr auf_einmal ins_Wohnzimmer tragen.	Sie	holt	ein	stabiles	Tablett	und	stapelt das Geschirr darauf.	Holt Stephanie einen Korb?	n	Tablett	0.38	0.86	0.83	0.57
+91	1	b	3	Stephanie muss das_ganze_Geschirr auf_einmal ins_Wohnzimmer tragen.	Sie	holt	ein	stabiles	Brett	und	stapelt das Geschirr darauf.	Holt Stephanie einen Korb?	n	Brett	0.44	0.05	0.09	0.57
+91	2	c	0	Stephanie war schon_immer ein_sehr hilfsbereites_Mädchen.	Sie	holt	ein	stabiles	Tablett	und	räumt das Geschirr ab.	Holt Stephanie einen Korb?	n	Tablett	0.31	0.09	0.12	2.84
+91	3	d	1	Stephanie war schon_immer ein_sehr hilfsbereites_Mädchen.	Sie	holt	ein	stabiles	Brett	und	stapelt das Geschirr darauf.	Holt Stephanie einen Korb?	n	Brett	0.36	0.09	0.12	2.84
+92	0	a	3	Die_Köchin möchte die_heiße_Suppe auf_den_Tellern verteilen.	Sie	nimmt	eine	große	Kelle	aus	der Schublade, um die Suppe aufzutun.	Ist die Kelle klein?	n	Kelle	0.49	0.86	0.83	0.55
+92	1	b	0	Die_Köchin möchte die_heiße_Suppe auf_den_Tellern verteilen.	Sie	nimmt	eine	große	Portion	aus	dem Topf und befüllt den Teller.	Ist die Portion klein?	n	Portion	0.56	0.05	0.08	0.55
+92	2	c	1	Christa muss sich, wie_so_oft, um_alles alleine kümmern.	Sie	nimmt	eine	große	Kelle	aus	dem Schubfach und tut das Essen auf.	Ist die Kelle klein?	n	Kelle	0.35	0.03	0.03	3.03
+92	3	d	2	Christa muss sich, wie_so_oft, um_alles alleine kümmern.	Sie	nimmt	eine	große	Portion	aus	dem Topf und befüllt den Teller.	Ist die Portion klein?	n	Portion	0.43	0.03	0.03	3.03
+93	0	a	0	Der_Lehrer muss die_Schultafel vor_der_nächsten Unterrichtsstunde reinigen.	Er	nimmt	einen	herumliegenden	Schwamm	und	macht sich an die Arbeit.	Lässt der Lehrer die Arbeit liegen?	n	Schwamm	0.3	0.9	0.86	0.33
+93	1	b	1	Der_Lehrer muss die_Schultafel vor_der_nächsten Unterrichtsstunde reinigen.	Er	nimmt	einen	herumliegenden	Lappen	und	macht sich an die Arbeit.	Lässt der Lehrer die Arbeit liegen?	n	Lappen	0.39	0.1	0.14	0.33
+93	2	c	2	Nikita hat nach_der_Stunde noch ein_Elterngespräch.	Er	nimmt	einen	herumliegenden	Schwamm	und	reinigt zuvor die Tafel.	Bleibt die Tafel verschmutzt?	n	Schwamm	0.4	0.03	0.03	2.24
+93	3	d	3	Nikita hat nach_der_Stunde noch ein_Elterngespräch.	Er	nimmt	einen	herumliegenden	Lappen	und	reinigt zuvor die Tafel.	Bleibt die Tafel verschmutzt?	n	Lappen	0.44	0.03	0.03	2.24
+94	0	a	1	Einer_von_Wandas Zähnen hat ein_Loch.	Der Zahnarzt sagt, sie	braucht	eine	neue	Füllung	und	vereinbart einen Termin.	Sind Wandas Zähne kariesfrei?	n	Füllung	0.12	0.79	0.76	0.81
+94	1	b	2	Einer_von_Wandas Zähnen hat ein_Loch.	Der Zahnarzt sagt, sie	braucht	eine	neue	Brücke	und	vereinbart einen Termin.	Sind Wandas Zähne kariesfrei?	n	Brücke	0.36	0.05	0.1	0.81
+94	2	c	3	Wanda achtet sehr auf_ihre_Erscheinung.	Der Zahnarzt sagt, sie	braucht	eine	neue	Füllung	und	vereinbart einen Termin.	Ist Wanda ihr Aussehen egal?	n	Füllung	0.13	0.13	0.15	1.77
+94	3	d	0	Wanda achtet sehr auf_ihre_Erscheinung.	Der Zahnarzt sagt, sie	braucht	eine	neue	Brücke	und	vereinbart einen Termin.	Ist Wanda ihr Aussehen egal?	n	Brücke	0.35	0.03	0.06	1.77
+95	0	a	2	Der_Mann, der sein_Fahrzeug vor_der_Botschaft parkt, ist ein_Terrorist.	Im Kofferraum hat	er	eine	riesige	Bombe	aus	Nitroglycerin versteckt.	Ist die Bombe aus Schaumstoff?	n	Bombe	0.43	0.86	0.83	0.57
+95	1	b	3	Der_Mann, der sein_Fahrzeug vor_der_Botschaft parkt, ist ein_Terrorist.	Im Kofferraum hat	er	eine	riesige	Kalaschnikow	aus	dem Waffenlager versteckt.	Ist die Kalaschnikow aus Schaumstoff?	n	Kalaschnikow	0.43	0.05	0.09	0.57
+95	2	c	0	Vor_dem_Hochhaus hat Henry sein_Fahrzeug geparkt.	Im Kofferraum hat	er	eine	riesige	Bombe	aus	Schaumstoff für eine Theatervorstellung.	Ist die Bombe aus Nitroglycerin?	n	Bombe	0.35	0.03	0.03	2.66
+95	3	d	1	Vor_dem_Hochhaus hat Henry sein_Fahrzeug geparkt.	Im Kofferraum hat	er	eine	riesige	Kalaschnikow	aus	Schaumstoff für eine Theatervorstellung.	Ist die Kalaschnikow geladen?	n	Kalaschnikow	0.37	0.03	0.03	2.66
+96	0	a	3	Der_Vater möchte aus_der_Spanplatte ein_Holzpuzzle für_seinen_Sohn machen.	Er	nimmt	eine	moderne	Säge	und	schneidet ein Stück Holz ab.	Ist die Säge altmodisch?	n	Säge	0.3	0.59	0.58	1.26
+96	1	b	0	Der_Vater möchte aus_der_Spanplatte ein_Holzpuzzle für_seinen_Sohn machen.	Er	nimmt	eine	moderne	Maschine	und	bearbeitet die Plattenoberfläche.	Ist die Maschine altmodisch?	n	Maschine	0.3	0.09	0.12	1.26
+96	2	c	1	David war für_seine_geschickten_Hände bekannt.	Er	nimmt	eine	moderne	Säge	und	bearbeitet das Holz.	Ist die Säge altmodisch?	n	Säge	0.3	0.06	0.09	3.12
+96	3	d	2	David war für_seine_geschickten_Hände bekannt.	Er	nimmt	eine	moderne	Maschine	und	bearbeitet die Oberfläche des Balkens.	Ist die Maschine altmodisch?	n	Maschine	0.34	0.06	0.09	3.12
+97	0	a	0	Der_Briefmarkensammler möchte die_Ränder der_Briefmarke aus_der_Nähe betrachten.	Er nimmt	sich	eine	alte	Lupe,	um	mehr erkennen zu können.	Nimmt sich der Briefmarkensammler eine Brille?	n	Lupe	0.49	0.95	0.91	0.2
+97	1	b	1	Der_Briefmarkensammler möchte die_Ränder der_Briefmarke aus_der_Nähe betrachten.	Er nimmt	sich	eine	alte	Marke,	um	sie mit der Lupe zu betrachten.	Nimmt sich der Briefmarkensammler eine Brille?	n	Marke	0.24	0.05	0.09	0.2
+97	2	c	2	Raphael hat seine_neueste_Errungenschaft sorgsam_einsortiert.	Er nimmt	sich	eine	alte	Lupe,	um	das Motiv genauer zu betrachten.	Nimmt sich Raphael eine Brille?	n	Lupe	0.5	0.03	0.03	2.91
+97	3	d	3	Raphael hat seine_neueste_Errungenschaft sorgsam_einsortiert.	Er nimmt	sich	eine	alte	Marke,	um	das Motiv genauer zu betrachten.	Nimmt sich Raphael eine Brille?	n	Marke	0.25	0.03	0.03	2.91
+99	0	a	2	Brigittes_Brille soll während_der_Reise nicht beschädigt_werden.	Sie kauft	sich	ein	stabiles	Etui	und	schließt eine Versicherung ab.	Verzichtet Brigitte auf eine Versicherung?	n	Etui	NA	0.86	0.83	0.57
+99	1	b	3	Brigittes_Brille soll während_der_Reise nicht beschädigt_werden.	Sie kauft	sich	ein	stabiles	Gestell	und	ein gutes Etui.	Verzichtet Brigitte auf ein gutes Etui?	n	Gestell	0.34	0.05	0.09	0.57
+99	2	c	0	Brigittes_Tollpatschigkeit macht ihr sehr_zu_schaffen.	Sie kauft	sich	ein	stabiles	Etui	und	hofft, dass ihre Brille darin gut geschützt ist.	Ist es Brigitte egal, ob ihre Brille ausreichend geschützt ist?	n	Etui	NA	0.03	0.03	2.23
+99	3	d	1	Brigittes_Tollpatschigkeit macht ihr sehr_zu_schaffen.	Sie kauft	sich	ein	stabiles	Gestell	und	hofft, dass ihre Brille diesmal länger hält.	Ist es Brigitte egal, ob ihre Brille gut hält?	n	Gestell	0.3	0.03	0.03	2.23
+101	0	a	0	Der_Tourist möchte die_wunde_Stelle an_seiner_Wade mit_etwas einreiben.	Er kauft	sich	eine	neue	Salbe	und	reibt seine Wade damit ein.	Ignoriert der Tourist die wunde Stelle an der Wade?	n	Salbe	0.24	0.8	0.77	0.5
+101	1	b	1	Der_Tourist möchte die_wunde_Stelle an_seiner_Wade mit_etwas einreiben.	Er kauft	sich	eine	neue	Creme	und	dazu einen Verband.	Ignoriert der Tourist die wunde Stelle an der Wade?	n	Creme	0.17	0.2	0.23	0.5
+101	2	c	2	Johannes möchte heute noch_einige_Besorgungen machen.	Er kauft	sich	eine	neue	Salbe	und	entsorgt die alten Pflaster.	Vergisst Johannes seine Besorgungen zu machen?	n	Salbe	0.18	0.03	0.03	2.65
+101	3	d	3	Johannes möchte heute noch_einige_Besorgungen machen.	Er kauft	sich	eine	neue	Creme	und	hofft, dass sie gut ist.	Vergisst Johannes seine Besorgungen zu machen?	n	Creme	0.11	0.03	0.03	2.65
+102	0	a	1	Der_Farmer will den_Dieb, den er auf_seinem_Hof erwischt_hat, fesseln.	Er	nimmt	sein	schweres	Seil	und	bindet die Hände fest.	Ist das Seil leicht?	n	Seil	0.41	0.68	0.67	1.02
+102	1	b	2	Der_Farmer will den_Dieb, den er auf_seinem_Hof erwischt_hat, fesseln.	Er	nimmt	sein	schweres	Gewehr	und	stellt es zur Abschreckung an die Wand.	Ist das Gewehr leicht?	n	Gewehr	0.45	0.16	0.19	1.02
+102	2	c	3	Matheo möchte seinen_Hof entrümpeln.	Er	nimmt	sein	schweres	Seil	und	schleppt ein altes Gerät ab.	Ist das Seil leicht?	n	Seil	0.34	0.03	0.03	2.27
+102	3	d	0	Matheo möchte seinen_Hof entrümpeln.	Er	nimmt	sein	schweres	Gewehr	und	verschließt es im Schrank.	Ist das Gewehr leicht?	n	Gewehr	0.34	0.03	0.03	2.27
+103	0	a	2	Der_Chemiker möchte das_Gemisch im_Reagenzglas erhitzen.	Er	holt	einen	alten	Bunsenbrenner	und	erhitzt das Gemisch.	Ist der Bunsenbrenner neu?	n	Brenner	NA	0.9	0.87	0.38
+103	1	b	3	Der_Chemiker möchte das_Gemisch im_Reagenzglas erhitzen.	Er	holt	einen	alten	Tiegel	und	sucht nach einem Bunsenbrenner.	Ist der Tiegel neu?	n	Tiegel	NA	0.04	0.04	0.38
+103	2	c	0	Michael arbeitet seit_vielen_Jahren im_selben_Institut.	Er	holt	einen	alten	Bunnsenbrenner	und	sterilisiert eine Pipette.	Ist der Bunsenbrenner neu?	n	Brenner	NA	0.03	0.03	2.47
+103	3	d	1	Michael arbeitet seit_vielen_Jahren im_selben_Institut.	Er	holt	einen	alten	Tiegel	und	beginnt mit dem Experiment.	Ist der Tiegel neu?	n	Tiegel	NA	0.03	0.03	2.47
+104	0	a	3	Der_Müller möchte das_frische_Mehl gleich_abfüllen.	Er nimmt	sich	einen	großen	Sack	und	füllt das Mehl hinein.	Nimmt sich der Müller einen großen Eimer?	n	Sack	0.5	0.45	0.46	1.77
+104	1	b	0	Der_Müller möchte das_frische_Mehl gleich_abfüllen.	Er nimmt	sich	einen	großen	Beutel	und	füllt das Mehl hinein.	Nimmt sich der Müller einen großen Eimer?	n	Beutel	0.46	0.05	0.08	1.77
+104	2	c	1	Hannes war fast_drei_Monate krankgeschrieben.	Er nimmt	sich	einen	großen	Sack	und	sortiert alte Sachen aus.	Nimmt sich Hannes einen großen Karton?	n	Sack	0.42	0.03	0.03	2.98
+104	3	d	2	Hannes war fast_drei_Monate krankgeschrieben.	Er nimmt	sich	einen	großen	Beutel	und	sortiert alte Sachen aus.	Nimmt sich Hannes einen großen Karton?	n	Beutel	0.35	0.03	0.03	2.98
+105	0	a	0	Der_Hausbesitzer möchte die_Mäuse in_seinem_Keller vertreiben und wünscht_sich sowieso ein_Haustier.	Er	will	eine	flinke	Katze	kaufen,	die die Mäuse einschüchtern soll.	Ist der Hausbesitzer gegen Haustiere?	n	Katze	0.47	0.85	0.82	0.59
+105	1	b	1	Der_Hausbesitzer möchte die_Mäuse in_seinem_Keller vertreiben und wünscht_sich sowieso ein_Haustier.	Er	will	eine	flinke	Ratte	kaufen,	die die Mäuse einschüchtern soll.	Ist der Hausbesitzer gegen Haustiere?	n	Ratte	0.45	0.05	0.09	0.59
+105	2	c	2	Konstantin hat sich in_all_den_Jahren so_einiges angeschafft.	Er	will	eine	flinke	Katze	kaufen,	die die Mäuse im Keller vertreiben soll.	Hat Konstantin auf Anschaffungen verzichtet?	n	Katze	0.31	0.03	0.06	3.13
+105	3	d	3	Konstantin hat sich in_all_den_Jahren so_einiges angeschafft.	Er	will	eine	flinke	Ratte	kaufen,	die ihm Gesellschaft leistet.	Hat Konstantin auf Anschaffungen verzichtet?	n	Ratte	0.3	0.03	0.03	3.13
+106	0	a	1	Die_Ärztin möchte den_Patienten abhören.	Sie	nimmt	ein	kleines	Stethoskop	und	hört den Patienten ab.	Verzichtet die Ärztin darauf, den Patienten abzuhören?	n	Stethoskop	0.45	0.63	0.62	0.95
+106	1	b	2	Die_Ärztin möchte den_Patienten abhören.	Sie	nimmt	ein	kleines	Wattepad	und	reinigt zuvor die Wunde.	Verzichtet die Ärztin darauf, den Patienten abzuhören?	n	Pad	NA	0.05	0.05	0.95
+106	2	c	3	Elisabeth hat sich vor_kurzem selbstständig gemacht.	Sie	nimmt	ein	kleines	Stethoskop	und	hängt es sich um den Hals.	Ist Elisabeth eine Angestellte?	n	Stethoskop	0.18	0.03	0.03	2.52
+106	3	d	0	Elisabeth hat sich vor_kurzem selbstständig gemacht.	Sie	nimmt	ein	kleines	Wattepad	und	entfernt den Nagelack.	Ist Elisabeth eine Angestellte?	n	Pad	NA	0.03	0.03	2.52
+107	0	a	2	Die_Bauarbeiter können den_Asphalt jetzt_schon glätten.	Sie	benutzen	eine	massive	Walze,	um	die Straße zu bearbeiten.	Wird ein Gehweg gebaut?	n	Walze	0.31	0.67	0.65	1.06
+107	1	b	3	Die_Bauarbeiter können den_Asphalt jetzt_schon glätten.	Sie	benutzen	eine	massive	Platte,	um	den Boden zuvor ebenerdig zu machen.	Bleibt der Boden wellig?	n	Platte	0.26	0.05	0.09	1.06
+107	2	c	0	Die_Männer haben genaue_Anweisungen erhalten.	Sie	benutzen	eine	massive	Walze,	um	die noch unasphaltierte Fläche zu glätten.	Soll die Fläche unasphaltiert bleiben?	n	Walze	0.28	0.03	0.03	2.38
+107	3	d	1	Die_Männer haben genaue_Anweisungen erhalten.	Sie	benutzen	eine	massive	Platte,	um	die noch unasphaltierte Fläche zu glätten.	Soll die Fläche unasphaltiert bleiben?	n	Platte	0.16	0.16	0.18	2.38
+108	0	a	3	Der_Millionär stellte_fest, dass die_Einbrüche in_der_Gegend zugenommen hatten.	Er	brauchte	eine	neue	Alarmanlage	und	eine Überwachungskamera.	Haben die Einbrüche in der Gegend zugenommen?	y	Anlage	0.25	0.59	0.58	1.51
+108	1	b	0	Der_Millionär stellte_fest, dass die_Einbrüche in_der_Gegend zugenommen hatten.	Er	brauchte	eine	neue	Beraterin	und	eine Überwachungskamera.	Haben die Einbrüche in der Gegend zugenommen?	y	Berater	0.3	0.04	0.04	1.51
+108	2	c	1	Thorsten hatte andere_Pläne als_seine_Frau.	Er	brauchte	eine	neue	Alarmanlage	und	kaufte stattdessen ein neues Auto.	Hat Thorsten andere Pläne als seine Frau?	y	Anlage	0.2	0.03	0.03	2.9
+108	3	d	2	Thorsten hatte andere_Pläne als_seine_Frau.	Er	brauchte	eine	neue	Beraterin	und	hielt die Instandsetzung seiner Alarmanlage für unnötig.	Hat Thorsten andere Pläne als seine Frau?	y	Berater	0.41	0.03	0.03	2.9
+109	0	a	0	Die_Sportlehrerin möchte den_Schülern die_Rückwärtsrolle vorführen.	Sie	holt	eine	weiche	Matte	aus	dem Schrank und macht es ihnen vor.	Ist die Matte dünn?	y	Matte	0.4	0.9	0.86	0.33
+109	1	b	1	Die_Sportlehrerin möchte den_Schülern die_Rückwärtsrolle vorführen.	Sie	holt	eine	weiche	Matratze	aus	dem Schrank und übt erstmal zuhause.	Ist die Matratze dünn?	y	Matratze	0.26	0.05	0.05	0.33
+109	2	c	2	Angelina ärgert sich über_die_vielen_Vertretungsstunden.	Sie	holt	eine	weiche	Matte	aus	dem Schrank und beginnt mit ihrer Yogaeinheit.	Ist die Matte dünn?	y	Matte	0.55	0.06	0.09	2.2
+109	3	d	3	Angelina ärgert sich über_die_vielen_Vertretungsstunden.	Sie	holt	eine	weiche	Matratze	aus	dem Schrank und beginnt mit ihrer Yogaeinheit.	Ist die Matratze dünn?	y	Matratze	0.45	0.03	0.03	2.2
+110	0	a	1	Der_Bestseller weicht_kaum von_der_Vorlage Moby_Dick ab:	Die Protagonisten	jagen	einen	großen	Wal,	um	Rache zu nehmen.	Wollen sich die Protagonisten rächen?	y	Wal	0.39	0.84	0.81	0.61
+110	1	b	2	Der_Bestseller weicht_kaum von_der_Vorlage Moby_Dick ab:	Die Protagonisten	jagen	einen	großen	Bären,	um	Rache zu nehmen.	Wollen sich die Protagonisten rächen?	y	Bären	0.46	0.05	0.1	0.61
+110	2	c	3	Wie die_Geschichte weiter_geht, lässt sich schnell erahnen.	Die Protagonisten	jagen	einen	großen	Wal,	um	ihn im Meeresmuseum einzusperren.	Soll ein Wal im Meeresmuseum eingesperrt werden?	y	Wal	0.35	0.03	0.03	2.56
+110	3	d	0	Wie die_Geschichte weiter_geht, lässt sich schnell erahnen.	Die Protagonisten	jagen	einen	großen	Bären,	um	ihn in den Zoo zu stecken.	Soll ein Bär in den Zoo gesteckt werden?	y	Bären	0.42	0.03	0.03	2.56
+111	0	a	2	Die_Großmutter möchte im_Wald Pilze sammeln.	Sie	nimmt	ihren	alten	Korb	und	macht sich auf den Weg.	Nimmt sich die Großmutter einen Beutel?	y	Korb	0.52	0.76	0.74	0.93
+111	1	b	3	Die_Großmutter möchte im_Wald Pilze sammeln.	Sie	nimmt	ihren	alten	Beutel	und	macht sich auf den Weg.	Nimmt sich die Großmutter einen Korb?	y	Beutel	0.44	0.05	0.09	0.93
+111	2	c	0	Helga wartet sehnsüchtig auf_ihre_Enkelkinder.	Sie	nimmt	ihren	alten	Korb	und	bereitet ein Picknick vor.	Nimmt sich Helga einen Beutel?	y	Korb	0.49	0.03	0.03	2.93
+111	3	d	1	Helga wartet sehnsüchtig auf_ihre_Enkelkinder.	Sie	nimmt	ihren	alten	Beutel	und	befüllt ihn mit Süßigkeiten.	Nimmt sich Helga einen Korb?	y	Beutel	0.38	0.03	0.03	2.93
+112	0	a	3	Der_Holzfäller kann den_dicken_Baum mit_der_Axt nicht_fällen.	Er	holt	eine	große	Kettensäge	und	fällt den Baum.	Reicht eine Axt nicht aus, um den Baum zu fällen?	y	Säge	0.43	0.73	0.71	1.01
+112	1	b	0	Der_Holzfäller kann den_dicken_Baum mit_der_Axt nicht_fällen.	Er	holt	eine	große	Tasse	und	macht erstmal eine Kaffeepause.	Reicht eine Axt nicht aus, um den Baum zu fällen?	y	Tasse	0.32	0.05	0.08	1.01
+112	2	c	1	Heinz muss heute ohne_seinen_Kollegen arbeiten.	Er	holt	eine	große	Kettensäge	und	beseitigt störende Äste.	Muss Heinz heute auf seinen Kollegen verzichten?	y	Säge	0.34	0.03	0.06	2.51
+112	3	d	2	Heinz muss heute ohne_seinen_Kollegen arbeiten.	Er	holt	eine	große	Tasse	und	macht erstmal eine Kaffeepause.	Muss Heinz heute auf seinen Kollegen verzichten?	y	Tasse	0.24	0.19	0.21	2.51
+113	0	a	0	Der_Schriftsteller möchte seinen_Roman verfilmen_lassen.	Er	schreibt	ein	detailliertes	Drehbuch	und	schickt es an einen Filmproduzenten.	Ist das Drehbuch detailliert?	y	Buch	0.23	0.85	0.82	0.52
+113	1	b	1	Der_Schriftsteller möchte seinen_Roman verfilmen_lassen.	Er	schreibt	ein	detailliertes	Skript	und	wartet auf ein gutes Angebot.	Ist das Skript detailliert?	y	Skript	0.26	0.1	0.14	0.52
+113	2	c	2	Patrick hat ganz_genaue_Vorstellungen, was geschehen_soll.	Er	schreibt	ein	detailliertes	Drehbuch	und	schickt es an den Produzenten.	Ist das Drehbuch detailliert?	y	Buch	0.22	0.38	0.38	2.11
+113	3	d	3	Patrick hat ganz_genaue_Vorstellungen, was geschehen_soll.	Er	schreibt	ein	detailliertes	Skript	und	lädt neue Bewerber ein.	Ist das Skript detailliert?	y	Skript	0.3	0.03	0.06	2.11
+114	0	a	1	Die_Soldaten müssen_gleich aus_dem_Flugzeug springen.	Jeder schnappt	sich	einen	gesicherten	Fallschirm	und	hält sich bereit.	Halten sich die Soldaten bereit?	y	Schirm	0.4	0.89	0.86	0.34
+114	1	b	2	Die_Soldaten müssen_gleich aus_dem_Flugzeug springen.	Jeder schnappt	sich	einen	gesicherten	Sack	und	einen Fallschirm.	Schnappt sich jeder Soldat einen Fallschirm?	y	Sack	0.56	0.11	0.14	0.34
+114	2	c	3	Der_Ablauf in_dieser_Trainingseinheit ist allen_Teilnehmern klar.	Jeder schnappt	sich	einen	gesicherten	Fallschirm	und	übt den Absprung.	Wird der Absprung geübt?	y	Schirm	0.22	0.03	0.03	2.52
+114	3	d	0	Der_Ablauf in_dieser_Trainingseinheit ist allen_Teilnehmern klar.	Jeder schnappt	sich	einen	gesicherten	Sack	und	übt den Absprung.	Wird der Absprung geübt?	y	Sack	0.43	0.03	0.03	2.52
+115	0	a	2	Sebastian will den_Boden vor_dem_Haus fegen.	Er	nimmt	seinen	alten	Besen	aus	der Kammer und macht sich an die Arbeit.	Nimmt sich Sebastian einen Besen?	y	Besen	0.55	0.9	0.87	0.38
+115	1	b	3	Sebastian will den_Boden vor_dem_Haus fegen.	Er	nimmt	seinen	alten	Anorak	aus	der Kammer und macht sich an die Arbeit.	Nimmt sich Sebastian einen Anorak?	y	Anorak	NA	0.04	0.04	0.38
+115	2	c	0	Sebastian hat sich für_heute Urlaub genommen.	Er	nimmt	seinen	alten	Besen	aus	der Kammer und entfernt Spinnweben.	Nimmt sich Sebastian einen Besen?	y	Besen	0.4	0.03	0.03	2.88
+115	3	d	1	Sebastian hat sich für_heute Urlaub genommen.	Er	nimmt	seinen	alten	Anorak	aus	der Kammer und geht in den Garten.	Nimmt sich Sebastian einen Anorak?	y	Anorak	NA	0.03	0.03	2.88
+116	0	a	3	Marlies möchte am_Abend nicht_mehr etwas_Schweres essen.	Sie macht	sich	einen	leckeren	Salat	mit	einem leichten Dressing.	Möchte Marlies an diesem Abend auf schweres Essen verzichten?	y	Salat	0.36	0.91	0.88	0.37
+116	1	b	0	Marlies möchte am_Abend nicht_mehr etwas_Schweres essen.	Sie macht	sich	einen	leckeren	Joghurt	mit	frischen Früchten.	Möchte Marlies an diesem Abend auf schweres Essen verzichten?	y	Joghurt	0.31	0.05	0.08	0.37
+116	2	c	1	Marlies weiß genau, welchen Film sie gleich_sehen_wird.	Sie macht	sich	einen	leckeren	Salat	mit	einem leichten Dressing, bevor der Film startet.	Weiß Marlies, welchen Film sie sehen möchte?	y	Salat	0.18	0.06	0.09	2.45
+116	3	d	2	Marlies weiß genau, welchen Film sie gleich_sehen_wird.	Sie macht	sich	einen	leckeren	Joghurt	mit	frischen Früchten, bevor der Film startet.	Weiß Marlies, welchen Film sie sehen möchte?	y	Joghurt	0.15	0.03	0.03	2.45
+117	0	a	0	Ruprecht will den_Nagel in_die_Wand schlagen.	Er	nimmt	seinen	geliebten	Hammer	und	macht sich an die Arbeit.	Macht sich Ruprecht mit seinem Hammer an die Arbeit?	y	Hammer	0.52	0.9	0.86	0.39
+117	1	b	1	Ruprecht will den_Nagel in_die_Wand schlagen.	Er	nimmt	seinen	geliebten	Pokal	und	bringt ihn erstmal in Sicherheit.	Bringt Ruprecht seinen Pokal in Sicherheit?	y	Pokal	0.19	0.05	0.09	0.39
+117	2	c	2	Ruprecht erwartet in_wenigen_Minuten Besuch.	Er	nimmt	seinen	geliebten	Hammer	und	bringt ihn zurück in den Werkzeugschuppen.	Bringt Ruprecht seinen Hammer in den Schuppen?	y	Hammer	0.43	0.03	0.03	2.89
+117	3	d	3	Ruprecht erwartet in_wenigen_Minuten Besuch.	Er	nimmt	seinen	geliebten	Pokal	und	stellt ihn auf den Kaminsims.	Stellt Ruprecht seinen Pokal auf den Kaminsims?	y	Pokal	0.23	0.03	0.03	2.89
+118	0	a	1	Der_Zahnarzt muss seinem_Patienten eine_Aufbissschiene anfertigen.	Er	macht	einen	neuen	Abdruck	und	erstellt einen Kostenvoranschlag.	Wird ein neuer Abdruck gemacht?	y	Abdruck	0.26	0.89	0.86	0.41
+118	1	b	2	Der_Zahnarzt muss seinem_Patienten eine_Aufbissschiene anfertigen.	Er	macht	einen	neuen	Termin	und	erstellt einen Kostenvoranschlag.	Wird ein neuer Termin vereinbart?	y	Termin	0.29	0.05	0.1	0.41
+118	2	c	3	Georg muss sehr_präzise arbeiten.	Er	macht	einen	neuen	Abdruck	und	passt dann die Schiene an.	Wird ein neuer Abdruck gemacht?	y	Abdruck	0.28	0.03	0.03	2.76
+118	3	d	0	Georg muss sehr_präzise arbeiten.	Er	macht	einen	neuen	Termin	und	erstellt einen Kostenvoranschlag.	Wird ein neuer Termin vereinbart?	y	Termin	0.31	0.03	0.06	2.76
+119	0	a	2	Es hat_geregnet und Lotte möchte die_Gartenmöbel trocken_wischen.	Sie	holt	einen	sauberen	Lappen	und	wischt die Möbel ab.	Ist der Lappen sauber?	y	Lappen	0.52	0.67	0.65	1.06
+119	1	b	3	Es hat_geregnet und Lotte möchte die_Gartenmöbel trocken_wischen.	Sie	holt	einen	sauberen	Schwamm	und	entfernt das Regenwasser.	Ist der Schwamm sauber?	y	Schwamm	0.45	0.14	0.17	1.06
+119	2	c	0	Eigentlich hatte Lotte ganz andere Pläne an_diesem_Nachmittag.	Sie	holt	einen	sauberen	Lappen	und	putzt stattdessen die Fenster.	Ist der Lappen sauber?	y	Lappen	0.42	0.38	0.38	2.01
+119	3	d	1	Eigentlich hatte Lotte ganz andere Pläne an_diesem_Nachmittag.	Sie	holt	einen	sauberen	Schwamm	und	putzt stattdessen das Bad.	Ist der Schwamm sauber?	y	Schwamm	0.39	0.03	0.03	2.01
+120	0	a	3	Der_Pilot möchte die_Passagiere begrüßen und sie über_die_geplante Flugroute informieren.	Er	macht	eine	neue	Ansage	mit	seinem Mikrofon.	Möchte der Pilot die Gäste begrüßen?	y	Ansage	0.4	0.5	0.5	1.64
+120	1	b	0	Der_Pilot möchte die_Passagiere begrüßen und sie über_die_geplante Flugroute informieren.	Er	macht	eine	neue	Erfahrung	mit	seinem jungen Team und ist bestens gelaunt.	Möchte der Pilot die Gäste begrüßen?	y	Erfahrung	0.48	0.05	0.08	1.64
+120	2	c	1	Christian_und_sein_Team können sich stets aufeinander_verlassen.	Er	macht	eine	neue	Ansage	mit	seinem Mikrofon und informiert über die Flugroute.	Können sich Christian und sein Team aufeinander verlassen?	y	Ansage	0.39	0.03	0.06	3.19
+120	3	d	2	Christian_und_sein_Team können sich stets aufeinander_verlassen.	Er	macht	eine	neue	Erfahrung	mit	seinem jungen Team und ist bestens gelaunt.	Können sich Christian und sein Team aufeinander verlassen?	y	Erfahrung	0.54	0.1	0.12	3.19
+121	0	a	0	Josephine wollte den_Staubsauger im_Schlafzimmer anschließen.	Sie	suchte	eine	passende	Steckdose	in	dem Zimmer und fing an zu saugen.	Suchte Josephine nach einer Steckdose?	y	Steckdose	0.27	0.95	0.91	0.2
+121	1	b	1	Josephine wollte den_Staubsauger im_Schlafzimmer anschließen.	Sie	suchte	eine	passende	Kabeltrommel	in	der Kiste, bevor sie den Staubsauger anschloss.	Suchte Josephine nach einer Kabeltrommel?	y	Trommel	NA	0.05	0.09	0.2
+121	2	c	2	Josephine hatte sich am_Nachmittag mit_ihrer Freundin verabredet.	Sie	suchte	eine	passende	Steckdose	in	in dem Zimmer, um noch vorher Staub zu saugen.	Suchte Josephine nach einer Steckdose?	y	Steckdose	0.21	0.03	0.03	2.42
+121	3	d	3	Josephine hatte sich am_Nachmittag mit_ihrer Freundin verabredet.	Sie	suchte	eine	passende	Kabeltrommel	in	der Kiste für den Staubsauger, um noch vorher die Küche zu saugen.	Suchte Josephine nach einer Kabeltrommel?	y	Trommel	NA	0.03	0.03	2.42
+122	0	a	1	Jan_und_Marie hatten wirklich_gehofft, dass ihr_drittes_Kind ein_Junge werden_würde.	Sie	bekamen	ihr	hübsches	Mädchen	und	waren trotzdem sehr froh.	Hatten sich Jan und Marie einen Jungen gewünscht?	y	Mädchen	0.65	0.79	0.76	0.73
+122	1	b	2	Jan_und_Marie hatten wirklich_gehofft, dass ihr_drittes_Kind ein_Junge werden_würde.	Sie	bekamen	ihr	hübsches	Baby	und	waren sehr froh, dass es ein Junge war.	Hatten sich Jan und Marie einen Jungen gewünscht?	y	Baby	0.56	0.05	0.1	0.73
+122	2	c	3	Jan_und_Marie hatten stets das_Glück auf_ihrer_Seite.	Sie	bekamen	ihr	hübsches	Mädchen	und	noch einen Jungen ein Jahr später.	Hatten Jan und Marie das Glück auf ihrer Seite?	y	Mädchen	0.36	0.1	0.12	2.07
+122	3	d	0	Jan_und_Marie hatten stets das_Glück auf_ihrer_Seite.	Sie	bekamen	ihr	hübsches	Baby	und	waren sehr froh.	Hatten Jan und Marie das Glück auf ihrer Seite?	y	Baby	0.28	0.16	0.18	2.07
+123	0	a	2	Auf_dem_Dachboden des_Hauses war es trotz_der Giebelfenster tagsüber nicht_sehr_hell.	Deshalb kaufte	Sebastian	eine	neue	Lampe	und	befestigte sie an der Decke.	Befestigte Sebastian die Lampe an der Decke?	y	Lampe	0.46	0.86	0.83	0.57
+123	1	b	3	Auf_dem_Dachboden des_Hauses war es trotz_der Giebelfenster tagsüber nicht_sehr_hell.	Deshalb kaufte	Sebastian	eine	neue	Jalousie	und	achtete dabei auf eine helle Farbe.	Achtete Sebastian auf die Farbe der Jalousie?	y	Jalousie	NA	0.05	0.09	0.57
+123	2	c	0	An diesen kalten Wintertagen konnte man es_sich durchaus gemütlich_machen.	Deshalb kaufte	Sebastian	eine	neue	Lampe	und	wählte dazu einen hellen Lampenschirm.	War der Lampenschirm hell?	y	Lampe	0.37	0.03	0.03	1.65
+123	3	d	1	An diesen kalten Wintertagen konnte man es_sich durchaus gemütlich_machen.	Deshalb kaufte	Sebastian	eine	neue	Jalousie	und	hübsche Kerzen.	Kaufte Sebastian Kerzen?	y	Jalousie	NA	0.03	0.03	1.65
+124	0	a	3	Die_Magd stand früh auf, um_die_Kühe zu_melken.	Sie holte	sich	einen	sauberen	Eimer	aus	der Kammer und ging in den Stall.	War der Eimer sauber?	y	Eimer	0.49	0.59	0.58	1.51
+124	1	b	0	Die_Magd stand früh auf, um_die_Kühe zu_melken.	Sie holte	sich	einen	sauberen	Behälter	aus	der Kammer und ging in den Stall.	War der Behälter sauber?	y	Behälter	0.24	0.05	0.08	1.51
+124	2	c	1	Klara stellte den_Wecker an_diesem_Morgen später_als_sonst.	Sie holte	sich	einen	sauberen	Eimer	aus	der Kammer und ging zum Brunnen.	War der Eimer sauber?	y	Eimer	0.53	0.06	0.09	2.35
+124	3	d	2	Klara stellte den_Wecker an_diesem_Morgen später_als_sonst.	Sie holte	sich	einen	sauberen	Behälter	aus	der Kammer und ging in die Küche.	War der Behälter sauber?	y	Behälter	0.25	0.03	0.03	2.35
+126	0	a	1	Ronald sammelte trockenes_Holz in_der_Nähe des_Zeltes.	Er	machte	ein	wärmendes	Feuer	und	rief uns zu sich.	Machte Ronald ein wärmendes Feuer?	y	Feuer	0.58	0.95	0.9	0.21
+126	1	b	2	Ronald sammelte trockenes_Holz in_der_Nähe des_Zeltes.	Er	machte	ein	wärmendes	Getränk	und	rief uns zu sich.	Machte Ronald ein wärmendes Getränk?	y	Getränk	0.22	0.05	0.05	0.21
+126	2	c	3	Ronald ist immer gerne in_guter_Gesellschaft.	Er	machte	ein	wärmendes	Feuer	und	rief uns zu sich.	Machte Ronald ein wärmendes Feuer?	y	Feuer	0.36	0.26	0.27	2.33
+126	3	d	0	Ronald ist immer gerne in_guter_Gesellschaft.	Er	machte	ein	wärmendes	Getränk	und	rief uns zu sich.	Machte Ronald ein wärmendes Getränk?	y	Getränk	0.24	0.13	0.15	2.33
+128	0	a	3	Miriam sah, dass ihre_Nägel lang geworden_waren.	Sie	nahm	eine	neue	Nagelschere,	um	die Nägel zu schneiden.	Waren Miriams Nägel lang geworden?	y	Schere	NA	0.77	0.75	0.84
+128	1	b	0	Miriam sah, dass ihre_Nägel lang geworden_waren.	Sie	nahm	eine	neue	Farbe,	um	die Nägel neu zu lackieren.	Waren Miriams Nägel lang geworden?	y	Farbe	0.25	0.05	0.08	0.84
+128	2	c	1	Miriam hatte noch_etwas_Zeit, bis_die_Party startete.	Sie	nahm	eine	neue	Nagelschere,	um	kleine Korrekturen ihrer Fingernägel vorzunehmen.	Hatte Miriam noch etwas Zeit?	y	Schere	NA	0.03	0.03	2.93
+128	3	d	2	Miriam hatte noch_etwas_Zeit, bis_die_Party startete.	Sie	nahm	eine	neue	Farbe,	um	die Nägel zu lackieren.	Hatte Miriam noch etwas Zeit?	y	Farbe	0.27	0.03	0.03	2.93
+131	0	a	2	Judith geht jeden_Sonntag in_die_Kirche.	Sie holt	sich	ein	kleines	Gesangsbuch	und	eine Bibel.	Holt Judith sich ein Gesangsbuch?	y	Buch	NA	0.67	0.65	1.29
+131	1	b	3	Judith geht jeden_Sonntag in_die_Kirche.	Sie holt	sich	ein	kleines	Brötchen	und	isst es auf dem Weg zur Kirche.	Holt Judith sich ein Brötchen?	y	Brötchen	0.34	0.05	0.09	1.29
+131	2	c	0	Judith weiß heute nichts mit_sich_anzufangen.	Sie holt	sich	ein	kleines	Gesangsbuch	und	singt zuhause für sich alleine.	Holt Judith sich ein Gesangsbuch?	y	Buch	NA	0.22	0.24	2.4
+131	3	d	1	Judith weiß heute nichts mit_sich_anzufangen.	Sie holt	sich	ein	kleines	Brötchen	und	isst es auf dem Weg zu ihrer Freundin.	Holt Judith sich ein Brötchen?	y	Brötchen	0.4	0.03	0.03	2.4
+132	0	a	3	Emilia möchte perfekte_Bilder von_ihrer_Hochzeit haben.	Nun engagiert	sie	einen	bekannten	Fotografen,	um	tolle Bilder zu bekommen.	Ist der Fotograf bekannt?	y	Fotograf	0.45	0.91	0.88	0.3
+132	1	b	0	Emilia möchte perfekte_Bilder von_ihrer_Hochzeit haben.	Nun engagiert	sie	einen	bekannten	Visagisten,	um	auf den Bildern toll auszusehen.	ist der Visagist bekannt?	y	Visagist	NA	0.04	0.04	0.3
+132	2	c	1	Emilia hat schon viele_tolle_Reisen gemacht.	Nun engagiert	sie	einen	bekannten	Fotografen,	um	einen Kurzfilm erstellen zu lassen.	Ist der Fotograf bekannt?	y	Fotograf	0.28	0.1	0.12	2.68
+132	3	d	2	Emilia hat schon viele_tolle_Reisen gemacht.	Nun engagiert	sie	einen	bekannten	Visagisten,	um	sich für die perfekten Urlaubsbilder schminken zu lassen.	ist der Visagist bekannt?	y	Visagist	NA	0.03	0.03	2.68
+133	0	a	0	Auf_dem_Weg zur_Arbeit wollte Moritz den_Brief bei_der_Post einwerfen.	Er kaufte am	Automaten	eine	einfache	Briefmarke	und	klebte sie auf den Brief.	Klebt Moritz die Briefmarke auf den Brief?	y	Marke	0.4	0.9	0.86	0.39
+133	1	b	1	Auf_dem_Weg zur_Arbeit wollte Moritz den_Brief bei_der_Post einwerfen.	Er kaufte am	Automaten	eine	einfache	Karte	und	versendet diese stattdessen.	Versendet Moritz eine Karte?	y	Karte	0.32	0.05	0.09	0.39
+133	2	c	2	Im_Schaufenster sah Moritz die_weihnachtlichen Motive.	Er kaufte am	Automaten	eine	einfache	Briefmarke	und	nahm sich vor, dieses Jahr Weihnachtskarten zu verschicken.	Nahm sich Moritz vor, Weihnachtskarten zu verschicken?	y	Marke	0.41	0.03	0.06	2.54
+133	3	d	3	Im_Schaufenster sah Moritz die_weihnachtlichen Motive.	Er kaufte am	Automaten	eine	einfache	Karte	und	nahm sich vor, dieses Jahr Weihnachtskarten zu verschicken.	Nahm sich Moritz vor, Weihnachtskarten zu verschicken?	y	Karte	0.33	0.25	0.26	2.54
+134	0	a	1	Nicole hatte sich vorgenommen, heute am_Strand viel_Haut zu_zeigen.	Sie zog	also	ihren	bunten	Bikini	und	einen luftigen Pareo an.	Wollte Nicole am Strand viel Haut zeigen?	y	Bikini	0.52	0.89	0.86	0.41
+134	1	b	2	Nicole hatte sich vorgenommen, heute am_Strand viel_Haut zu_zeigen.	Sie zog	also	ihren	bunten	Hut	und	einen luftigen Pareo an.	Wollte Nicole am Strand viel Haut zeigen?	y	Hut	0.64	0.05	0.1	0.41
+134	2	c	3	Nicole hatte an_diesem_Tag fantastische_Laune.	Sie zog	also	ihren	bunten	Bikini	und	einen luftigen Pareo an.	Hatte Nicole fantastische Laune?	y	Bikini	0.48	0.03	0.03	2.32
+134	3	d	0	Nicole hatte an_diesem_Tag fantastische_Laune.	Sie zog	also	ihren	bunten	Hut	und	einen luftigen Pareo an.	Hatte Nicole fantastische Laune?	y	Hut	0.66	0.03	0.03	2.32
+136	0	a	3	Klaus hat große_Probleme mit_dem_Kopfrechnen.	Er benutzt	oft	seinen	alten	Taschenrechner	und	braucht immer viele Schmierblätter.	Ist der Taschenrechner alt?	y	Rechner	0.33	0.91	0.88	0.3
+136	1	b	0	Klaus hat große_Probleme mit_dem_Kopfrechnen.	Er benutzt	oft	seinen	alten	Schieber	und	braucht immer viele Schmierblätter.	Ist der Schieber alt?	y	Schieber	0.35	0.09	0.12	0.3
+136	2	c	1	Klaus ist leicht zufrieden_zu_stellen.	Er benutzt	oft	seinen	alten	Taschenrechner	und	überprüft aus Spaß seine Ergebnisse.	Ist der Taschenrechner alt?	y	Rechner	0.33	0.1	0.12	2.76
+136	3	d	2	Klaus ist leicht zufrieden_zu_stellen.	Er benutzt	oft	seinen	alten	Schieber	und	überprüft aus Spaß seine Ergebnisse.	Ist der Schieber alt?	y	Schieber	0.39	0.03	0.03	2.76
+137	0	a	0	Nach_Feierabend musste die_Fleischerin noch die_Arbeitsfläche säubern.	Sie	nahm	einen	duftenden	Lappen	und	wrang ihn sorgfältig aus.	Nahm die Fleischerin einen Lappen?	y	Lappen	0.47	0.45	0.45	1.44
+137	1	b	1	Nach_Feierabend musste die_Fleischerin noch die_Arbeitsfläche säubern.	Sie	nahm	einen	duftenden	Schinken	und	wickelte ihn sorgfältig ein.	Nahm die Fleischerin einen Schinken?	y	Schinken	0.24	0.05	0.09	1.44
+137	2	c	2	Bei_einfachen_Aufgaben verliert Mara sich schnell in_Tagträumen.	Sie	nahm	einen	duftenden	Lappen	und	wrang ihn sorgfältig aus.	Nahm Mara einen Lappen?	y	Lappen	0.41	0.03	0.03	2.85
+137	3	d	3	Bei_einfachen_Aufgaben verliert Mara sich schnell in_Tagträumen.	Sie	nahm	einen	duftenden	Schinken	und	wickelte ihn sorgfältig ein.	Nahm Mara einen Schinken?	y	Schinken	0.19	0.03	0.03	2.85
+138	0	a	1	Katharina wollte sich die_Zähne erst_in_der Zahnarztpraxis putzen.	Sie steckte	sich	eine	frische	Zahnbürste	und	ihre Zahnseide ein.	Steckte Katharina ihre Zahnseide ein?	y	Bürste	0.43	0.89	0.86	0.41
+138	1	b	2	Katharina wollte sich die_Zähne erst_in_der Zahnarztpraxis putzen.	Sie steckte	sich	eine	frische	Zahnseide	und	ihre Zahnbürste ein.	Steckte Katharina ihre Zahnbürste ein?	y	Seide	0.21	0.05	0.05	0.41
+138	2	c	3	Bei_Katharina muss_es manchmal schnell_gehen.	Sie steckte	sich	eine	frische	Zahnbürste	und	einen Kaugummi ein.	Steckte sich Katharina einen Kaugummi ein?	y	Bürste	0.37	0.03	0.03	2.53
+138	3	d	0	Bei_Katharina muss_es manchmal schnell_gehen.	Sie steckte	sich	eine	frische	Zahnseide	und	einen Kaugummi ein.	Steckte sich Katharina einen Kaugummi ein?	y	Seide	0.17	0.03	0.03	2.53
+140	0	a	3	Jeanette sah, dass die_exotische Zimmerpflanze sehr_trocken war.	Sie	nahm	eine	befüllte	Gießkanne	und	goss sie reichlich.	War die exotische Zimmerpflanze trocken?	y	Kanne	0.32	0.73	0.71	0.82
+140	1	b	0	Jeanette sah, dass die_exotische Zimmerpflanze sehr_trocken war.	Sie	nahm	eine	befüllte	Vase	und	goss etwas Wasser über die Zimmerpflanze.	War die exotische Zimmerpflanze trocken?	y	Vase	0.39	0.05	0.08	0.82
+140	2	c	1	Jeanette entspannte in_der_Abendsonne und sah_sich_um.	Sie	nahm	eine	befüllte	Gießkanne	und	leerte sie aus.	Entspannte Jeanette in der Abendsonne?	y	Kanne	0.24	0.06	0.09	1.85
+140	3	d	2	Jeanette entspannte in_der_Abendsonne und sah_sich_um.	Sie	nahm	eine	befüllte	Vase	und	stellte sie auf den Gartentisch.	Entspannte Jeanette in der Abendsonne?	y	Vase	0.34	0.03	0.03	1.85
+142	0	a	1	Tom schaut in_den_Kühlschrank und stellt_fest, dass dieser leer_ist.	Er	bestellt	eine	günstige	Pizza	und	einen gesunden Salat.	NA	NA	Pizza	0.44	0.63	0.62	1.3
+142	1	b	2	Tom schaut in_den_Kühlschrank und stellt_fest, dass dieser leer_ist.	Er	bestellt	eine	günstige	Suppe	und	freut sich, dass er so sparsam ist.	NA	NA	Suppe	0.35	0.05	0.1	1.3
+142	2	c	3	Tom starrt schon seit_Stunden Löcher in_die_Luft.	Er	bestellt	eine	günstige	Pizza	und	lädt seine Freunde ein.	NA	NA	Pizza	0.39	0.33	0.34	2.5
+142	3	d	0	Tom starrt schon seit_Stunden Löcher in_die_Luft.	Er	bestellt	eine	günstige	Suppe	und	ist erstmal gesättigt.	NA	NA	Suppe	0.31	0.07	0.09	2.5
+143	0	a	2	Der_Detektiv hatte auf_dem_Foto einen_winzigen Schriftzug entdeckt.	Er	benutzte	eine	passende	Lupe,	um	den Schriftzug zu entziffern.	NA	NA	Lupe	0.53	0.86	0.83	0.57
+143	1	b	3	Der_Detektiv hatte auf_dem_Foto einen_winzigen Schriftzug entdeckt.	Er	benutzte	eine	passende	Schablone,	um	diesen abzupausen.	NA	NA	Schablone	0.36	0.05	0.09	0.57
+143	2	c	0	Der_kleine_Junge ist sehr aufgeweckt für_sein_Alter.	Er	benutzte	eine	passende	Lupe,	um	nichts zu übersehen.	NA	NA	Lupe	0.38	0.03	0.03	2.84
+143	3	d	1	Der_kleine_Junge ist sehr aufgeweckt für_sein_Alter.	Er	benutzte	eine	passende	Schablone,	um	das Bild abzumalen.	NA	NA	Schablone	0.3	0.03	0.06	2.84
+144	0	a	3	Dem_Gast im_Restaurant stand der_Sinn heute_nur nach_einer_warmen Vorspeise.	Er	schlürfte	eine	heiße	Suppe	und	genoß den Abend.	NA	NA	Suppe	0.35	0.91	0.88	0.3
+144	1	b	0	Dem_Gast im_Restaurant stand der_Sinn heute_nur nach_einer_warmen Vorspeise.	Er	schlürfte	eine	heiße	Vorspeise	und	bestellte die Rechnung.	NA	NA	Speise	0.29	0.04	0.04	0.3
+144	2	c	1	Dem_jungen_Mann stand der_Sinn heute gar_nicht nach_einer_Konversation.	Er	schlürfte	eine	heiße	Suppe	und	bestellte noch eine große Portion Salat.	NA	NA	Suppe	0.28	0.07	0.09	1.09
+144	3	d	2	Dem_jungen_Mann stand der_Sinn heute gar_nicht nach_einer_Konversation.	Er	schlürfte	eine	heiße	Vorspeise	und	bestellte eine große Portion Salat.	NA	NA	Speise	0.15	0.03	0.03	1.09
+146	0	a	1	Luise ist beim_Radfahren leider_gestürzt und blutet_jetzt.	Sie	braucht	ein	großes	Pflaster,	damit	sie die Wunde versorgen kann.	NA	NA	Pflaster	0.43	0.95	0.9	0.21
+146	1	b	2	Luise ist beim_Radfahren leider_gestürzt und blutet_jetzt.	Sie	braucht	ein	großes	Notfall-Set,	damit	ihre Wunden versorgt werden können.	NA	NA	Set	NA	0.05	0.05	0.21
+146	2	c	3	Luise ist auf_dem_Weg zu_ihrer_besten Freundin.	Sie	braucht	ein	großes	Pflaster,	damit	sie sich die Hose nicht mit Blut beschmutzt.	NA	NA	Pflaster	0.43	0.03	0.06	2.62
+146	3	d	0	Luise ist auf_dem_Weg zu_ihrer_besten Freundin.	Sie	braucht	ein	großes	Notfall-Set,	damit	ihre Freundin versorgen kann.	NA	NA	Set	NA	0.03	0.03	2.62
+148	0	a	3	Jussi hat_schon seit_drei_Jahren keine_feste Anstellung.	Er	braucht	einen	guten	Job,	um	endlich im Arbeitsleben Fuß zu fassen.	NA	NA	Job	0.43	0.5	0.5	1.77
+148	1	b	0	Jussi hat_schon seit_drei_Jahren keine_feste Anstellung.	Er	braucht	einen	guten	Anzug,	um	bei Bewerbungsgesprächen gut auszusehen.	NA	NA	Anzug	0.37	0.05	0.08	1.77
+148	2	c	1	Jussi ist zur_Zeit nicht_sehr_zufrieden.	Er	braucht	einen	guten	Job,	um	noch Geld nebenbei zu verdienen.	NA	NA	Job	0.41	0.03	0.06	2.05
+148	3	d	2	Jussi ist zur_Zeit nicht_sehr_zufrieden.	Er	braucht	einen	guten	Anzug,	um	sich für neue Jobs zu bewerben.	NA	NA	Anzug	0.35	0.03	0.03	2.05
+150	0	a	1	Tim möchte wissen, ob er nach_dem_harten Training abgenommen_hat.	Er kauft	sich	eine	neue	Waage	und	stellt sich zu Hause drauf.	NA	NA	Waage	0.48	0.95	0.9	0.21
+150	1	b	2	Tim möchte wissen, ob er nach_dem_harten Training abgenommen_hat.	Er kauft	sich	eine	neue	Hose	und	benutzt die Waage im Fitnessstudio.	NA	NA	Hose	0.33	0.05	0.1	0.21
+150	2	c	3	Tim ist durch den_großen_Fortschritt seines_Freundes inspiriert.	Er kauft	sich	eine	neue	Waage	und	kann so den Fettanteil in seinem Körper messen.	NA	NA	Waage	0.38	0.03	0.03	3.12
+150	3	d	0	Tim ist durch den_großen_Fortschritt seines_Freundes inspiriert.	Er kauft	sich	eine	neue	Hose	und	findet, dass er gut darin aussieht.	NA	NA	Hose	0.22	0.07	0.09	3.12
+151	0	a	2	Melina möchte einen_Tee trinken.	Sie nimmt aus dem	Schrank	eine	große	Tasse	und	kocht Wasser auf.	NA	NA	Tasse	0.5	0.86	0.83	0.57
+151	1	b	3	Melina möchte einen_Tee trinken.	Sie nimmt aus dem	Schrank	eine	große	Dose	und	sucht eine Teesorte aus.	NA	NA	Dose	0.37	0.05	0.09	0.57
+151	2	c	0	Melina startet gerade gemütlich in_den_Tag.	Sie nimmt aus dem	Schrank	eine	große	Tasse	und	macht sich einen Kaffee.	NA	NA	Tasse	0.37	0.37	0.38	2.24
+151	3	d	1	Melina startet gerade gemütlich in_den_Tag.	Sie nimmt aus dem	Schrank	eine	große	Dose	und	macht sich einen Kaffee.	NA	NA	Dose	0.3	0.03	0.06	2.24
+152	0	a	3	Als die_Cowboys ihr_Lager aufschlagen, ist es bereits sehr_kalt und_dunkel.	Sie	machen	ein	kleines	Feuer,	um	sich aufzuwärmen.	NA	NA	Feuer	0.45	0.95	0.92	0.18
+152	1	b	0	Als die_Cowboys ihr_Lager aufschlagen, ist es bereits sehr_kalt und_dunkel.	Sie	machen	ein	kleines	Picknick,	um	sich zu stärken.	NA	NA	Picknick	0.34	0.04	0.04	0.18
+152	2	c	1	Als die_Männer durch Texas reiten, wirken sie sehr_ausgeglichen.	Sie	machen	ein	kleines	Feuer,	um	ihr Abendessen vorzubereiten.	NA	NA	Feuer	0.41	0.1	0.12	1.84
+152	3	d	2	Als die_Männer durch Texas reiten, wirken sie sehr_ausgeglichen.	Sie	machen	ein	kleines	Picknick,	um	sich zu stärken.	NA	NA	Picknick	0.33	0.13	0.16	1.84
+153	0	a	0	Der_kleine_Junge weint_bitterlich, weil er am_Knie blutet.	Er	bekommt	ein	großes	Pflaster	und	ein Eis zum Trost.	NA	NA	Pflaster	0.5	0.89	0.86	0.41
+153	1	b	1	Der_kleine_Junge weint_bitterlich, weil er am_Knie blutet.	Er	bekommt	ein	großes	Eis	und	ein Pflaster.	NA	NA	Eis	0.4	0.05	0.1	0.41
+153	2	c	2	Martina übertreibt es bei_Phillipp immer maßlos.	Er	bekommt	ein	großes	Pflaster	und	eine Schmerztablette.	NA	NA	Pflaster	0.44	0.03	0.03	2.2
+153	3	d	3	Martina übertreibt es bei_Phillipp immer maßlos.	Er	bekommt	ein	großes	Eis	und	noch ein Stück Kuchen dazu.	NA	NA	Eis	0.43	0.03	0.03	2.2
+156	0	a	3	Jennifer sieht beim_Duschen, dass ihre_Beine schon nicht_mehr so_glatt_sind wie_vor_zwei_Tagen.	Sie	nimmt	einen	guten	Rasierer,	um	sich die Beine zu rasieren.	NA	NA	Rasierer	NA	0.82	0.79	0.6
+156	1	b	0	Jennifer sieht beim_Duschen, dass ihre_Beine schon nicht_mehr so_glatt_sind wie_vor_zwei_Tagen.	Sie	nimmt	einen	guten	Schaum,	um	sich die Beine einzuseifen.	NA	NA	Schaum	0.36	0.09	0.12	0.6
+156	2	c	1	Jennifer hat bei_der_Sendung im_Radio genau hingehört.	Sie	nimmt	einen	guten	Rasierer,	um	sich die Achseln zu rasieren.	NA	NA	Rasierer	NA	0.03	0.03	2.6
+156	3	d	2	Jennifer hat bei_der_Sendung im_Radio genau hingehört.	Sie	nimmt	einen	guten	Schaum,	um	sich die Beine zu rasieren.	NA	NA	Schaum	0.29	0.03	0.03	2.6
+157	0	a	0	Tom konnte sich in_dem_Geschäft nicht zwischen_zwei_Hosen entscheiden und brauchte Hilfe.	Er	suchte	eine	verfügbare	Verkäuferin	und	fragte sie nach ihrer Meinung.	NA	NA	Verkäufer	0.42	0.7	0.68	1.08
+157	1	b	1	Tom konnte sich in_dem_Geschäft nicht zwischen_zwei_Hosen entscheiden und brauchte Hilfe.	Er	suchte	eine	verfügbare	Modeberaterin	und	fragte sie nach ihrer Meinung.	NA	NA	Berater	NA	0.05	0.05	1.08
+157	2	c	2	Tom konnte sich_frei nehmen und schlenderte_umher.	Er	suchte	eine	verfügbare	Verkäuferin	und	erkundigte sich nach dem Preis.	NA	NA	Verkäufer	0.32	0.03	0.03	2.53
+157	3	d	3	Tom konnte sich_frei nehmen und schlenderte_umher.	Er	suchte	eine	verfügbare	Modeberaterin	und	ging mit ihr in ein angesagtes Geschäft.	NA	NA	Berater	NA	0.03	0.03	2.53
+158	0	a	1	Jessica möchte_unbedingt ihrer_Mutter aus_dem_Urlaub schreiben.	Sie kauft am	Kiosk	eine	tolle	Postkarte	und	sendet sie an ihre Mutter.	NA	NA	Kate	0.49	0.95	0.9	0.21
+158	1	b	2	Jessica möchte_unbedingt ihrer_Mutter aus_dem_Urlaub schreiben.	Sie kauft am	Kiosk	eine	tolle	Broschüre	und	eine Postkarte.	NA	NA	Broschüre	0.19	0.05	0.05	0.21
+158	2	c	3	Thea möchte ihre_freie_Zeit voll und ganz genießen.	Sie kauft am	Kiosk	eine	tolle	Postkarte	und	nimmt sie mit als Andenken.	NA	NA	Karte	0.41	0.03	0.03	1.67
+158	3	d	0	Thea möchte ihre_freie_Zeit voll und ganz genießen.	Sie kauft am	Kiosk	eine	tolle	Broschüre	und	informiert sich über die Sehenswürdigkeiten der Stadt.	NA	NA	Broschüre	0.2	0.03	0.03	1.67
+160	0	a	3	Die_Sekretärin muss die_Mitarbeiter darüber_informieren, dass der_Professor krank_ist.	Sie	schreibt	eine	knappe	Mail	und	schickt sie rum.	NA	NA	Mail	0.28	0.64	0.62	1.29
+160	1	b	0	Die_Sekretärin muss die_Mitarbeiter darüber_informieren, dass der_Professor krank_ist.	Sie	schreibt	eine	knappe	Nachricht	und	hängt diese an seine Bürotür.	NA	NA	Nachricht	0.37	0.09	0.12	1.29
+160	2	c	1	Kim hat heute viel zu_tun und keine Zeit für_Nichtigkeiten.	Sie	schreibt	eine	knappe	Mail	und	informiert die Studierenden über die Planänderungen.	NA	NA	Mail	0.3	0.1	0.12	2.51
+160	3	d	2	Kim hat heute viel zu_tun und keine Zeit für_Nichtigkeiten.	Sie	schreibt	eine	knappe	Nachricht	und	bittet den Vorstand um Unterstützung.	NA	NA	Nachricht	0.42	0.17	0.19	2.51
+161	0	a	0	Jens hat stundenlang an_den_Aufgaben gesessen und ist ziemlich_erschöpft.	Er	braucht	eine	kleine	Pause	und	macht sich einen Kaffee.	NA	NA	Pause	0.36	1	0.95	0
+161	1	b	1	Jens hat stundenlang an_den_Aufgaben gesessen und ist ziemlich_erschöpft.	Er	braucht	eine	kleine	Mahlzeit	und	öffnet eine Packung Kekse.	NA	NA	Zeit	0.33	0.05	0.05	0
+161	2	c	2	Otto starrt aus_dem_Fenster und beobachtet eine_kleine_Vogelfamilie.	Er	braucht	eine	kleine	Pause	und	hängt in der Zeit die Wäsche auf.	NA	NA	Pause	0.29	0.27	0.28	2.47
+161	3	d	3	Otto starrt aus_dem_Fenster und beobachtet eine_kleine_Vogelfamilie.	Er	braucht	eine	kleine	Mahlzeit	und	schmiert sich ein Brot.	NA	NA	Zeit	0.32	0.03	0.03	2.47
+163	0	a	2	Dieses_Jahr wird der_Schriftsteller endlich den_Literaturnobelpreis bekommen.	Er	verfasst	eine	lange	Dankesrede	an	das Nobelkomitee.	NA	NA	Rede	0.31	0.86	0.83	0.57
+163	1	b	3	Dieses_Jahr wird der_Schriftsteller endlich den_Literaturnobelpreis bekommen.	Er	verfasst	eine	lange	E-mail	an	das Nobelkomitee und bedankt sich.	NA	NA	E-mail	0.28	0.04	0.04	0.57
+163	2	c	0	Kommenden Monat ist Wolfgang auf_Geschäftsreise in_Hongkong.	Er	verfasst	eine	lange	Dankesrede	an	alle, die ihn unterstützt haben.	NA	NA	Rede	0.27	0.03	0.06	2.23
+163	3	d	1	Kommenden Monat ist Wolfgang auf_Geschäftsreise in_Hongkong.	Er	verfasst	eine	lange	E-mail	an	alle, die ihn begleiten.	NA	NA	E-mail	0.28	0.03	0.06	2.23
+164	0	a	3	Tom hat_Angst, dass Insekten durchs_Fenster in_die_Wohnung kommen.	Er	kauft	ein	günstiges	Fliegengitter	und	befestigt es am Fensterrahmen.	NA	NA	Gitter	NA	0.64	0.62	0.79
+164	1	b	0	Tom hat_Angst, dass Insekten durchs_Fenster in_die_Wohnung kommen.	Er	kauft	ein	günstiges	Insektenspray	und	besprüht damit die Vorhänge.	NA	NA	Spray	NA	0.04	0.04	0.79
+164	2	c	1	Sören hat sich_als_kleiner Hobby-Heimwerker entwickelt.	Er	kauft	ein	günstiges	Fliegengitter	und	befestigt es am Fensterrahmen.	NA	NA	Gitter	NA	0.03	0.03	2.13
+164	3	d	2	Sören hat sich_als_kleiner Hobby-Heimwerker entwickelt.	Er	kauft	ein	günstiges	Insektenspray	und	schützt sich vor Stichen, wenn er in der Garage schreinert.	NA	NA	Spray	NA	0.03	0.03	2.13
+165	0	a	0	Der_Piratenkapitän entspricht_absolut dem_gängigen Klischee.	Er	hat	eine	schwarze	Augenklappe	und	einen großen Hut.	NA	NA	Klappe	NA	0.84	0.81	0.61
+165	1	b	1	Der_Piratenkapitän entspricht_absolut dem_gängigen Klischee.	Er	hat	eine	schwarze	Hose	und	eine Augenklappe.	NA	NA	Hose	0.44	0.05	0.1	0.61
+165	2	c	2	Ferdinand möchte sich ein_ganz_neues_Stück ausdenken.	Er	hat	eine	schwarze	Augenklappe	und	will einen Piraten imitieren.	NA	NA	Klappe	NA	0.03	0.03	2.27
+165	3	d	3	Ferdinand möchte sich ein_ganz_neues_Stück ausdenken.	Er	hat	eine	schwarze	Hose	und	will einen Piraten imitieren.	NA	NA	Hose	0.41	0.07	0.09	2.27
+166	0	a	1	Draußen ist es so_warm, dass Olga gern etwas_Kaltes essen_möchte.	Sie holt	sich	ein	leckeres	Eis	und	ein Stück Kuchen dazu.	NA	NA	Eis	0.54	0.95	0.9	0.21
+166	1	b	2	Draußen ist es so_warm, dass Olga gern etwas_Kaltes essen_möchte.	Sie holt	sich	ein	leckeres	Dessert	und	einen kalten Orangensaft dazu.	NA	NA	Dessert	0.41	0.05	0.05	0.21
+166	2	c	3	Man_sieht Olgas Wohnung an, dass sie sehr_experimentierfreudig ist.	Sie holt	sich	ein	leckeres	Eis	und	macht es sich auf ihrem bunten Sofa gemütlich.	NA	NA	Eis	0.35	0.23	0.25	2.24
+166	3	d	0	Man_sieht Olgas Wohnung an, dass sie sehr_experimentierfreudig ist.	Sie holt	sich	ein	leckeres	Dessert	und	macht es sich auf ihrem bunten Sofa gemütlich.	NA	NA	Dessert	0.21	0.03	0.03	2.24
+167	0	a	2	Herr_Müller will sich einen_neuen_Hut kaufen und möchte daher wissen, wie_groß sein_Kopfumfang ist.	Er	nimmt	sein	altes	Maßband	und	misst seinen Kopfumfang aus.	NA	NA	Band	NA	0.76	0.74	0.87
+167	1	b	3	Herr_Müller will sich einen_neuen_Hut kaufen und möchte daher wissen, wie_groß sein_Kopfumfang ist.	Er	nimmt	sein	altes	Lineal	und	versucht vergeblich seinen Kopfumfang zu messen.	NA	NA	Lineal	0.25	0.05	0.09	0.87
+167	2	c	0	Herr_Müller hat einen_Workshop besucht und ist jetzt im_Ordnungswahn.	Er	nimmt	sein	altes	Maßband	und	entsorgt es sofort.	NA	NA	Band	NA	0.03	0.03	2.68
+167	3	d	1	Herr_Müller hat einen_Workshop besucht und ist jetzt im_Ordnungswahn.	Er	nimmt	sein	altes	Lineal	und	schmeißt es in den Müll.	NA	NA	Lineal	0.25	0.03	0.03	2.68
+168	0	a	3	Die_Krankenschwester merkt, dass der im_überfüllten_Wartebereich stehende_Mann verletzt_ist.	Sie bringt	ihm	einen	leeren	Stuhl	und	ein Anmeldeformular.	NA	NA	Stuhl	0.45	0.55	0.54	1.55
+168	1	b	0	Die_Krankenschwester merkt, dass der im_überfüllten_Wartebereich stehende_Mann verletzt_ist.	Sie bringt	ihm	einen	leeren	Behälter	und	einen Stuhl.	NA	NA	Behälter	0.2	0.05	0.08	1.55
+168	2	c	1	Im Einkaufscenter trifft Martina auf_einen_verwirrten_Passanten.	Sie bringt	ihm	einen	leeren	Stuhl	und	lässt ihn dort sitzen.	NA	NA	Stuhl	0.39	0.03	0.03	2.15
+168	3	d	2	Im Einkaufscenter trifft Martina auf_einen_verwirrten_Passanten.	Sie bringt	ihm	einen	leeren	Behälter	und	einen Stift.	NA	NA	Behälter	0.22	0.03	0.03	2.15
+169	0	a	0	Anita hat_Angst vor_einer Kopfverletzung beim_Radfahren.	Sie kauft	sich	einen	sicheren	Helm	und	tauscht die Bremsen aus.	NA	NA	Helm	0.38	1	0.95	0
+169	1	b	1	Anita hat_Angst vor_einer Kopfverletzung beim_Radfahren.	Sie kauft	sich	einen	sicheren	Abstandhalter	und	einen guten Helm.	NA	NA	Halte	NA	0.05	0.05	0
+169	2	c	2	Anita ist sehr_verkopft und hat viele_Ängste.	Sie kauft	sich	einen	sicheren	Helm	und	hofft, dass ihr auch in der Zukunft nichts passiert.	NA	NA	Helm	0.3	0.13	0.16	2.88
+169	3	d	3	Anita ist sehr_verkopft und hat viele_Ängste.	Sie kauft	sich	einen	sicheren	Abstandhalter	und	einen Helm, sodass sie beim Radfahren gut geschützt ist.	NA	NA	Halter	NA	0.03	0.03	2.88
+170	0	a	1	Der_Bund der_neuen_Hose ist für_Sabine viel_zu_weit, aber sie will sie trotzdem anziehen.	Sie holt	sich	einen	dünnen	Gürtel,	um	die Hose enger zu machen.	NA	NA	Gürtel	0.41	0.63	0.62	1.3
+170	1	b	2	Der_Bund der_neuen_Hose ist für_Sabine viel_zu_weit, aber sie will sie trotzdem anziehen.	Sie holt	sich	einen	dünnen	Faden,	um	ihn etwas enger zu nähen.	NA	NA	Faden	0.54	0.11	0.14	1.3
+170	2	c	3	Da Magaretha feinmotorisch sehr_begabt ist, kann sie ihrer_Kreativität freien_Lauf lassen.	Sie holt	sich	einen	dünnen	Gürtel,	um	ihn mit Stickereien zu verzieren.	NA	NA	Gürtel	0.36	0.03	0.03	2.03
+170	3	d	0	Da Magaretha feinmotorisch sehr_begabt ist, kann sie ihrer_Kreativität freien_Lauf lassen.	Sie holt	sich	einen	dünnen	Faden,	um	die Decke zu besticken.	NA	NA	Faden	0.53	0.1	0.12	2.03
+171	0	a	2	Joachim muss beim_Aufbau des_Schranks einige_Nägel einschlagen.	Er	holt	einen	großen	Hammer	und	macht sich an die Arbeit.	NA	NA	Hammer	0.44	0.9	0.87	0.38
+171	1	b	3	Joachim muss beim_Aufbau des_Schranks einige_Nägel einschlagen.	Er	holt	einen	großen	Kasten	und	nimmt den Hammer zur Hand.	NA	NA	Kasten	0.47	0.05	0.09	0.38
+171	2	c	0	Joachim hat ein_neues_After-Shave und fühlt_sich sehr gut damit.	Er	holt	einen	großen	Hammer	und	schlägt die Holzdübel ein.	NA	NA	Hammer	0.54	0.03	0.03	2.75
+171	3	d	1	Joachim hat ein_neues_After-Shave und fühlt_sich sehr gut damit.	Er	holt	einen	großen	Kasten	und	verstaut sein Werkzeug darin.	NA	NA	Kasten	0.46	0.03	0.03	2.75
+173	0	a	0	Benjamin steht vor_der abgeschlossenen Wohnungstür und wühlt im_Rucksack.	Er	sucht	seinen	silbernen	Schlüssel,	da	er sonst in der Kälte warten muss.	NA	NA	Schlüssel	0.53	0.8	0.77	0.71
+173	1	b	1	Benjamin steht vor_der abgeschlossenen Wohnungstür und wühlt im_Rucksack.	Er	sucht	seinen	silbernen	Anhänger,	da	sein Ersatzschlüssel daran befestigt ist.	NA	NA	Hänger	0.37	0.05	0.05	0.71
+173	2	c	2	Benjamin wirkt heute besonders gut_gelaunt.	Er	sucht	seinen	silbernen	Schlüssel,	da	dieser den Zugang zu allen Räumen ermöglicht.	NA	NA	Schlüssel	0.43	0.03	0.06	2.59
+173	3	d	3	Benjamin wirkt heute besonders gut_gelaunt.	Er	sucht	seinen	silbernen	Anhänger,	da	er ein besonderes Geschenk seiner Freundin ist.	NA	NA	Hänger	0.31	0.03	0.03	2.59
+174	0	a	1	Max hat den_Teig zubereitet und wird gleich Pfannkuchen machen.	Er	nimmt	eine	flache	Pfanne,	um	das Öl darin zu erhitzen.	NA	NA	Pfanne	0.2	0.89	0.86	0.41
+174	1	b	2	Max hat den_Teig zubereitet und wird gleich Pfannkuchen machen.	Er	nimmt	eine	flache	Schale,	um	darin die Pfannkuchen aufzubewahren.	NA	NA	Schale	0.47	0.05	0.1	0.41
+174	2	c	3	Max kann es kaum erwarten, seinen_Eltern die_neue_Wohnung zu_zeigen.	Er	nimmt	eine	flache	Pfanne,	um	vorher noch Crepes zuzubereiten.	NA	NA	Pfanne	0.04	0.07	0.09	2.9
+174	3	d	0	Max kann es kaum erwarten, seinen_Eltern die_neue_Wohnung zu_zeigen.	Er	nimmt	eine	flache	Schale,	um	sie als Deko für den Wohnzimmertisch zu verwenden.	NA	NA	Schale	0.2	0.07	0.09	2.9
+175	0	a	2	Im_Vorbeigehen merkt Stephan, dass Irene weint und dass ihre_Nase läuft.	Er gibt	ihr	ein	sanftes	Taschentuch,	das	ihre Tränen trocknen soll.	NA	NA	Tuch	0.44	0.71	0.7	0.85
+175	1	b	3	Im_Vorbeigehen merkt Stephan, dass Irene weint und dass ihre_Nase läuft.	Er gibt	ihr	ein	sanftes	Mittel,	das	er ihr für die Erkältung empfohlen hatte.	NA	NA	Mittel	0.31	0.04	0.04	0.85
+175	2	c	0	Auf_dem_Weg zur_Uni sieht Stephan im_Vorbeigehen Irene.	Er gibt	ihr	ein	sanftes	Taschentuch,	das	ihre Tränen trocknen soll.	NA	NA	Tuch	0.28	0.03	0.03	1.84
+175	3	d	1	Auf_dem_Weg zur_Uni sieht Stephan im_Vorbeigehen Irene.	Er gibt	ihr	ein	sanftes	Mittel,	das	er ihr für die Erkältung empfohlen hatte.	NA	NA	Mittel	0.34	0.03	0.03	1.84
+176	0	a	3	Bevor die_Gäste da_sind, muss Claudia die_Wassermelone schneiden.	Sie	nimmt	ein	schweres	Messer	und	schneidet sie in kleine Stücke.	NA	NA	Messer	0.48	0.82	0.79	0.47
+176	1	b	0	Bevor die_Gäste da_sind, muss Claudia die_Wassermelone schneiden.	Sie	nimmt	ein	schweres	Brett	und	ein Messer.	NA	NA	Brett	0.44	0.18	0.21	0.47
+176	2	c	1	Claudia schleppt den_Einkauf bis nach_Hause.	Sie	nimmt	ein	schweres	Messer	und	öffnet die Verpackungen.	NA	NA	Messer	0.44	0.07	0.09	2.77
+176	3	d	2	Claudia schleppt den_Einkauf bis nach_Hause.	Sie	nimmt	ein	schweres	Brett	und	beginnt dann das frische Obst darauf zu schneiden.	NA	NA	Brett	0.43	0.03	0.06	2.77
+177	0	a	0	Der_tapfere_Ritter wollte dem_Drachen das_Haupt abschlagen.	Er	zog	ein	langes	Schwert	und	schlug dem Drachen das Haupt ab.	NA	NA	Schwert	0.64	1	0.95	0
+177	1	b	1	Der_tapfere_Ritter wollte dem_Drachen das_Haupt abschlagen.	Er	zog	ein	langes	Messer	und	schwächte den Drachen zunächst.	NA	NA	Messer	0.5	0.05	0.05	0
+177	2	c	2	Der_Mann war bereits seit_einigen_Monaten auf_Wanderschaft.	Er	zog	ein	langes	Schwert	und	kämpfte sich durch das Dickicht.	NA	NA	Schwert	0.31	0.07	0.09	2.54
+177	3	d	3	Der_Mann war bereits seit_einigen_Monaten auf_Wanderschaft.	Er	zog	ein	langes	Messer	und	verjagte den sich ihm nährenden Bären.	NA	NA	Messer	0.44	0.17	0.19	2.54
+178	0	a	1	Ingrid will, dass alle Veranstaltungsteilnehmer sie mit_ihrem_Namen ansprechen.	Deswegen trägt	sie	ein	helles	Namensschild,	auf	dem ihr Name gut erkennbar ist.	NA	NA	Schild	0.44	0.74	0.71	0.71
+178	1	b	2	Ingrid will, dass alle Veranstaltungsteilnehmer sie mit_ihrem_Namen ansprechen.	Deswegen trägt	sie	ein	helles	Hemd,	auf	dem ihr Name draufgestickt ist.	NA	NA	Hemd	0.42	0.05	0.1	0.71
+178	2	c	3	Ingrid steht nicht_besonders gerne im_Vordergrund.	Deswegen trägt	sie	ein	helles	Namensschild,	auf	dem ihr Name ganz klein geschrieben ist.	NA	NA	Schild	0.34	0.03	0.03	1.79
+178	3	d	0	Ingrid steht nicht_besonders gerne im_Vordergrund.	Deswegen trägt	sie	ein	helles	Hemd,	auf	dem ihr Name kaum sichtbar draufgestickt ist.	NA	NA	Hemd	0.31	0.07	0.09	1.79
+179	0	a	2	Romy will aus_ihrer_alten Jeans eine_kurze_Hose machen.	Sie	nimmt	eine	gute	Schere,	um	die Hosenbeine abzuschneiden.	NA	NA	Schere	0.41	0.86	0.83	0.57
+179	1	b	3	Romy will aus_ihrer_alten Jeans eine_kurze_Hose machen.	Sie	nimmt	eine	gute	Nähmaschine,	um	die Hosenbeine umzunähen.	NA	NA	Maschine	0.37	0.05	0.09	0.57
+179	2	c	0	Romys Geschmack ist besonders ausgefallen.	Sie	nimmt	eine	gute	Schere,	um	Löcher in die Hose zu schneiden.	NA	NA	Schere	0.37	0.03	0.03	3
+179	3	d	1	Romys Geschmack ist besonders ausgefallen.	Sie	nimmt	eine	gute	Nähmaschine,	um	bunte Applikationen auf die Hose zu nähen.	NA	NA	Maschine	0.27	0.03	0.03	3
+181	0	a	0	Anna hatte keine_Zeit, Frank auf_seinem_Handy anzurufen.	Sie	schrieb	eine	kurze	Sms,	um	ihn über ihre Ankunftszeit zu informieren.	NA	NA	Sms	0.42	0.55	0.55	0.85
+181	1	b	1	Anna hatte keine_Zeit, Frank auf_seinem_Handy anzurufen.	Sie	schrieb	eine	kurze	Mitteilung,	um	ihn über ihre Ankunftszeit zu informieren.	NA	NA	Mitteilung	0.31	0.05	0.09	0.85
+181	2	c	2	Anna hatte_endlich Feierabend und nichts_weiter vor.	Sie	schrieb	eine	kurze	Sms,	um	sich mit ihrer Freundin zu verabreden.	NA	NA	Sms	0.27	0.13	0.16	1.62
+181	3	d	3	Anna hatte_endlich Feierabend und nichts_weiter vor.	Sie	schrieb	eine	kurze	Mitteilung,	um	sich mit ihrer Freundin zu verabreden.	NA	NA	Mitteilung	0.33	0.03	0.03	1.62
+182	0	a	1	Gerd schafft es nicht, den_Nagel mit_der_bloßen_Hand in_das_Holz ohne_ein_Loch einzudrücken.	Er	braucht	einen	kleinen	Hammer,	um	seinen Daumen zu schonen.	NA	NA	Hammer	0.55	0.84	0.81	0.44
+182	1	b	2	Gerd schafft es nicht, den_Nagel mit_der_bloßen_Hand in_das_Holz ohne_ein_Loch einzudrücken.	Er	braucht	einen	kleinen	Bohrer,	um	seinen Daumen zu schonen.	NA	NA	Bohrer	0.49	0.16	0.19	0.44
+182	2	c	3	Gerd hat bei _seinem_Einkaufsbummel wieder zu_viel_Geld ausgegeben.	Er	braucht	einen	kleinen	Hammer,	um	den teuren antiken Spiegel im Flur anzubringen.	NA	NA	Hammer	0.5	0.03	0.03	2.7
+182	3	d	0	Gerd hat bei _seinem_Einkaufsbummel wieder zu_viel_Geld ausgegeben.	Er	braucht	einen	kleinen	Bohrer,	um	den teuren antiken Spiegel im Flur anzubringen.	NA	NA	Bohrer	0.31	0.03	0.03	2.7
+184	0	a	3	Benjamin kann große_Zahlen nicht im_Kopf multiplizieren.	Er	benutzt	einen	effizienten	Taschenrechner,	um	die Aufgaben zu lösen.	NA	NA	Rechner	0.44	0.77	0.75	0.75
+184	1	b	0	Benjamin kann große_Zahlen nicht im_Kopf multiplizieren.	Er	benutzt	einen	effizienten	Trick,	um	die Aufgaben zu lösen.	NA	NA	Trick	0.55	0.05	0.08	0.75
+184	2	c	1	Steve fallen logische_Aufgaben sehr_leicht.	Er	benutzt	einen	effizienten	Taschenrechner,	um	die Ergebnisse nochmal zu prüfen.	NA	NA	Rechner	0.42	0.07	0.09	2.02
+184	3	d	2	Steve fallen logische_Aufgaben sehr_leicht.	Er	benutzt	einen	effizienten	Trick,	um	die Ergebnisse herzuleiten.	NA	NA	Trick	0.5	0.03	0.06	2.02
+185	0	a	0	Karsten möchte_selbst einen_Film drehen.	Er kauft	sich	eine	gute	Kamera	und	macht ein paar Probeaufnahmen.	NA	NA	Kamera	0.51	0.95	0.91	0.2
+185	1	b	1	Karsten möchte_selbst einen_Film drehen.	Er kauft	sich	eine	gute	Ausrüstung	und	eine professionelle Videokamera.	NA	NA	Ausrüstung	0.28	0.05	0.09	0.2
+185	2	c	2	Karsten möchte_sich beruflich umorientieren.	Er kauft	sich	eine	gute	Kamera	und	bietet an, Hochzeiten zu filmen.	NA	NA	Kamera	0.22	0.07	0.09	2.84
+185	3	d	3	Karsten möchte_sich beruflich umorientieren.	Er kauft	sich	eine	gute	Ausrüstung	und	hofft, als Fotograf durchzustarten.	NA	NA	Ausrüstung	0.26	0.03	0.06	2.84
+186	0	a	1	Johannes betrachtet die_dampfende Suppe und möchte sie gern_kosten.	Er	holt	einen	großen	Löffel,	um	die Suppe zu probieren.	NA	NA	Löffel	0.28	0.95	0.9	0.21
+186	1	b	2	Johannes betrachtet die_dampfende Suppe und möchte sie gern_kosten.	Er	holt	einen	großen	Teller,	um	die Suppe aufzutun.	NA	NA	Teller	0.26	0.05	0.1	0.21
+186	2	c	3	Johannes hält_sich nicht_gerne in_der_dunklen_Wohnung auf.	Er	holt	einen	großen	Löffel,	um	seinen mitgebrachten Salat auf dem Balkon zu essen.	NA	NA	Löffel	0.29	0.03	0.03	2.34
+186	3	d	0	Johannes hält_sich nicht_gerne in_der_dunklen_Wohnung auf.	Er	holt	einen	großen	Teller,	um	seinen mitgebrachten Salat auf dem Balkon zu essen.	NA	NA	Teller	0.24	0.03	0.03	2.34
+187	0	a	2	Gestern hat Lotte lange am_Strand gespielt.	Sie	baute	eine	wunderschöne	Sandburg	mit	vielen Zinnen.	NA	NA	Burg	NA	0.9	0.87	0.38
+187	1	b	3	Gestern hat Lotte lange am_Strand gespielt.	Sie	baute	eine	wunderschöne	Mauer	mit	einer Sandburg nebenan.	NA	NA	Mauer	0.37	0.05	0.09	0.38
+187	2	c	0	Lotte hat einen_ordentlichen Sprung gemacht.	Sie	baute	eine	wunderschöne	Sandburg	mit	dem Sand im Sandkasten.	NA	NA	Burg	NA	0.33	0.34	2.26
+187	3	d	1	Lotte hat einen_ordentlichen Sprung gemacht.	Sie	baute	eine	wunderschöne	Mauer	mit	ihren bunten Bauklötzen.	NA	NA	Mauer	0.41	0.03	0.03	2.26
+188	0	a	3	Rosalinde möchte den_nahegelegenen Tierpark mehrmals_im_Jahr besuchen.	Sie	kauft	eine	teure	Jahreskarte,	um	jedes Wochenende in den Park gehen zu können.	NA	NA	Karte	0.28	1	0.96	0
+188	1	b	0	Rosalinde möchte den_nahegelegenen Tierpark mehrmals_im_Jahr besuchen.	Sie	kauft	eine	teure	Regenausrüstung,	um	auch bei schlechtem Wetter dort hingehen zu können.	NA	NA	Ausrüstung	NA	0.04	0.04	0
+188	2	c	1	Rosalinde braucht in_ihrem_Alltag mehr Abwechslung.	Sie	kauft	eine	teure	Jahreskarte,	um	regelmäßig die Kunstausstellungen zu besichtigen.	NA	NA	Karte	0.19	0.03	0.03	2.55
+188	3	d	2	Rosalinde braucht in_ihrem_Alltag mehr Abwechslung.	Sie	kauft	eine	teure	Regenausrüstung,	um	ab und zu in die Berge zu fahren.	NA	NA	Ausrüstung	NA	0.03	0.03	2.55
+189	0	a	0	Weil es nicht_neblig ist, will der_Hobby-Astronom heute_Nacht den_Himmel beobachten.	Er stellt auf der	Terrasse	sein	großes	Teleskop	auf	und zieht sich warm an.	NA	NA	Teleskop	0.23	0.65	0.64	0.98
+189	1	b	1	Weil es nicht_neblig ist, will der_Hobby-Astronom heute_Nacht den_Himmel beobachten.	Er stellt auf der	Terrasse	sein	großes	Zelt	auf	und daneben sein Teleskop.	NA	NA	Zelt	0.47	0.05	0.05	0.98
+189	2	c	2	Jonte blättert durch die_Zeitung und sieht die_Wetteraussichten.	Er stellt auf der	Terrasse	sein	großes	Teleskop	auf	und legt sein Astronomiebuch bereit.	NA	NA	Teleskop	0.13	0.03	0.06	2.21
+189	3	d	3	Jonte blättert durch die_Zeitung und sieht die_Wetteraussichten.	Er stellt auf der	Terrasse	sein	großes	Zelt	auf	und prüft, ob es noch in Ordnung ist.	NA	NA	Zelt	0.29	0.13	0.16	2.21
+190	0	a	1	Elisa möchte ihr_neues_Kleid unbedingt im_Schrank aufhängen.	Sie	nimmt	einen	weichen	Kleiderbügel,	um	ihr Kleid aufzuhängen.	NA	NA	Bügel	NA	0.63	0.62	1.38
+190	1	b	2	Elisa möchte ihr_neues_Kleid unbedingt im_Schrank aufhängen.	Sie	nimmt	einen	weichen	Umhang,	um	ihre Kleidung darin zu schützen.	NA	NA	Umhang	0.23	0.05	0.1	1.38
+190	2	c	3	Elisa geht mit_ihren_Sachen sehr_sorgsam um.	Sie	nimmt	einen	weichen	Kleiderbügel,	um	ihren Rock aufzuhängen.	NA	NA	Bügel	NA	0.03	0.03	2.3
+190	3	d	0	Elisa geht mit_ihren_Sachen sehr_sorgsam um.	Sie	nimmt	einen	weichen	Umhang,	um	ihn über ihr aufgehängtes Kleid zu stülpen.	NA	NA	Umhang	0.18	0.03	0.03	2.3
+192	0	a	3	Elisa sieht, dass ihr_Hund gerne spielen_möchte.	Vom Waldboden hebt	sie	einen	kleinen	Stock	auf	und wirft ihn dem Hund zu.	NA	NA	Stock	0.43	0.77	0.75	0.69
+192	1	b	0	Elisa sieht, dass ihr_Hund gerne spielen_möchte.	Vom Waldboden hebt	sie	einen	kleinen	Ast	auf	und wirft ihn dem Hund zu.	NA	NA	Ast	0.42	0.09	0.12	0.69
+192	2	c	1	Elisa merkt, dass ihre_Füße langsam kalt_werden.	Vom Waldboden hebt	sie	einen	kleinen	Stock	auf	und wirft ihn für ihren Hund ein letztes Mal.	NA	NA	Stock	0.53	0.03	0.03	2.16
+192	3	d	2	Elisa merkt, dass ihre_Füße langsam kalt_werden.	Vom Waldboden hebt	sie	einen	kleinen	Ast	auf	und wirft ihn für ihren Hund ein letztes Mal.	NA	NA	Ast	0.61	0.23	0.25	2.16
+193	0	a	0	Heute ist der_letzte Arbeitstag und auf_der_Baustelle geht es gefährlich zu.	Jeder Arbeiter	hat	einen	sicheren	Helm,	um	den Kopf zu schützen.	NA	NA	Helm	0.39	0.6	0.59	1.34
+193	1	b	1	Heute ist der_letzte Arbeitstag und auf_der_Baustelle geht es gefährlich zu.	Jeder Arbeiter	hat	einen	sicheren	Anzug,	um	das Verletzungsrisiko zu minimieren.	NA	NA	Anzug	0.43	0.15	0.18	1.34
+193	2	c	2	Darius hat sich als_äußerst_großzügig erwiesen.	Jeder Arbeiter	hat	einen	sicheren	Helm,	um	schwere Kopfverletzungen zu vermeiden.	NA	NA	Helm	0.33	0.03	0.03	1.86
+193	3	d	3	Darius hat sich als_äußerst_großzügig erwiesen.	Jeder Arbeiter	hat	einen	sicheren	Anzug,	um	sich bei dem Arbeitseinsatz nicht zu verletzen.	NA	NA	Anzug	0.37	0.03	0.03	1.86
+194	0	a	1	Robin kann asiatische_Nudeln mit_den_Stäbchen nicht_so_gut essen.	Er nimmt	sich	eine	silberne	Gabel,	um	die Nudeln zu essen.	NA	NA	Gabel	0.34	1	0.95	0
+194	1	b	2	Robin kann asiatische_Nudeln mit_den_Stäbchen nicht_so_gut essen.	Er nimmt	sich	eine	silberne	Schatulle,	um	sein mitgebrachtes Besteck zu nutzen.	NA	NA	Schatulle	0.28	0.05	0.05	0
+194	2	c	3	Robin bleibt zwischen den_Terminen nur wenig_Zeit.	Er nimmt	sich	eine	silberne	Gabel,	um	schnell einen kleinen Salat zu essen.	NA	NA	Gabel	0.18	0.07	0.09	2.02
+194	3	d	0	Robin bleibt zwischen den_Terminen nur wenig_Zeit.	Er nimmt	sich	eine	silberne	Schatulle,	um	sich sein Besteck rauszuholen.	NA	NA	Schatulle	0.33	0.03	0.03	2.02
+196	0	a	3	Die_Beamten können den_verwirrten_Mann nicht_verstehen, da er eine_andere_Sprache spricht.	Sie	brauchen	einen	guten	Dolmetscher	und	ein Aufnahmegerät.	NA	NA	Dolmetscher	0.44	0.59	0.58	0.68
+196	1	b	0	Die_Beamten können den_verwirrten_Mann nicht_verstehen, da er eine_andere_Sprache spricht.	Sie	brauchen	einen	guten	Arzt	und	einen Übersetzer.	NA	NA	Arzt	0.29	0.04	0.04	0.68
+196	2	c	1	In_seinem_Büro können Dirk_und_sein_Kollege den_Betroffenen kaum_beruhigen.	Sie	brauchen	einen	guten	Dolmetscher	und	ein Aufnahmegerät, um alles mitzudokumentieren.	NA	NA	Dolmetscher	0.35	0.03	0.03	2.4
+196	3	d	2	In_seinem_Büro können Dirk_und_sein_Kollege den_Betroffenen kaum_beruhigen.	Sie	brauchen	einen	guten	Arzt	und	einen Dolmetscher, um alles mitzudokumentieren.	NA	NA	Arzt	0.33	0.03	0.03	2.4
+197	0	a	0	Oliver hat sich lange_nicht rasiert.	Er	hat	einen	verführerischen	Bart,	mit	dem er ganz gut ankommt.	NA	NA	Bart	0.43	0.9	0.86	0.39
+197	1	b	1	Oliver hat sich lange_nicht rasiert.	Er	hat	einen	verführerischen	Duft,	mit	dem er seinen Bart pflegt.	NA	NA	Duft	0.27	0.05	0.09	0.39
+197	2	c	2	Oliver kommt bei_den_Frauen oft_gut_an.	Er	hat	einen	verführerischen	Bart,	mit	dem er sehr zufrieden ist.	NA	NA	Bart	0.37	0.03	0.03	1.48
+197	3	d	3	Oliver kommt bei_den_Frauen oft_gut_an.	Er	hat	einen	verführerischen	Duft,	mit	dem er sehr auffällt.	NA	NA	Duft	0.25	0.07	0.09	1.48
+198	0	a	1	Die_Magd ging zum_Brunnen, um_Wasser zu_schöpfen.	Sie	nahm	einen	abgenutzten	Eimer,	um	diesen in den Brunnen hinab zu lassen.	NA	NA	Eimer	0.64	0.79	0.76	0.73
+198	1	b	2	Die_Magd ging zum_Brunnen, um_Wasser zu_schöpfen.	Sie	nahm	einen	abgenutzten	Krug,	um	das Wasser abzuschöpfen.	NA	NA	Krug	0.59	0.05	0.1	0.73
+198	2	c	3	Die_alte_Frau ging runter in_den_Keller.	Sie	nahm	einen	abgenutzten	Eimer,	um	darin die Wäsche zu waschen.	NA	NA	Eimer	0.46	0.03	0.06	1.98
+198	3	d	0	Die_alte_Frau ging runter in_den_Keller.	Sie	nahm	einen	abgenutzten	Krug,	um	ihn  dort zu verstauen.	NA	NA	Krug	0.56	0.03	0.03	1.98
+199	0	a	2	Auf_der_Baustelle muss eine_Grube ausgehoben_werden.	Man	braucht	einen	großen	Bagger,	um	die Arbeit schnell zu erledigen.	NA	NA	Bagger	0.39	0.81	0.78	0.68
+199	1	b	3	Auf_der_Baustelle muss eine_Grube ausgehoben_werden.	Man	braucht	einen	großen	Laster,	um	anschließend die Erde abzutransportieren.	NA	NA	Laster	0.33	0.05	0.09	0.68
+199	2	c	0	Die_neue Stadtvilla ist_bald bezugsfertig.	Man	braucht	einen	großen	Bagger,	um	den jetzt noch geplanten Gartenteich auszuheben.	NA	NA	Bagger	0.37	0.03	0.03	2.86
+199	3	d	1	Die_neue Stadtvilla ist_bald bezugsfertig.	Man	braucht	einen	großen	Laster,	um	die Pflanzenkübel für den Vorgarten anzuliefern.	NA	NA	Laster	0.34	0.03	0.03	2.86
+200	0	a	3	Der_Schmied möchte auf_das_heiße_Eisen schlagen.	Er	nimmt	seinen	schweren	Hammer	und	setzt sich seine Schutzbrille auf.	NA	NA	Hammer	0.46	0.91	0.88	0.37
+200	1	b	0	Der_Schmied möchte auf_das_heiße_Eisen schlagen.	Er	nimmt	seinen	schweren	Stein	und	nutzt diesen als Unterlage.	NA	NA	Stein	0.56	0.05	0.08	0.37
+200	2	c	1	Der_Mann ist mit_seinem_Werk noch_nicht ganz zufrieden.	Er	nimmt	seinen	schweren	Hammer	und	legt ihn auf den Amboss.	NA	NA	Hammer	0.54	0.33	0.34	2.02
+200	3	d	2	Der_Mann ist mit_seinem_Werk noch_nicht ganz zufrieden.	Er	nimmt	seinen	schweren	Stein	und	verdichtet die Mauer.	NA	NA	Stein	0.56	0.03	0.03	2.02
+201	0	a	0	Fred zog für_ein_Jahr nach_Amsterdam und merkte, dass dort nur_wenige_Leute mit_dem_Auto fahren.	Er kaufte	sich	ein	cooles	Fahrrad,	damit	er auch einen grünen Fußabdruck hinterließ.	NA	NA	Rad	0.53	1	0.95	0
+201	1	b	1	Fred zog für_ein_Jahr nach_Amsterdam und merkte, dass dort nur_wenige_Leute mit_dem_Auto fahren.	Er kaufte	sich	ein	cooles	Skateboard,	damit	er lässig zur Arbeit fahren konnte.	NA	NA	Board	0.43	0.05	0.05	0
+201	2	c	2	Fred lebt vorläufig in_einer anderen_Stadt und war froh, eine_kleine_Wohnung gefunden zu_haben.	Er kaufte	sich	ein	cooles	Fahrrad,	damit	er sein Auto stattdessen verkaufen konnte.	NA	NA	Rad	0.39	0.13	0.16	2.4
+201	3	d	3	Fred lebt vorläufig in_einer anderen_Stadt und war froh, eine_kleine_Wohnung gefunden zu_haben.	Er kaufte	sich	ein	cooles	Skateboard,	damit	er mobiler unterwegs sein konnte.	NA	NA	Board	0.4	0.03	0.06	2.4
+202	0	a	1	Auf_dem_Friedhof passiert in_dieser_Nacht etwas Übernatürliches:	Peter und Wilma	sehen	einen	furchteinflößenden	Geist	und	schreien beide vor Angst.	NA	NA	Geist	0.38	0.68	0.67	1.19
+202	1	b	2	Auf_dem_Friedhof passiert in_dieser_Nacht etwas Übernatürliches:	Peter und Wilma	sehen	einen	furchteinflößenden	Mann	und	hören komische Geräusche.	NA	NA	Mann	0.56	0.05	0.1	1.19
+202	2	c	3	Auf_dem_Spielplatz geht_es wie_immer sehr_lebendig zu.	Peter und Wilma	sehen	einen	furchteinflößenden	Geist	und	rennen schreiend zu ihrer Mutter.	NA	NA	Geist	0.39	0.03	0.03	2.36
+202	3	d	0	Auf_dem_Spielplatz geht_es wie_immer sehr_lebendig zu.	Peter und Wilma	sehen	einen	furchteinflößenden	Mann	und	rennen schreiend zu ihrer Mutter.	NA	NA	Mann	0.51	0.13	0.16	2.36
+203	0	a	2	Karl muss zu_einem Bewerbungsgespräch in_einer_Firma, hat aber nur_Freizeitkleidung im_Schrank.	Er kauft	sich	einen	dunklen	Anzug	und	eine dezente Krawatte.	NA	NA	Anzug	0.43	0.81	0.78	0.68
+203	1	b	3	Karl muss zu_einem Bewerbungsgespräch in_einer_Firma, hat aber nur_Freizeitkleidung im_Schrank.	Er kauft	sich	einen	dunklen	Sakko	und	eine dezente Krawatte.	NA	NA	Sakko	0.36	0.1	0.13	0.68
+203	2	c	0	Seitdem Karl einen_neuen_Job hat, ist seine_freie_Zeit nur_noch sehr_begrenzt.	Er kauft	sich	einen	dunklen	Anzug	und	hofft, dass dieser für die nächsten Anlässe ausreicht.	NA	NA	Anzug	0.4	0.23	0.25	2.7
+203	3	d	1	Seitdem Karl einen_neuen_Job hat, ist seine_freie_Zeit nur_noch sehr_begrenzt.	Er kauft	sich	einen	dunklen	Sakko	und	hofft, dass dieser für die nächsten Anlässe ausreicht.	NA	NA	Sakko	0.33	0.03	0.03	2.7
+204	0	a	3	Der_Feuerwehrmann möchte die_Katze von_einem_hohen_Baum retten.	Er	holt	eine	stabile	Leiter,	um	die Katze zu erreichen.	NA	NA	Leiter	0.28	1	0.96	0
+204	1	b	0	Der_Feuerwehrmann möchte die_Katze von_einem_hohen_Baum retten.	Er	holt	eine	stabile	Hebebühne,	um	nach ganz oben zu kommen.	NA	NA	Bühne	NA	0.04	0.04	0
+204	2	c	1	Der_einsame_Mann lebt schon viele_Jahre mit_seinem_treuen_Hund zusammen.	Er	holt	eine	stabile	Leiter,	um	die Nachbarskatze vom Baum zu holen.	NA	NA	Leiter	0.31	0.03	0.06	1.89
+204	3	d	2	Der_einsame_Mann lebt schon viele_Jahre mit_seinem_treuen_Hund zusammen.	Er	holt	eine	stabile	Hebebühne,	um	Mängel an der Hausfassade zu beheben.	NA	NA	Bühne	NA	0.03	0.03	1.89
+206	0	a	1	Gerd ist Single, aber zum_Firmenessen will er nicht_allein gehen.	Er	braucht	eine	schicke	Begleitung,	die	an seiner Seite ist.	NA	NA	Begleitung	0.28	0.84	0.81	0.61
+206	1	b	2	Gerd ist Single, aber zum_Firmenessen will er nicht_allein gehen.	Er	braucht	eine	schicke	Jacke,	die	ihm schmeichelt.	NA	NA	Jacke	0.24	0.05	0.05	0.61
+206	2	c	3	Gerd hat den_bevorstehenden_Termin ohne_Begründung abgesagt.	Er	braucht	eine	schicke	Begleitung,	die	ihm bei einem stattdessen geplanten Theaterbesuch Gesellschaft leistet.	NA	NA	Begleitung	0.34	0.07	0.09	2.28
+206	3	d	0	Gerd hat den_bevorstehenden_Termin ohne_Begründung abgesagt.	Er	braucht	eine	schicke	Jacke,	die	er bei seinem stattdessen geplanten Date tragen kann.	NA	NA	Jacke	0.23	0.03	0.06	2.28
+207	0	a	2	Der_Architekt soll für_die_Bauherrn ein_neues_Gebäude planen.	Er	fertigt	eine	detaillierte	Skizze	an	und zeigt sie dem Bauherrn.	NA	NA	Skizze	0.33	0.48	0.48	1.49
+207	1	b	3	Der_Architekt soll für_die_Bauherrn ein_neues_Gebäude planen.	Er	fertigt	eine	detaillierte	Zeichung	an	und skizziert das Gebäude.	NA	NA	Zeichung	NA	0.05	0.09	1.49
+207	2	c	0	Theo hat mit_Manfred lange gesprochen.	Er	fertigt	eine	detaillierte	Skizze	an	und hält sich genau an die Absprachen.	NA	NA	Skizze	0.36	0.3	0.31	2.43
+207	3	d	1	Theo hat mit_Manfred lange gesprochen.	Er	fertigt	eine	detaillierte	Zeichung	an	und hält sich genau an die Absprachen.	NA	NA	Zeichung	NA	0.03	0.03	2.43
+208	0	a	3	Die_Leserin möchte das_Buch am_nächsten_Tag weiterlesen.	Sie	verwendet	ein	dünnes	Lesezeichen	und	markiert die Stelle im Buch.	NA	NA	Zeichen	0.42	0.73	0.71	1.07
+208	1	b	0	Die_Leserin möchte das_Buch am_nächsten_Tag weiterlesen.	Sie	verwendet	ein	dünnes	Band	und	nutzt dieses als Lesezeichen.	NA	NA	Band	0.29	0.05	0.08	1.07
+208	2	c	1	Mathilde möchte eine_kurze_Pause einlegen.	Sie	verwendet	ein	dünnes	Lesezeichen	und	verstaut ihr Buch in der Tasche.	NA	NA	Zeichen	0.32	0.03	0.06	2.57
+208	3	d	2	Mathilde möchte eine_kurze_Pause einlegen.	Sie	verwendet	ein	dünnes	Band	und	nutzt dieses als Lesezeichen.	NA	NA	Band	0.23	0.03	0.06	2.57
+209	0	a	0	Der_Bergmann betritt den_einsturzgefährdeten Tunnel.	Er	trägt	einen	gelben	Helm	und	wagt sich vorsichtig vor.	NA	NA	Helm	0.52	0.75	0.73	0.83
+209	1	b	1	Der_Bergmann betritt den_einsturzgefährdeten Tunnel.	Er	trägt	einen	gelben	Umhang	und	einen Helm.	NA	NA	Umhang	0.34	0.05	0.09	0.83
+209	2	c	2	Joris hat gleich Feierabend.	Er	trägt	einen	gelben	Helm	und	einen Rucksack mit Werkzeug.	NA	NA	Helm	0.47	0.07	0.09	2.38
+209	3	d	3	Joris hat gleich Feierabend.	Er	trägt	einen	gelben	Umhang	und	zieht eine Fuhre hinter sich her.	NA	NA	Umhang	0.26	0.03	0.06	2.38
+210	0	a	1	Thorsten weiß, dass er im_religiös_geprägten Teil der_USA angekommen_ist:	Auf dem Nachttisch im Hotel	liegt	eine	auffällige	Bibel	und	ein Rosenkranz.	NA	NA	Bibel	0.24	0.74	0.71	0.93
+210	1	b	2	Thorsten weiß, dass er im_religiös_geprägten Teil der_USA angekommen_ist:	Auf dem Nachttisch im Hotel	liegt	eine	auffällige	Kerze	und	in der Schublade eine Bibel.	NA	NA	Kerze	0.3	0.05	0.1	0.93
+210	2	c	3	Thorsten freut sich, dass er wieder in_seinem_Heimatland ist.	Auf dem Nachttisch im Hotel	liegt	eine	auffällige	Bibel	und	daneben ein Playboy.	NA	NA	Bibel	0.18	0.13	0.16	2.43
+210	3	d	0	Thorsten freut sich, dass er wieder in_seinem_Heimatland ist.	Auf dem Nachttisch im Hotel	liegt	eine	auffällige	Kerze	und	ein Kreuz hängt auch an der Wand.	NA	NA	Kerze	0.31	0.03	0.03	2.43
+211	0	a	2	Der_Urlaubsgast möchte sich für_den_Nachmittag eine_Liege am_Pool reservieren.	Er	holt	ein	großes	Handtuch,	um	es über die Liege zu hängen.	NA	NA	Tuch	0.49	0.95	0.91	0.19
+211	1	b	3	Der_Urlaubsgast möchte sich für_den_Nachmittag eine_Liege am_Pool reservieren.	Er	holt	ein	großes	Schild,	um	seinen Namen darauf zu notieren.	NA	NA	Schild	0.45	0.05	0.09	0.19
+211	2	c	0	Der_Mann bemerkt, dass er noch_etwas vergessen_hat.	Er	holt	ein	großes	Handtuch,	um	noch eine Liege für seinen Freund zu reservieren.	NA	NA	Tuch	0.46	0.1	0.12	2.4
+211	3	d	1	Der_Mann bemerkt, dass er noch_etwas vergessen_hat.	Er	holt	ein	großes	Schild,	um	es bei der Demonstration zeigen zu können.	NA	NA	Schild	0.5	0.03	0.03	2.4
+212	0	a	3	Jens möchte immer wissen, wie_spät es ist, ohne_auf_sein_Handy zu_schauen.	Er	braucht	eine	leichte	Armbanduhr,	um	die Zeit stets im Blick zu haben.	NA	NA	Uhr	0.43	0.77	0.75	0.9
+212	1	b	0	Jens möchte immer wissen, wie_spät es ist, ohne_auf_sein_Handy zu_schauen.	Er	braucht	eine	leichte	Mahlzeit,	um	konzentriert zu bleiben.	NA	NA	Zeit	0.31	0.04	0.04	0.9
+212	2	c	1	Jens hat eine_ganz_genaue Vorstellung, was er möchte, als er das_Geschäft betritt.	Er	braucht	eine	leichte	Armbanduhr,	um	die Zeit stets im Blick zu haben.	NA	NA	Uhr	0.4	0.03	0.03	1.35
+212	3	d	2	Jens hat eine_ganz_genaue Vorstellung, was er möchte, als er das_Geschäft betritt.	Er	braucht	eine	leichte	Mahlzeit,	um	konzentriert zu bleiben.	NA	NA	Zeit	0.3	0.03	0.03	1.35
+213	0	a	0	Die_Großmutter möchte sich beim_Plätzchenbacken nicht mit_Mehl bestäuben.	Sie	verwendet	eine	weiße	Schürze	und	beginnt zu Backen.	NA	NA	Schürze	0.33	1	0.95	0
+213	1	b	1	Die_Großmutter möchte sich beim_Plätzchenbacken nicht mit_Mehl bestäuben.	Sie	verwendet	eine	weiße	Schüssel	und	bindet sich eine Schürze um.	NA	NA	Schüssel	0.54	0.05	0.05	0
+213	2	c	2	Wilma hat für ihre_Nachmittagsbeschäftigung alles vorbereitet.	Sie	verwendet	eine	weiße	Schürze	und	klopft ihre Hände daran ab.	NA	NA	Schürze	0.33	0.03	0.06	2.54
+213	3	d	3	Wilma hat für ihre_Nachmittagsbeschäftigung alles vorbereitet.	Sie	verwendet	eine	weiße	Schüssel	und	wäscht ihre Hände gründlich.	NA	NA	Schüssel	0.18	0.03	0.06	2.54
+214	0	a	1	Die_Eltern der_kleinen_Mareike sagen im_Kindergarten Bescheid, dass sie keine_Erdnüsse essen_darf.	Sie	hat	eine	spezielle	Allergie	und	darf vieles nicht essen.	NA	NA	Allergie	0.22	0.84	0.81	0.61
+214	1	b	2	Die_Eltern der_kleinen_Mareike sagen im_Kindergarten Bescheid, dass sie keine_Erdnüsse essen_darf.	Sie	hat	eine	spezielle	Brotdose	und	darf vieles nicht essen.	NA	NA	Dose	NA	0.05	0.1	0.61
+214	2	c	3	Bevor Mareike das_Haus verlässt, packt sie wie_immer sorgfältig ihre_Tasche.	Sie	hat	eine	spezielle	Allergie	und	darf deshalb vieles nicht essen.	NA	NA	Allergie	0.2	0.03	0.03	2.19
+214	3	d	0	Bevor Mareike das_Haus verlässt, packt sie wie_immer sorgfältig ihre_Tasche.	Sie	hat	eine	spezielle	Brotdose	und	die passende Trinkflasche dazu.	NA	NA	Dose	NA	0.03	0.03	2.19
+215	0	a	2	Mit_Tesafilm an_die_Wand geklebt sieht das_Foto noch_nicht_gut aus.	Gabi	braucht	einen	großen	Bilderrahmen,	damit	das Foto besser präsentiert werden kann.	NA	NA	Rahmen	0.41	0.71	0.7	1.04
+215	1	b	3	Mit_Tesafilm an_die_Wand geklebt sieht das_Foto noch_nicht_gut aus.	Gabi	braucht	einen	großen	Raum,	damit	das Bild besser zur Geltung kommt.	NA	NA	Raum	0.41	0.05	0.09	1.04
+215	2	c	0	Nach_langem_Bearbeiten ist sie mit_dem_Ergebnis sehr zufrieden.	Gabi	braucht	einen	großen	Bilderrahmen,	damit	sie das Foto gut in Szene setzen kann.	NA	NA	Rahmen	0.31	0.03	0.03	2.95
+215	3	d	1	Nach_langem_Bearbeiten ist sie mit_dem_Ergebnis sehr zufrieden.	Gabi	braucht	einen	großen	Raum,	damit	sie auch die restlichen Kunstwerke anbringen kann.	NA	NA	Raum	0.4	0.03	0.03	2.95
+216	0	a	3	Trude schafft es nicht, sich den_kleinen_Splitter mit_den_Fingernägeln aus_dem_Fuß zu_ziehen.	Sie	holt	eine	neue	Pinzette	und	ein Pflaster.	NA	NA	Pinzette	0.26	0.91	0.88	0.37
+216	1	b	0	Trude schafft es nicht, sich den_kleinen_Splitter mit_den_Fingernägeln aus_dem_Fuß zu_ziehen.	Sie	holt	eine	neue	Nadel	und	eine Pinzette.	NA	NA	Nadel	0.47	0.05	0.08	0.37
+216	2	c	1	Trude sieht das_Dilemma und weiß_sofort, was zu_tun_ist.	Sie	holt	eine	neue	Pinzette	und	probiert den Splitter rauszuziehen.	NA	NA	Pinzette	0.23	0.03	0.03	3
+216	3	d	2	Trude sieht das_Dilemma und weiß_sofort, was zu_tun_ist.	Sie	holt	eine	neue	Nadel	und	flickt das große Loch in der Hose.	NA	NA	Nadel	0.39	0.03	0.03	3
+218	0	a	1	Der_Geschäftsmann möchte jetzt_gleich mit_seinem_Kunden anstoßen.	Er	hebt	sein	eigenes	Glas	und	hält eine kurze Rede.	NA	NA	Glas	0.35	0.89	0.86	0.41
+218	1	b	2	Der_Geschäftsmann möchte jetzt_gleich mit_seinem_Kunden anstoßen.	Er	hebt	sein	eigenes	Maß	und	winkt, damit der Kunde zu seinem Tisch kommt.	NA	NA	Maß	0.44	0.05	0.1	0.41
+218	2	c	3	Urs hat sich mit_Ivan ausgetauscht.	Er	hebt	sein	eigenes	Glas	und	stößt mit ihm an.	NA	NA	Glas	0.36	0.17	0.19	2.76
+218	3	d	0	Urs hat sich mit_Ivan ausgetauscht.	Er	hebt	sein	eigenes	Maß	und	winkt, damit sein Kollege dazustößt.	NA	NA	Maß	0.57	0.03	0.03	2.76
+219	0	a	2	Der_Sarkophag in_der Pyramidengruft enthält genau_das, was die_Archäologen erwartet hatten:	Darin	liegt	eine	altägyptische	Mumie	und	eine Truhe gefüllt mit Gold und Silber.	NA	NA	Mumie	0.29	0.76	0.74	0.67
+219	1	b	3	Der_Sarkophag in_der Pyramidengruft enthält genau_das, was die_Archäologen erwartet hatten:	Darin	liegt	eine	altägyptische	Sammlung	und	eine uralte Mumie.	NA	NA	Sammlung	0.31	0.05	0.09	0.67
+219	2	c	0	Clemens hat die_Grube sehr_sorgfältig ausgehoben.	Darin	liegt	eine	altägyptische	Mumie	und	viele weitere kleinere Fragmente.	NA	NA	Mumie	0.24	0.33	0.34	2.29
+219	3	d	1	Clemens hat die_Grube sehr_sorgfältig ausgehoben.	Darin	liegt	eine	altägyptische	Sammlung	und	viele weitere kleinere Fragmente.	NA	NA	Sammlung	0.27	0.03	0.03	2.29
+220	0	a	3	Der_Kirchgänger möchte im_Gottesdienst mitsingen.	Er nimmt	sich	ein	großes	Gesangbuch,	um	sich die Texte nochmal anzuschauen.	NA	NA	Buch	0.36	0.77	0.75	0.9
+220	1	b	0	Der_Kirchgänger möchte im_Gottesdienst mitsingen.	Er nimmt	sich	ein	großes	Bild,	um	nochmal in sich zu gehen.	NA	NA	Bild	0.37	0.05	0.08	0.9
+220	2	c	1	Pawel hat an_diesem Morgen die_ganze_Zeit zugehört.	Er nimmt	sich	ein	großes	Gesangbuch,	um	ein Foto von seinem Lieblingslied zu machen.	NA	NA	Buch	0.21	0.1	0.12	2.04
+220	3	d	2	Pawel hat an_diesem Morgen die_ganze_Zeit zugehört.	Er nimmt	sich	ein	großes	Bild,	um	die geforderte Aufgabe bestmöglich umzusetzen.	NA	NA	Bild	0.43	0.03	0.03	2.04
+222	0	a	1	Die_Konditorin möchte Puderzucker über_den_Kuchen stäuben.	Sie	nimmt	ein	feines	Sieb	und	verteilt den Puderzucker auf dem Kuchen.	NA	NA	Sieb	0.19	1	0.95	0
+222	1	b	2	Die_Konditorin möchte Puderzucker über_den_Kuchen stäuben.	Sie	nimmt	ein	feines	Backpapier	und	legt es zum Schutz auf die Arbeisplatte.	NA	NA	Papier	0.3	0.05	0.05	0
+222	2	c	3	Isabell kommt gerade aus_der_Pause zurück.	Sie	nimmt	ein	feines	Sieb	und	stäubt Puderzucker auf den erkalteten Kuchen.	NA	NA	Sieb	0.08	0.03	0.03	2.49
+222	3	d	0	Isabell kommt gerade aus_der_Pause zurück.	Sie	nimmt	ein	feines	Backpapier	und	packt den erkalteten Kuchen für den Kunden ein.	NA	NA	Papier	0.02	0.03	0.03	2.49
+223	0	a	2	Der_sehr traditionell_gesinnte Schotte möchte ein_Ständchen geben.	Er	holt	seinen	mächtigen	Dudelsack	und	legt los.	NA	NA	Sack	0.23	0.62	0.61	1.3
+223	1	b	3	Der_sehr traditionell_gesinnte Schotte möchte ein_Ständchen geben.	Er	holt	seinen	mächtigen	Cousin	und	stößt mit ihm an.	NA	NA	Cousin	0.33	0.05	0.09	1.3
+223	2	c	0	Der_lustige_Benedikt hat gerade ein_Lied gesungen.	Er	holt	seinen	mächtigen	Dudelsack	und	spielt noch ein traditionelles Lied.	NA	NA	Sack	0.53	0.03	0.03	3.04
+223	3	d	1	Der_lustige_Benedikt hat gerade ein_Lied gesungen.	Er	holt	seinen	mächtigen	Cousin	und	setzt sich mit ihm an den Tresen.	NA	NA	Cousin	0.46	0.03	0.03	3.04
+224	0	a	3	Nachdem es drei_Tage_lang geschneit hat, geht Tim zum_Hügel im_Stadtpark.	Hinter sich zieht	er	seinen	schweren	Schlitten	her,	auf dem er gleich rodeln wird.	NA	NA	Schlitten	0.46	0.68	0.67	1.12
+224	1	b	0	Nachdem es drei_Tage_lang geschneit hat, geht Tim zum_Hügel im_Stadtpark.	Hinter sich zieht	er	seinen	schweren	Hund	her,	der keine Lust auf den Spaziergang hat.	NA	NA	Hund	0.24	0.05	0.08	1.12
+224	2	c	1	Tim steht ein_langer Tag bevor und er ist gut_vorbereitet.	Hinter sich zieht	er	seinen	schweren	Schlitten	her,	in dem der Glühwein lagert.	NA	NA	Schlitten	0.43	0.03	0.03	1.76
+224	3	d	2	Tim steht ein_langer Tag bevor und er ist gut_vorbereitet.	Hinter sich zieht	er	seinen	schweren	Hund	her,	der keine Lust auf den Spaziergang hat.	NA	NA	Hund	0.24	0.03	0.06	1.76
+225	0	a	0	Der_Redner versucht, die_Gesellschaft zum_Lachen zu_bringen.	Er	erzählt	einen	langen	Witz	über	seine Verwandten.	NA	NA	Witz	0.58	0.95	0.91	0.2
+225	1	b	1	Der_Redner versucht, die_Gesellschaft zum_Lachen zu_bringen.	Er	erzählt	einen	langen	Brauch	über	die Fastnacht.	NA	NA	Brauch	0.41	0.05	0.05	0.2
+225	2	c	2	Yannick hat eine umfangreiche Zahn-OP hinter sich.	Er	erzählt	einen	langen	Witz	über	seine Verwandten, aber keiner lacht.	NA	NA	Witz	0.54	0.07	0.09	2.37
+225	3	d	3	Yannick hat eine umfangreiche Zahn-OP hinter sich.	Er	erzählt	einen	langen	Brauch	über	die Heilung mithilfe von Kräutern.	NA	NA	Brauch	0.32	0.03	0.03	2.37
+226	0	a	1	Tinas_Nacken ist völlig verspannt.	Sie	braucht	eine	wohltuende	Massage,	um	den Nacken zu lockern.	NA	NA	Massage	0.28	0.89	0.86	0.41
+226	1	b	2	Tinas_Nacken ist völlig verspannt.	Sie	braucht	eine	wohltuende	Dusche,	um	mal richtig abzuschalten.	NA	NA	Dusche	0.22	0.05	0.1	0.41
+226	2	c	3	Tina träumt von_den_Ferien.	Sie	braucht	eine	wohltuende	Massage,	um	sich endlich zu entspannen.	NA	NA	Massage	0.23	0.2	0.22	2.38
+226	3	d	0	Tina träumt von_den_Ferien.	Sie	braucht	eine	wohltuende	Dusche,	um	sich auf ihre Meditation vorzubereiten.	NA	NA	Dusche	0.24	0.03	0.03	2.38
+227	0	a	2	Der_Fotograf möchte die_Nachtaufnahme nicht verwackeln.	Er	verwendet	ein	neues	Stativ,	um	schöne Aufnahmen zu machen.	NA	NA	Stativ	0.24	0.67	0.65	0.77
+227	1	b	3	Der_Fotograf möchte die_Nachtaufnahme nicht verwackeln.	Er	verwendet	ein	neues	Gerät,	um	die alte Fehlerquelle zu beheben.	NA	NA	Gerät	0.38	0.05	0.09	0.77
+227	2	c	0	Thilo hat sich in_dem Geschäft genau_informiert.	Er	verwendet	ein	neues	Stativ,	um	nun endlich professionelle Bilder machen zu können.	NA	NA	Stativ	0.2	0.03	0.03	2.59
+227	3	d	1	Thilo hat sich in_dem Geschäft genau_informiert.	Er	verwendet	ein	neues	Gerät,	um	die Fotos schärfer werden zu lassen.	NA	NA	Gerät	0.44	0.1	0.12	2.59
+228	0	a	3	Carla will wichtige_Stellen im_Buch gelb anstreichen.	Sie	nimmt	einen	neuen	Textmarker,	um	die wichtigen Stellen zu markieren.	NA	NA	Marker	NA	0.95	0.92	0.18
+228	1	b	0	Carla will wichtige_Stellen im_Buch gelb anstreichen.	Sie	nimmt	einen	neuen	Stift,	um	sich zusätzlich noch Notizen zu machen.	NA	NA	Stift	0.33	0.05	0.08	0.18
+228	2	c	1	Carla muss ihre_wirren Gedanken neu_sortieren.	Sie	nimmt	einen	neuen	Textmarker,	um	Wichtiges zu unterstreichen.	NA	NA	Marker	NA	0.03	0.03	2.11
+228	3	d	2	Carla muss ihre_wirren Gedanken neu_sortieren.	Sie	nimmt	einen	neuen	Stift,	um	sich kurze Notizen zu machen.	NA	NA	Stift	0.33	0.1	0.12	2.11
+229	0	a	0	Viola will alle_ihre_Termine aufschreiben.	Sie kauft	sich	einen	schönen	Kalender	und	kann sich nun alles eintragen.	NA	NA	Kalender	0.36	0.6	0.59	1.1
+229	1	b	1	Viola will alle_ihre_Termine aufschreiben.	Sie kauft	sich	einen	schönen	Notizblock	und	einen passenden Stift dazu.	NA	NA	Block	0.39	0.05	0.05	1.1
+229	2	c	2	Viola hat etwas_Geld übrig.	Sie kauft	sich	einen	schönen	Kalender	und	genießt ihren Einkaufsbummel.	NA	NA	Kalender	0.32	0.03	0.03	2.73
+229	3	d	3	Viola hat etwas_Geld übrig.	Sie kauft	sich	einen	schönen	Notizblock	und	einen passenden Stift dazu.	NA	NA	Block	0.39	0.03	0.03	2.73
+230	0	a	1	Herr_Meier hat_Angst, dass sein_Hund Passanten auf_der_Straße beißen_könnte.	Er	kauft	einen	effektiven	Maulkorb	und	geht so auf Nummer sicher.	NA	NA	Korb	0.41	0.84	0.81	0.54
+230	1	b	2	Herr_Meier hat_Angst, dass sein_Hund Passanten auf_der_Straße beißen_könnte.	Er	kauft	einen	effektiven	Käfig	und	einen neuen Maulkorb.	NA	NA	Käfig	0.45	0.05	0.1	0.54
+230	2	c	3	Herr_Meier weiß, dass alle_Vorschriften ihre guten_Gründe haben.	Er	kauft	einen	effektiven	Maulkorb	und	NA	NA	NA	Korb	0.16	0.03	0.03	2.93
+230	3	d	0	Herr_Meier weiß, dass alle_Vorschriften ihre guten_Gründe haben.	Er	kauft	einen	effektiven	Käfig	und	stellt ihn in den Kofferraum.	NA	NA	Käfig	0.25	0.03	0.03	2.93
+232	0	a	3	Karin will_nicht, dass ihr_Exfreund weiter auf_ihr_E-Mail-Konto zugreifen_kann.	Sie überlegt	sich	ein	neues	Passwort,	um	auf Nummer Sicher zu gehen.	NA	NA	Passwort	0.24	0.86	0.83	0.49
+232	1	b	0	Karin will_nicht, dass ihr_Exfreund weiter auf_ihr_E-Mail-Konto zugreifen_kann.	Sie überlegt	sich	ein	neues	Vorgehen,	um	ein sicheres Passwort zu erstellen.	NA	NA	Vorgehen	0.46	0.04	0.04	0.49
+232	2	c	1	Karin hat sich zu_einem Lustkauf hinreißen lassen.	Sie überlegt	sich	ein	neues	Passwort,	um	ihren Account besser zu schützen.	NA	NA	Passwort	0.22	0.03	0.03	2.62
+232	3	d	2	Karin hat sich zu_einem Lustkauf hinreißen lassen.	Sie überlegt	sich	ein	neues	Vorgehen,	um	ihre Shoppingsucht unter Kontrolle zu bekommen.	NA	NA	Vorgehen	0.41	0.03	0.03	2.62
+233	0	a	0	Während_seiner_Reise durch_den_Böhmerwald möchte Marius draußen übernachten.	Er kauft	sich	ein	modernes	Zelt	und	einen warmen Schlafsack.	NA	NA	Zelt	0.49	0.9	0.86	0.33
+233	1	b	1	Während_seiner_Reise durch_den_Böhmerwald möchte Marius draußen übernachten.	Er kauft	sich	ein	modernes	Auto	und	ein gutes Zelt.	NA	NA	Auto	0.37	0.05	0.05	0.33
+233	2	c	2	Während_seiner_Zeit in_Skandinavien hat Marius viele_ Dörfer_und_Städte kennengelernt.	Er kauft	sich	ein	modernes	Zelt	und	probiert es für seine nächste Reise gleich aus.	NA	NA	Zelt	0.34	0.03	0.03	2.73
+233	3	d	3	Während_seiner_Zeit in_Skandinavien hat Marius viele_ Dörfer_und_Städte kennengelernt.	Er kauft	sich	ein	modernes	Auto	und	plant seine nächste Reise.	NA	NA	Auto	0.3	0.1	0.12	2.73
+234	0	a	1	Martin möchte den_Holztisch unbedingt_schonen, wenn er den_heißen_Topf daraufstellt.	Er	holt	einen	dicken	Untersetzer,	um	auf diesen den Topf zu stellen.	NA	NA	Untersetzer	NA	0.58	0.57	1.13
+234	1	b	2	Martin möchte den_Holztisch unbedingt_schonen, wenn er den_heißen_Topf daraufstellt.	Er	holt	einen	dicken	Handschuh,	um	sich nicht zu verbrühen.	NA	NA	Handschuh	0.46	0.05	0.05	1.13
+234	2	c	3	Martin ist ein_aufmerksamer_Mensch und passt gut auf_seine_Sachen auf.	Er	holt	einen	dicken	Untersetzer,	um	den Tisch vor dem heißen Topf zu schonen.	NA	NA	Untersetzer	NA	0.03	0.03	3.01
+234	3	d	0	Martin ist ein_aufmerksamer_Mensch und passt gut auf_seine_Sachen auf.	Er	holt	einen	dicken	Handschuh,	um	den Braten aus dem Ofen zu holen.	NA	NA	Handschuh	0.45	0.03	0.03	3.01
+235	0	a	2	Anton findet es nervig, seine_Brotscheiben immer im_Ofen zu_rösten.	Er kauft	sich	einen	billigen	Toaster,	aber	ist mit der Qualität des Geräts nicht zufrieden.	NA	NA	Toaster	0.24	0.95	0.91	0.19
+235	1	b	3	Anton findet es nervig, seine_Brotscheiben immer im_Ofen zu_rösten.	Er kauft	sich	einen	billigen	Sandwichmaker,	aber	ist immer noch nicht zufrieden.	NA	NA	Sandwichmaker	NA	0.04	0.04	0.19
+235	2	c	0	Anton hat morgens Probleme, seine_Zeit beim_Frühstück sinnvoll einzuteilen.	Er kauft	sich	einen	billigen	Toaster,	aber	NA	NA	NA	Toaster	0.26	0.03	0.06	1.94
+235	3	d	1	Anton hat morgens Probleme, seine_Zeit beim_Frühstück sinnvoll einzuteilen.	Er kauft	sich	einen	billigen	Sandwichmaker,	aber	NA	NA	NA	Sandwichmaker	NA	0.03	0.03	1.94
+237	0	a	0	Ute will ihre_Augenbrauen heute zupfen.	Sie	nimmt	eine	winzige	Pinzette,	um	möglichst genaue und schnelle Zupfbewegungen zu machen.	NA	NA	Pinzette	0.15	1	0.95	0
+237	1	b	1	Ute will ihre_Augenbrauen heute zupfen.	Sie	nimmt	eine	winzige	Cremedose,	um	die zarte Haut zu pflegen.	NA	NA	Dose	NA	0.05	0.05	0
+237	2	c	2	Ute möchte ihren_langjährigen_Freund überraschen.	Sie	nimmt	eine	winzige	Pinzette,	um	ihre Augenbrauen in Form zu bringen.	NA	NA	Pinzette	0.19	0.03	0.06	3.04
+237	3	d	3	Ute möchte ihren_langjährigen_Freund überraschen.	Sie	nimmt	eine	winzige	Cremedose,	um	darin einen Zettel zu verstecken.	NA	NA	Dose	NA	0.03	0.03	3.04
+239	0	a	2	Nach_der_Prügelei grinst Rudi sein_Spiegelbild an.	Ihm	fehlt	ein	neuer	Zahn,	was	ihn aber gar nicht stört.	NA	NA	Zahn	0.42	0.62	0.61	1.39
+239	1	b	3	Nach_der_Prügelei grinst Rudi sein_Spiegelbild an.	Ihm	fehlt	ein	neuer	Look,	was	ihn aber gar nicht stört.	NA	NA	Look	0.26	0.05	0.09	1.39
+239	2	c	0	Rudis Ärger ist kaum zu_übersehen.	Ihm	fehlt	ein	neuer	Zahn,	was	NA	NA	NA	Zahn	0.48	0.03	0.03	3.2
+239	3	d	1	Rudis Ärger ist kaum zu_übersehen.	Ihm	fehlt	ein	neuer	Look,	was	auch schon den Anderen aufgefallen ist.	NA	NA	Look	0.27	0.03	0.03	3.2
+241	0	a	0	Die_Zähne des_kleinen_Patrick sind alles_andere als_gerade.	Er	braucht	eine	neue	Zahnspange,	um	wieder befreit zu lächeln.	NA	NA	Spange	NA	1	0.95	0
+241	1	b	1	Die_Zähne des_kleinen_Patrick sind alles_andere als_gerade.	Er	braucht	eine	neue	Therapie,	um	sie endlich zu richten.	NA	NA	Therapie	0.19	0.05	0.05	0
+241	2	c	2	Patrick geht nicht gerne aus_dem_Haus.	Er	braucht	eine	neue	Zahnspange,	um	sich wieder wohler zu fühlen.	NA	NA	Spange	NA	0.03	0.03	2.76
+241	3	d	3	Patrick geht nicht gerne aus_dem_Haus.	Er	braucht	eine	neue	Therapie,	um	seine Ängste zu überwinden.	NA	NA	Therapie	0.15	0.03	0.03	2.76
+242	0	a	1	Nach_dem_Essen ist Isabell sehr_müde, obwohl es erst halb_zwei ist.	Sie	macht	einen	kurzen	Mittagsschlaf	und	ruht sich aus.	NA	NA	Schlaf	0.45	0.63	0.62	1.3
+242	1	b	2	Nach_dem_Essen ist Isabell sehr_müde, obwohl es erst halb_zwei ist.	Sie	macht	einen	kurzen	Abstecher	und	sucht sich eine freie Parkbank.	NA	NA	Stecher	0.3	0.05	0.05	1.3
+242	2	c	3	Nach_dem_Frühstück ist Isabell sehr_fit, weil sie sehr gesund gegessen hat.	Sie	macht	einen	kurzen	Mittagsschlaf	und	kommt so einer alten Gewohnheit nach.	NA	NA	Schlaf	0.42	0.03	0.06	2.08
+242	3	d	0	Nach_dem_Frühstück ist Isabell sehr_fit, weil sie sehr gesund gegessen hat.	Sie	macht	einen	kurzen	Abstecher	und	besucht ihre alte Schulfreundin.	NA	NA	Stecher	0.31	0.03	0.06	2.08
+243	0	a	2	Die_Katze von_Tom hatte sich, obwohl sie gut klettern_konnte, dabei verletzt.	Er	braucht	einen	guten	Tierarzt,	um	sie behandeln zu lassen.	NA	NA	Arzt	0.28	0.81	0.78	0.75
+243	1	b	3	Die_Katze von_Tom hatte sich, obwohl sie gut klettern_konnte, dabei verletzt.	Er	braucht	einen	guten	Verband,	um	ihr verletztes Bein zu versorgen.	NA	NA	Verband	0.28	0.05	0.09	0.75
+243	2	c	0	Tom ist neu in_der_Stadt und er muss noch vieles erledigen.	Er	braucht	einen	guten	Tierarzt,	um	NA	NA	NA	Arzt	0.17	0.03	0.06	2.24
+243	3	d	1	Tom ist neu in_der_Stadt und er muss noch vieles erledigen.	Er	braucht	einen	guten	Verband,	um	seinen angeknacksten Knöchel zu stabilisieren.	NA	NA	Verband	0.31	0.03	0.03	2.24
+244	0	a	3	Hanna sagte der_Nachtschwester, dass ihr kalt_ist.	Sie	bekam	eine	zweite	Decke	und	schlief entspannt ein.	NA	NA	Decke	0.39	0.95	0.92	0.18
+244	1	b	0	Hanna sagte der_Nachtschwester, dass ihr kalt_ist.	Sie	bekam	eine	zweite	Wärmflasche	und	schlief entspannt ein.	NA	NA	Flasche	0.2	0.04	0.04	0.18
+244	2	c	1	Hanna gab Bescheid, dass alles in_Ordnung sei.	Sie	bekam	eine	zweite	Decke	und	machte es sich richtig gemütlich.	NA	NA	Decke	0.37	0.03	0.03	1.44
+244	3	d	2	Hanna gab Bescheid, dass alles in_Ordnung sei.	Sie	bekam	eine	zweite	Wärmflasche	und	machte es sich richtig gemütlich.	NA	NA	Flasche	0.18	0.03	0.03	1.44
+245	0	a	0	Da es am_Strand nicht_sonnig aber_windig war, überraschte Heiko seine_Kinder mit_einem_neuen Spielzeug.	Sie	ließen	einen	bunten	Drachen	steigen,	da sie gute Bedingungen dafür hatten.	NA	NA	Drachen	0.3	0.95	0.91	0.2
+245	1	b	1	Da es am_Strand nicht_sonnig aber_windig war, überraschte Heiko seine_Kinder mit_einem_neuen Spielzeug.	Sie	ließen	einen	bunten	Schirm	steigen,	bevor sie den neuen Drachen ausprobierten.	NA	NA	Schirm	0.47	0.05	0.09	0.2
+245	2	c	2	Endlich hatten sich_alle vor_dem Haus versammelt.	Sie	ließen	einen	bunten	Drachen	steigen,	obwohl sie keine guten Bedingungen dafür hatten.	NA	NA	Drachen	0.34	0.07	0.09	1.46
+245	3	d	3	Endlich hatten sich_alle vor_dem Haus versammelt.	Sie	ließen	einen	bunten	Schirm	steigen,	bevor sie den neuen Drachen ausprobierten.	NA	NA	Schirm	0.45	0.03	0.03	1.46
+246	0	a	1	Nachdem sie mehrere_Stunden am_Laptop gesessen und_geschrieben hatte, war Madeleines Konzentration erschöpft.	Sie	machte	eine	große	Pause,	um	später weiterarbeiten zu können.	NA	NA	Pause	0.42	0.95	0.9	0.21
+246	1	b	2	Nachdem sie mehrere_Stunden am_Laptop gesessen und_geschrieben hatte, war Madeleines Konzentration erschöpft.	Sie	machte	eine	große	Bolognese,	um	etwas Energie zu bekommen.	NA	NA	Bolognese	NA	0.05	0.05	0.21
+246	2	c	3	Madeleine hatte noch_etwas Zeit und war wie_immer voller_Tatendrang.	Sie	machte	eine	große	Pause,	um	in der Zeit den Abwasch zu erledigen.	NA	NA	Pause	0.4	0.03	0.03	2.51
+246	3	d	0	Madeleine hatte noch_etwas Zeit und war wie_immer voller_Tatendrang.	Sie	machte	eine	große	Bolognese,	um	ihren Hunger zu stillen.	NA	NA	Bolognese	NA	0.03	0.03	2.51
+247	0	a	2	Der_stolze_Vater wollte die_Hochzeit seiner_Tochter filmen.	Er kaufte	sich	eine	neue	Videokamera	und	freute sich auf die Hochzeit.	NA	NA	Kamera	0.35	1	0.96	0
+247	1	b	3	Der_stolze_Vater wollte die_Hochzeit seiner_Tochter filmen.	Er kaufte	sich	eine	neue	Ausrüstung	und	machte Aufnahmen in bester Qualität.	NA	NA	Ausrüstung	0.2	0.04	0.04	0
+247	2	c	0	Der_erschöpfte_Onkel hat vor lauter Aufregung nichts mehr hinbekommen.	Er kaufte	sich	eine	neue	Videokamera	und	überließ seiner Frau das Filmen.	NA	NA	Kamera	0.28	0.03	0.03	2.81
+247	3	d	1	Der_erschöpfte_Onkel hat vor lauter Aufregung nichts mehr hinbekommen.	Er kaufte	sich	eine	neue	Ausrüstung	und	ließ sich von einem Profi alles erklären.	NA	NA	Ausrüstung	0.25	0.03	0.03	2.81
+248	0	a	3	Matthias kommt immer_zu_spät zur_Arbeit, weil er nie_rechtzeitig aufsteht.	Er	braucht	einen	guten	Wecker,	um	nicht zu verschlafen.	NA	NA	Wecker	0.46	0.68	0.67	1.12
+248	1	b	0	Matthias kommt immer_zu_spät zur_Arbeit, weil er nie_rechtzeitig aufsteht.	Er	braucht	einen	guten	Grund,	um	sich vor seinem Chef zu erklären.	NA	NA	Grund	0.65	0.09	0.12	1.12
+248	2	c	1	Matthias ist_kein_Kind von Traurigkeit und_viel unterwegs.	Er	braucht	einen	guten	Wecker,	um	wach zu werden und ein Frühstück zu machen.	NA	NA	Wecker	0.45	0.03	0.03	2.48
+248	3	d	2	Matthias ist_kein_Kind von Traurigkeit und_viel unterwegs.	Er	braucht	einen	guten	Grund,	um	seine nächtliche Abwesenheit seiner Frau zu erklären.	NA	NA	Grund	0.56	0.03	0.03	2.48
+249	0	a	0	Patricks_Leben war in_letzter_Zeit nicht_einfach, da er kein_Geld verdiente.	Doch nun hat	er	einen	ernsthaften	Job	und	kann sich wieder etwas leisten.	NA	NA	Job	0.46	0.89	0.86	0.41
+249	1	b	1	Patricks_Leben war in_letzter_Zeit nicht_einfach, da er kein_Geld verdiente.	Doch nun hat	er	einen	ernsthaften	Fall	und	er hofft, dass dieser ihm viel Geld einspielt.	NA	NA	Fall	0.53	0.05	0.1	0.41
+249	2	c	2	Patrick freut sich, der_Trauzeuge seines_besten_Feundes zu_sein.	Doch nun hat	er	einen	ernsthaften	Job	und	kaum Zeit, den Junggesellenabschied zu planen.	NA	NA	Job	0.38	0.03	0.06	3
+249	3	d	3	Patrick freut sich, der_Trauzeuge seines_besten_Feundes zu_sein.	Doch nun hat	er	einen	ernsthaften	Fall	und	muss die Hochzeitspalung erstmal hinten anstellen.	NA	NA	Fall	0.5	0.03	0.03	3
+250	0	a	1	Seit_ein_paar Monaten muss Jenny immer ihre_Augen zusammenkneifen, damit sie in_der_Ferne etwas sehen_kann.	Sie	braucht	eine	neue	Brille,	um	noch am Straßenverkehr teilnehmen zu können.	NA	NA	Brille	0.55	0.89	0.86	0.41
+250	1	b	2	Seit_ein_paar Monaten muss Jenny immer ihre_Augen zusammenkneifen, damit sie in_der_Ferne etwas sehen_kann.	Sie	braucht	eine	neue	Assistentin,	um	besser durch den Alltag zu kommen.	NA	NA	Assistent	0.3	0.05	0.05	0.41
+250	2	c	3	Jenny klagt immer_häufiger über lästige_Kopfschmerzen.	Sie	braucht	eine	neue	Brille,	um	beim Arbeiten am Laptop ihr Augen zu entlasten.	NA	NA	Brille	0.44	0.13	0.16	2.5
+250	3	d	0	Jenny klagt immer_häufiger über lästige_Kopfschmerzen.	Sie	braucht	eine	neue	Assistentin,	um	ihr Arbeitspensum etwas zu reduzieren.	NA	NA	Assistent	0.28	0.03	0.03	2.5
+251	0	a	2	Julia kommt_gerade aus_der_Dusche.	Sie nimmt	sich	ein	helles	Handtuch	und	trocknet sich ab.	NA	NA	Tuch	0.43	0.9	0.87	0.31
+251	1	b	3	Julia kommt_gerade aus_der_Dusche.	Sie nimmt	sich	ein	helles	Shirt	und	zieht es an.	NA	NA	Shirt	0.37	0.1	0.13	0.31
+251	2	c	0	Julia schaut auf_die_Uhr und bemerkt, dass sie nicht mehr viel_Zeit hat.	Sie nimmt	sich	ein	helles	Handtuch	und	springt schnell unter die Dusche.	NA	NA	Tuch	0.37	0.07	0.09	2.37
+251	3	d	1	Julia schaut auf_die_Uhr und bemerkt, dass sie nicht mehr viel_Zeit hat.	Sie nimmt	sich	ein	helles	Shirt	und	streift es sich über.	NA	NA	Shirt	0.36	0.1	0.12	2.37
+254	0	a	1	Nachdem der_Maler die_leere_Leinwand stundenlang angestarrt hatte, fühlte er sich endlich inspiriert.	Er schnappte	sich	seinen	dicken	Pinsel,	um	erstmal ganz grobe Tupfen auf die Leinwand aufzutragen.	NA	NA	Pinsel	0.41	1	0.95	0
+254	1	b	2	Nachdem der_Maler die_leere_Leinwand stundenlang angestarrt hatte, fühlte er sich endlich inspiriert.	Er schnappte	sich	seinen	dicken	Ordner,	um	seine Idee zu skizzieren.	NA	NA	Ordner	0.17	0.05	0.05	0
+254	2	c	3	Elias gehen heute viele_Dinge durch_den_Kopf.	Er schnappte	sich	seinen	dicken	Pinsel,	um	erstmal ganz grobe Tupfen auf die Leinwand aufzutragen.	NA	NA	Pinsel	0.26	0.03	0.03	2.67
+254	3	d	0	Elias gehen heute viele_Dinge durch_den_Kopf.	Er schnappte	sich	seinen	dicken	Ordner,	um	sich alte Zeichnungen anzusehen.	NA	NA	Ordner	0.19	0.07	0.09	2.67
+256	0	a	3	Der_Koch hat den_Käse für_die_Lasagne noch_nicht vorbereitet.	Er	nimmt	eine	große	Reibe	und	ein Schneidebrett.	NA	NA	Reibe	0.32	0.5	0.5	1.46
+256	1	b	0	Der_Koch hat den_Käse für_die_Lasagne noch_nicht vorbereitet.	Er	nimmt	eine	große	Form	und	eine Reibe.	NA	NA	Form	0.49	0.05	0.08	1.46
+256	2	c	1	Collin hat für_den bevorstehenden_Abend noch_nicht_alles vorbereitet.	Er	nimmt	eine	große	Reibe	und	zerkleinert den Ingwer.	NA	NA	Reibe	0.23	0.03	0.03	2.84
+256	3	d	2	Collin hat für_den bevorstehenden_Abend noch_nicht_alles vorbereitet.	Er	nimmt	eine	große	Form	und	befüllt sie mit dem Teig.	NA	NA	Form	0.45	0.03	0.06	2.84
+257	0	a	0	Theo möchte ein_sehr_starkes Medikament gegen_seine Magenbeschwerden ausprobieren.	Er	braucht	ein	neues	Rezept,	um	es noch vor dem Urlaub zu bekommen.	NA	NA	Rezept	0.31	0.8	0.77	0.78
+257	1	b	1	Theo möchte ein_sehr_starkes Medikament gegen_seine Magenbeschwerden ausprobieren.	Er	braucht	ein	neues	Konzept,	um	sich noch besser zu ernähren.	NA	NA	Konzept	0.39	0.05	0.09	0.78
+257	2	c	2	Theo ist nicht_besonders einfallsreich.	Er	braucht	ein	neues	Rezept,	um	um seine Gäste von seinen Kochkünsten zu überzeugen.	NA	NA	Rezept	0.23	0.03	0.06	2.95
+257	3	d	3	Theo ist nicht_besonders einfallsreich.	Er	braucht	ein	neues	Konzept,	um	seine Kunden von seinem Produkt zu überzeugen.	NA	NA	Konzept	0.45	0.17	0.19	2.95
+260	0	a	3	Der Student will eine_WG gründen, weil er sich die_Miete der_Zweizimmerwohnung nicht_alleine leisten_kann.	Er	braucht	einen	neuen	Mitbewohner	und	gibt deswegen eine Anzeige auf.	NA	NA	Bewohner	0.42	0.73	0.71	1.07
+260	1	b	0	Der Student will eine_WG gründen, weil er sich die_Miete der_Zweizimmerwohnung nicht_alleine leisten_kann.	Er	braucht	einen	neuen	Plan	und	beratschlagt sich zuerst mit seiner Familie.	NA	NA	Plan	0.52	0.05	0.08	1.07
+260	2	c	1	Paul hat die_Nase voll von_seiner_fürsorglichen_Freundin.	Er	braucht	einen	neuen	Mitbewohner	und	fragt seinen Kumpel, ob er einziehen möchte.	NA	NA	Bewohner	0.43	0.03	0.03	2.98
+260	3	d	2	Paul hat die_Nase voll von_seiner_fürsorglichen_Freundin.	Er	braucht	einen	neuen	Plan	und	sucht Rat bei seiner Mutter.	NA	NA	Plan	0.52	0.07	0.09	2.98
+261	0	a	0	Der_Zahnarzt hat bei_der Routineuntersuchung einen_Kariesbefall festgestellt.	Er nimmt	sich	einen	leichten	Bohrer,	um	die Karies zu entfernen.	NA	NA	Bohrer	0.34	0.74	0.71	1
+261	1	b	1	Der_Zahnarzt hat bei_der Routineuntersuchung einen_Kariesbefall festgestellt.	Er nimmt	sich	einen	leichten	Schaber,	um	den kranken Zahn vorsichtig zu bearbeiten.	NA	NA	Schaber	NA	0.05	0.1	1
+261	2	c	2	Heute läuft Peters Arbeitstag ganz routiniert ab.	Er nimmt	sich	einen	leichten	Bohrer,	um	ein das kleine Loch zu behandeln.	NA	NA	Bohrer	0.3	0.03	0.03	2.49
+261	3	d	3	Heute läuft Peters Arbeitstag ganz routiniert ab.	Er nimmt	sich	einen	leichten	Schaber,	um	um die Tapete vorsichtig zu entfernen.	NA	NA	Schaber	NA	0.03	0.03	2.49
+262	0	a	1	Isabell hat sich in_der unübersichtlichen Stadt beim_Bummeln verlaufen.	Sie holt	sich	einen	einfachen	Stadtplan,	um	sich besser orientieren zu können.	NA	NA	Plan	0.66	0.63	0.62	1.2
+262	1	b	2	Isabell hat sich in_der unübersichtlichen Stadt beim_Bummeln verlaufen.	Sie holt	sich	einen	einfachen	Kaffee,	um	sich etwas aufzuwärmen.	NA	NA	Kaffee	0.3	0.05	0.1	1.2
+262	2	c	3	Isabell fühlt_sich in_ihrem_Alltagstrott nicht_mehr wohl und wagt_mal was Neues.	Sie holt	sich	einen	einfachen	Stadtplan,	um	die geplanten Sehenswürdigkeiten einzukreisen.	NA	NA	Plan	0.27	0.03	0.03	3.12
+262	3	d	0	Isabell fühlt_sich in_ihrem_Alltagstrott nicht_mehr wohl und wagt_mal was Neues.	Sie holt	sich	einen	einfachen	Kaffee,	um	etwas munterer zu werden.	NA	NA	Kaffee	0.38	0.03	0.06	3.12
+264	0	a	3	Katharina hat einen_Job in_einer_anderen Stadt bekommen und möchte so_bald_wie_möglich umziehen.	Deswegen braucht	sie	eine	neue	Wohnung	und	kontaktiert sofort einen bekannten Makler.	NA	NA	Wohnung	0.3	0.64	0.62	1.29
+264	1	b	0	Katharina hat einen_Job in_einer_anderen Stadt bekommen und möchte so_bald_wie_möglich umziehen.	Deswegen braucht	sie	eine	neue	Couch	und	sucht bei den Kleinanzeigen danach.	NA	NA	Couch	0.36	0.05	0.08	1.29
+264	2	c	1	Bei_Katharina läuft im_Moment einfach_nichts glatt und sie ist ziemlich_unzufrieden.	Deswegen braucht	sie	eine	neue	Wohnung	und	plant einen Neustart.	NA	NA	Wohnung	0.27	0.03	0.03	2.94
+264	3	d	2	Bei_Katharina läuft im_Moment einfach_nichts glatt und sie ist ziemlich_unzufrieden.	Deswegen braucht	sie	eine	neue	Couch	und	plant in einen anderen Stadtteil zu ziehen.	NA	NA	Couch	0.5	0.03	0.03	2.94
+267	0	a	2	Rosa kann ohne_Sehhilfe nicht_mehr lesen.	Sie nimmt	sich	eine	herumliegende	Lesebrille,	um	auch das Kleingedruckte zu erkennen.	NA	NA	Brille	NA	0.81	0.78	0.49
+267	1	b	3	Rosa kann ohne_Sehhilfe nicht_mehr lesen.	Sie nimmt	sich	eine	herumliegende	Lupe,	um	auch das Kleingedruckte zu erkennen.	NA	NA	Lupe	0.48	0.19	0.22	0.49
+267	2	c	0	Rosa genießt ihren_Ruhestand in_vollen Zügen.	Sie nimmt	sich	eine	herumliegende	Lesebrille,	um	ihr neues Nähprojekt zu starten.	NA	NA	Brille	NA	0.03	0.03	1.66
+267	3	d	1	Rosa genießt ihren_Ruhestand in_vollen Zügen.	Sie nimmt	sich	eine	herumliegende	Lupe,	um	das Kreuzworträtsel zu bearbeiten.	NA	NA	Lupe	0.5	0.03	0.03	1.66
+268	0	a	3	Die_Sonne blendet nur Elina, weil ihr_Freund mit_dem_Rücken zur_Sonne sitzt.	Sie nimmt	sich	eine	modische	Sonnenbrille	und	setzt sie auf.	NA	NA	Brille	0.57	1	0.96	0
+268	1	b	0	Die_Sonne blendet nur Elina, weil ihr_Freund mit_dem_Rücken zur_Sonne sitzt.	Sie nimmt	sich	eine	modische	Kopfbedeckung	und	schützt sich vor der Sonne damit.	NA	NA	Bedeckung	0.35	0.04	0.04	0
+268	2	c	1	Elina liebt den_Ausblick von_ihrem_Fenster der_schicken Stadtwohnung.	Sie nimmt	sich	eine	modische	Sonnenbrille	und	macht es sich im Liegestuhl gemütlich.	NA	NA	Brille	0.43	0.17	0.19	2.81
+268	3	d	2	Elina liebt den_Ausblick von_ihrem_Fenster der_schicken Stadtwohnung.	Sie nimmt	sich	eine	modische	Kopfbedeckung	und	macht sich bereit für einen Spaziergang.	NA	NA	Bedeckung	0.27	0.03	0.06	2.81
+269	0	a	0	Mila merkt, dass sie kein_Benzin_mehr hat.	Sie	braucht	eine	nahegelegene	Tankstelle,	um	ihren Tank aufzufüllen.	NA	NA	Stelle	0.33	1	0.95	0
+269	1	b	1	Mila merkt, dass sie kein_Benzin_mehr hat.	Sie	braucht	eine	nahegelegene	Örtlichkeit,	um	zu tanken und auf Toilette zu gehen.	NA	NA	Örtlichkeit	0.16	0.05	0.05	0
+269	2	c	2	Mila merkt_nicht, wie die_Zeit vergeht, während sie ihre_Lieblingsmusik hört.	Sie	braucht	eine	nahegelegene	Tankstelle,	um	Zigaretten zu kaufen und auf Toilette zu gehen.	NA	NA	Stelle	0.3	0.07	0.09	2.64
+269	3	d	3	Mila merkt_nicht, wie die_Zeit vergeht, während sie ihre_Lieblingsmusik hört.	Sie	braucht	eine	nahegelegene	Örtlichkeit,	um	auf Toilette zu gehen.	NA	NA	Örtlichkeit	0.23	0.03	0.03	2.64
+270	0	a	1	Mona möchte einen_Kuchen backen, aber ihr fallen nicht_mehr die_Zutaten ein.	Aus dem Internet besorgt sie	sich	ein	gutes	Rezept,	damit	sie alles richtig machen kann.	NA	NA	Rezept	0.47	0.95	0.9	0.21
+270	1	b	2	Mona möchte einen_Kuchen backen, aber ihr fallen nicht_mehr die_Zutaten ein.	Aus dem Internet besorgt sie	sich	ein	gutes	Rührgerät,	damit	sie wenigstens das Equipment schon mal besitzt.	NA	NA	Gerät	NA	0.05	0.05	0.21
+270	2	c	3	Mona möchte einen_gemütlichen Nachmittag mit_ihren Freundinnen verbringen.	Aus dem Internet besorgt sie	sich	ein	gutes	Rezept,	damit	sie einen Kuchen backen kann.	NA	NA	Rezept	0.23	0.17	0.19	2.17
+270	3	d	0	Mona möchte einen_gemütlichen Nachmittag mit_ihren Freundinnen verbringen.	Aus dem Internet besorgt sie	sich	ein	gutes	Rührgerät,	damit	sie einen Kuchen backen kann.	NA	NA	Gerät	NA	0.03	0.03	2.17
+271	0	a	2	Der_Schneider möchte den_losen_Faden wieder annähen.	Er nimmt	sich	eine	silberne	Nadel	und	einen Fingerhut.	NA	NA	Nadel	0.42	1	0.96	0
+271	1	b	3	Der_Schneider möchte den_losen_Faden wieder annähen.	Er nimmt	sich	eine	silberne	Brosche	und	eine Nadel.	NA	NA	Brosche	NA	0.04	0.04	0
+271	2	c	0	Der_rüstige Erwin verschenkt nur_hochwertige Sachen.	Er nimmt	sich	eine	silberne	Nadel	und	macht eine doppelte Naht.	NA	NA	Nadel	0.41	0.03	0.03	2.02
+271	3	d	1	Der_rüstige Erwin verschenkt nur_hochwertige Sachen.	Er nimmt	sich	eine	silberne	Brosche	und	befestigt sie.	NA	NA	Brosche	NA	0.03	0.03	2.02
+272	0	a	3	Der_Weinverkäufer will die_neue_Flasche öffnen.	Er nimmt	sich	einen	großen	Korkenzieher,	um	die Flasche ganz schnell zu öffnen.	NA	NA	Zieher	NA	0.5	0.5	0.99
+272	1	b	0	Der_Weinverkäufer will die_neue_Flasche öffnen.	Er nimmt	sich	einen	großen	Dekanter,	um	den Wein atmen zu lassen.	NA	NA	Dekanter	NA	0.05	0.08	0.99
+272	2	c	1	Lorenz kann nur_schwer still_sitzen bleiben.	Er nimmt	sich	einen	großen	Korkenzieher,	um	eine weitere Flasche Wein zu öffnen.	NA	NA	Zieher	NA	0.03	0.03	1.77
+272	3	d	2	Lorenz kann nur_schwer still_sitzen bleiben.	Er nimmt	sich	einen	großen	Dekanter,	um	ihn wieder mit Rotwein aufzufüllen.	NA	NA	Dekanter	NA	0.03	0.03	1.77
+273	0	a	0	Der_Demonstrant hat heute richtig_Lust auf_Ärger mit_der_Polizei.	Vom Boden hebt	er	einen	riesigen	Stein	auf	und wirft ihn auf den in der Nähe stehenden Polizisten.	NA	NA	Stein	0.58	0.84	0.81	0.61
+273	1	b	1	Der_Demonstrant hat heute richtig_Lust auf_Ärger mit_der_Polizei.	Vom Boden hebt	er	einen	riesigen	Stock	auf	und hält ihn protestierend in die Höhe.	NA	NA	Stock	0.54	0.05	0.05	0.61
+273	2	c	2	Adam hat sich sein_Wochenende anders_vorgestellt.	Vom Boden hebt	er	einen	riesigen	Stein	auf	und bringt ihn zum Garten seiner Großeltern.	NA	NA	Stein	0.61	0.2	0.22	2.84
+273	3	d	3	Adam hat sich sein_Wochenende anders_vorgestellt.	Vom Boden hebt	er	einen	riesigen	Stock	auf	und wirft ihn frustriert ins Wasser.	NA	NA	Stock	0.54	0.03	0.06	2.84
+275	0	a	2	Viktor möchte sich zum_Karneval dieses_Jahr gern_verkleiden.	Er hätte	gerne	ein	witziges	Kostüm	und	wird heute Abend im Internet recherchieren.	NA	NA	Kostüm	0.27	0.95	0.91	0.19
+275	1	b	3	Viktor möchte sich zum_Karneval dieses_Jahr gern_verkleiden.	Er hätte	gerne	ein	witziges	Outfit	und	eine ausgefallene Frisur.	NA	NA	Outfit	0.37	0.05	0.09	0.19
+275	2	c	0	Viktor möchte immer_überall dabei_sein.	Er hätte	gerne	ein	witziges	Kostüm	und	eine Maske für das nächste Jahr.	NA	NA	Kostüm	0.3	0.03	0.03	2.95
+275	3	d	1	Viktor möchte immer_überall dabei_sein.	Er hätte	gerne	ein	witziges	Outfit	und	eine ausgefallene Frisur.	NA	NA	Outfit	0.4	0.03	0.03	2.95
+276	0	a	3	Die_Geschäftsstellenleiterin muss ihre_Mitarbeiter über_die Veränderungen im_Unternehmen informieren.	Sie	bräuchte	eine	strategische	Unterstützung	von	allen Mitarbeitern.	NA	NA	Unterstützung	0.37	0.27	0.29	2.48
+276	1	b	0	Die_Geschäftsstellenleiterin muss ihre_Mitarbeiter über_die Veränderungen im_Unternehmen informieren.	Sie	bräuchte	eine	strategische	Assistentin	von	ihrem Geschäftspartner.	NA	NA	Assistent	0.3	0.04	0.04	2.48
+276	2	c	1	Fiona hat vor_Weihnachten noch_viel auf_dem Zettel stehen.	Sie	bräuchte	eine	strategische	Unterstützung	von	ihrem Geschäftspartner.	NA	NA	Unterstützung	0.33	0.03	0.06	2.43
+276	3	d	2	Fiona hat vor_Weihnachten noch_viel auf_dem Zettel stehen.	Sie	bräuchte	eine	strategische	Assistentin	von	ihrem Geschäftspartner.	NA	NA	Assistent	0.27	0.03	0.03	2.43
+277	0	a	0	Janine will im_Hallenbad nicht barfuß_herumlaufen.	Sie hat Angst	sich	einen	hartnäckigen	Fußpilz	zu	holen.	NA	NA	Pilz	0.14	0.95	0.91	0.2
+277	1	b	1	Janine will im_Hallenbad nicht barfuß_herumlaufen.	Sie hat Angst	sich	einen	hartnäckigen	Erreger	zu	holen.	NA	NA	Erreger	0.05	0.05	0.09	0.2
+277	2	c	2	Janine ist manchmal_etwas leichtsinnig und auch_noch hysterisch.	Sie hat Angst	sich	einen	hartnäckigen	Fußpilz	zu	holen, da sie ihre Schlappen vergessen hat.	NA	NA	Pilz	0.16	0.03	0.03	2.6
+277	3	d	3	Janine ist manchmal_etwas leichtsinnig und  auch_noch hysterisch.	Sie hat Angst	sich	einen	hartnäckigen	Erreger	zu	holen, da sie ihre Schlappen vergessen hat.	NA	NA	Erreger	0.08	0.03	0.03	2.6
+278	0	a	1	Eine_uralte_Karte hatte die_Piraten zu_der_entlegenen Insel geführt.	Sie	wollten	einen	großen	Schatz	finden	und glaubten, auf der richtigen Spur zu sein.	NA	NA	Schatz	0.48	0.95	0.9	0.21
+278	1	b	2	Eine_uralte_Karte hatte die_Piraten zu_der_entlegenen Insel geführt.	Sie	wollten	einen	großen	Hügel	finden	und dort übernachten.	NA	NA	Hügel	0.5	0.05	0.05	0.21
+278	2	c	3	Die_Kinder spielten bei_Martins Geburtstag ein_lustiges Spiel.	Sie	wollten	einen	großen	Schatz	finden	und waren sich sicher, in die Irre geleitet worden zu sein.	NA	NA	Schatz	0.44	0.03	0.06	2.69
+278	3	d	0	Die_Kinder spielten bei_Martins Geburtstag ein_lustiges Spiel.	Sie	wollten	einen	großen	Hügel	finden	und sich dort runter rollen lassen.	NA	NA	Hügel	0.29	0.03	0.03	2.69
+280	0	a	3	Der_Angler findet, dass er genug_Fische gefangen_hat.	Er	hängt	eine	alte	Angel	in	den Keller und räumt die anderen Sachen weg.	NA	NA	Angel	0.4	0.5	0.5	1.68
+280	1	b	0	Der_Angler findet, dass er genug_Fische gefangen_hat.	Er	hängt	eine	alte	Rute	in	den See, um sie am nächsten Tag zu holen.	NA	NA	Rute	0.34	0.05	0.08	1.68
+280	2	c	1	Jeden_Sonntag fährt Igor raus und unternimmt_etwas mit_seinen_Kindern.	Er	hängt	eine	alte	Angel	in	den See und wartet geduldig.	NA	NA	Angel	0.43	0.07	0.09	2.64
+280	3	d	2	Jeden_Sonntag fährt Igor raus und unternimmt_etwas mit_seinen_Kindern.	Er	hängt	eine	alte	Rute	in	den See, um sie am nächsten Tag zu holen.	NA	NA	Rute	0.29	0.03	0.03	2.64
+281	0	a	0	Der_Zeuge beobachtete, wie der_Räuber auf_den_Jungen einredete.	In dessen Hand sah	er	ein	großes	Messer	und	war schockiert.	NA	NA	Messer	0.55	0.85	0.82	0.59
+281	1	b	1	Der_Zeuge beobachtete, wie der_Räuber auf_den_Jungen einredete.	In dessen Hand sah	er	ein	großes	Buch	und	glaubte, dass der Räuber dem Jungen auf den Kopf schlagen wollte.	NA	NA	Buch	0.27	0.05	0.09	0.59
+281	2	c	2	Carlos bemerkte, wie zwei_Personen miteinander sprachen.	In dessen Hand sah	er	ein	großes	Messer	und	verstand, dass der Junge sich zu schützen wusste.	NA	NA	Messer	0.49	0.23	0.25	2.38
+281	3	d	3	Carlos bemerkte, wie zwei_Personen miteinander sprachen.	In dessen Hand sah	er	ein	großes	Buch	und	wusste, um welches es sich handelte.	NA	NA	Buch	0.28	0.13	0.16	2.38
+282	0	a	1	Der_Jäger will heute auf_die_Jagd gehen.	Er nimmt	sich	sein	erprobtes	Gewehr,	so	dass er es vollständig laden kann.	NA	NA	Gewehr	0.38	0.89	0.86	0.41
+282	1	b	2	Der_Jäger will heute auf_die_Jagd gehen.	Er nimmt	sich	sein	erprobtes	Equipment,	so	dass seine Ohren keinen Schaden nehmen.	NA	NA	Equipment	0.22	0.05	0.1	0.41
+282	2	c	3	Heute will William ins_Grüne fahren.	Er nimmt	sich	sein	erprobtes	Gewehr,	so	dass er auf die Jagd gehen kann.	NA	NA	Gewehr	0.33	0.03	0.03	2.31
+282	3	d	0	Heute will William ins_Grüne fahren.	Er nimmt	sich	sein	erprobtes	Equipment,	so	dass er bei der Jagd bestens ausgestattet war.	NA	NA	Equipment	0.21	0.03	0.06	2.31
