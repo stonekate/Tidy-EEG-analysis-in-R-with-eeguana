@@ -107,9 +107,15 @@ dat <- read_vhdr(filename, .recording = subjects[1])
 
 ```
 
-An `eeguana` data object, called an `eeg_lst`, has three tables. The first is the `.signal` table, where the EEG amplitudes for each electrodes are stored. There shouldn't be any need (and it is strongly discouraged) to edit the `.signal` table. The `.events` table stores triggers and markers from the recording software. It is useful to see, but is also not usually edited manually.
+An `eeguana` data object is a type of list, called an `eeg_lst`, and has three tables. There shouldn't be any need (and it is strongly discouraged) to edit the tables directly, instead use the provided functions. 
 
-Finally, the `.segments` table is where epoched segments are stored. Segments will start/end anywhere a boundary is marked in the data, either during the recording process (e.g., the recording was paused to check some electrodes), or during preprocessing (e.g., you might be working with a dataset that has already had breaks or non-relevant conditions/blocks removed). Any epoching you do during processing will also be reflected in the `.segments` table and any new variables you create will be stored here:
+The `.events` table stores triggers and markers from the recording software. It can be accessed and manipulated `events_tbl(dat)`, and stores information about the artifacts detected.
+
+The `.segments` table is where epoched segments are stored. Segments will start/end anywhere a boundary is marked in the data, either during the recording process (e.g., the recording was paused to check some electrodes), or during preprocessing (e.g., you might be working with a dataset that has already had breaks or non-relevant conditions/blocks removed). Any epoching you do during processing will also be reflected in the `.segments` table and any new variables you create will be stored here. The function `segments_tbl()` displays only this table.
+
+Finally, the `.signal` table is where the EEG amplitudes for each electrodes are stored. The function `signal_tbl()` displays only this table, and `eeg_` functions can be used to manipulate it, and this functions might have side-effects for the `.segments` and `.events` tables. The function `channels_tbl()` displays only the channel information, which is a component of the `.signal` table.
+
+An overview of the data object can be obtained with `dat`:
 
 ```{r eeg_object}
 
@@ -145,11 +151,12 @@ eeg_browse(dat)
 
 Some intervals may be marked as “bad” because someone did some pre-processing before you, so you can remove them from the data.
 
-Note that `eeguana` uses the style of `dplyr` verbs like `mutate` and `summarise` for the EEG data (`eeg_mutate` and `eeg_summarise`). These commands always return an entire `eeg_lst` object so that they can be piped using `magrittr`’s pipe, `|>`.
+Note that `eeguana` uses the style of `dplyr` verbs like `mutate` and `summarise` for the EEG data (`eeg_mutate` and `eeg_summarise`). These commands always return an entire `eeg_lst` object so that they can be piped using `magrittr`’s pipe, `%>%` or R internal pipe `|>`.
 
 ```{r remove_existing}
 
-dat <- dat |> eeg_events_to_NA(.type == "Bad Interval") # or whatever the intervals are marked as
+# or whatever the intervals are marked as
+dat <- dat |> eeg_events_to_NA(.type == "Bad Interval") 
 
 ```
 
@@ -208,9 +215,9 @@ channels_tbl(dat) <- select(channels_tbl(dat), .channel) |>
 
 ```
 
-## Filtering
+## Signal filtering
 
-For word or sentence processing experiments, a common band pass filter is 0.1 to 30 Hz [@Luck2005a]. We apply it here to all channels except the eye channels. We don’t segment yet, because discontinuities in the signal create artifacts at the edges of a segment. The default is a finite impulse response (FIR) filter, but you can change it to various methods of infinite impulse response (IIR) filtering, including the Butterworth filter. `eeguana` also has options for high or low pass-only filters (`eeg_filt_low_pass`, `eeg_filt_high_pass`). [@luck2005a] has a thorough chapter (Ch. 5) on filtering.
+For word or sentence processing experiments, a common band pass filter is 0.1 to 30 Hz [@luck2005a]. We apply it here to all channels except the eye channels. We don’t segment yet, because discontinuities in the signal create artifacts at the edges of a segment. The default is a finite impulse response (FIR) filter, but you can change it to various methods of infinite impulse response (IIR) filtering, including the Butterworth filter. `eeguana` also has options for high or low pass-only filters (`eeg_filt_low_pass`, `eeg_filt_high_pass`). @luck2005a has a thorough chapter (Ch. 5) on filtering.
 
 ```{r filter}
 
@@ -231,7 +238,7 @@ eeg_browse(dat_filt)
 
 ## Re-referencing
 
-It is typical to compute a new, average reference for the offline data, because the online reference is often only a single electrode, which can bias the data depending on its location. Here we use the typical reference of the average of the left and right mastoid electrodes:
+It is typical to compute a new, average reference for the offline data, because the online reference is often only a single electrode, which can bias the data depending on its location. Here we use the typical reference of the average of the left and right mastoid electrodes (excluding the eye electrodes):
 
 ```{r rereference}
 
@@ -337,7 +344,7 @@ eeg_browse(dat_icaed)
 
 ## Epoching
 
-Before we do the final artifact rejection step, we can cut down the data to just the target stimulus; in our case, the target word. Target words are indicated by the triggers `sab`-`sab`, where `a` indicates one of the four conditions and `b` the word number in the critical region. The `.lim` argument defines the size of the epoch; in our case, 200 ms before stimulus onset to 1000 ms after onset. We keep a pre-stimulus period because this is later used as a baseline.
+Before we do the final artifact rejection step, we can cut down the data to just the target stimulus; in our case, the target word. Target words are indicated by the triggers `sab`-`sab`, where `a` indicates one of the four conditions and `b` the word number in the critical region. The `.lim` argument defines the size of the epoch; in our case, 200 ms before stimulus onset to 1000 ms after onset. (By default the unit is seconds). We keep a pre-stimulus period because this is later used as a baseline.
 
 We can also use `dplyr`-like verbs to give the epochs more meaningful labels.
 
@@ -361,7 +368,7 @@ dat_seg <- dat_icaed |>
 
 ## Artifact rejection
 
-Now we clean any remaining artifacts out of the target epochs. You can do this via manual inspection in the data viewer, or automatise it using the `eeg_artif_minmax` and `eeg_artif_step` functions.
+Now we clean any remaining artifacts out of the target epochs. You can do this via manual inspection in the data viewer, or automatise it using the `eeg_artif_minmax()` and `eeg_artif_step()` functions. See [the artifact detection vignette](https://bruno.nicenboim.me/eeguana/articles/artifacts.html) for more information on how these functions work. 
 
 ```{r artifact}
 
@@ -420,7 +427,9 @@ saveRDS(dat_clean, paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_cl
 
 # Computing and visualising the ERP
 
-With some `ggplot` skills, we can create customised plots. `ggplot` is overloaded to work on an `eeg_lst` by first downsampling the signal when necessary, and converting it to a long-format data frame that is feed into `ggplot`. This object can then be customised. Notice that the channels, or component names are in a `.key` column and their amplitude in `.value` column, and instead of samples there are now `.time` in seconds.
+With some `ggplot()` skills, we can create customised plots. `ggplot()` is overloaded to work on an `eeg_lst` by first downsampling the signal when necessary, and converting it to a long-format data frame that is feed into `ggplot()`. This object can then be customised. Notice that the channels, or component names are in a `.key` column and their amplitude in `.value` column, and instead of samples there are now `.time` in seconds.
+
+Underlying this is the data frame that ggplot uses. The code below shows the first few rows of the data frame for the first three segments:
 
 ```{r plot_raw}
 
@@ -429,6 +438,12 @@ dat_clean |>
   eeg_filter(.id %in% 1:3) |>
   as.data.frame() |> 
   head()
+
+```
+
+Here we plot the raw data directly:
+
+```{r plot_raw}
 
 # plot by electrode:
 dat_clean |>
@@ -498,7 +513,7 @@ erps_plot |> plot_in_layout()
 
 ```
 
-Another possibility is to create a topographic plot, by first extracting segments that include only the N400 window, creating a table with interpolated amplitudes and using the `ggplot` `plot_topo()`.
+Another possibility is to create a topographic plot, by first extracting segments that include only the N400 window, creating a table with interpolated amplitudes and using the `plot_topo()`.
 
 ```{r plot_topo}
 #| fig.width: 7
@@ -536,7 +551,7 @@ head(df_avg)
 
 ```
 
-Then we can use the dataframe with `ggplot`:
+Then we can use the dataframe with `ggplot()`:
 
 ```{r plot_mean}
 #| fig.height: 3
@@ -565,7 +580,7 @@ df_avg |>
 
 ```
 
-To compute grand average ERPs over multiple participants, you should first save a file of plotting data per participant, to adhere to the BIDS guidelines. These can then be loaded in a loop and a grand average computed. Alternatively, to avoid creating an extra file, you could load the clean EEG `.rds` files in a loop and create plotting data iteratively. Or, load and bind all the `.rds` files together into one large `eeg_lst` object using `eeg_bind`. However, either of these options could be computationally heavy depending on the size of your files.
+To compute grand average ERPs over multiple participants, you should first save a file of plotting data per participant, to adhere to the BIDS guidelines. These can then be loaded in a loop and a grand average computed. Alternatively, to avoid creating an extra file, you could load the clean EEG `.rds` files in a loop and create plotting data iteratively. Or, load and bind all the `.rds` files together into one large `eeg_lst` object using `eeg_bind()`. However, either of these options could be computationally heavy depending on the size of your files.
 
 One thing to consider at this step is the level of averaging you want to do. Below we average over the N400 scalp region of interest (centro-posterior electrodes), but not over trials, because this allows computation of more precise confidence intervals when computing the grand average.
 
