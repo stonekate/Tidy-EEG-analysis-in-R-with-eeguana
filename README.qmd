@@ -56,7 +56,7 @@ The data used in the tutorial come from an experiment manipulating predictabilit
 ```{r}
 #| echo: FALSE
 #| label: tbl-table1
-#| fig-cap: "Example stimulus from Stone, Nicenboim et al. (2023). The target word is bolded."
+#| tbl-cap: "Example stimulus from Stone, Nicenboim et al. (2023). The target word is bolded."
 
 data.frame(
   condition = c("a","b","c","d"),
@@ -142,7 +142,7 @@ eeg_browse(dat)
 
 ```
 
-![](eeg_browse.png){width="40%," height="50%"}
+![](eeg_browse.png){width="40%" height="50%"}
 
 # Pre-processing
 
@@ -307,7 +307,7 @@ to_remove <- eeg_browse(dat_ica)
 
 ```
 
-![](ica_browse.png){width="40%," height="60%"}
+![](ica_browse.png){width="40%" height="60%"}
 
 The clearest eye component is ICA3, so remove just that one. You might consider saving an intermediate file at this point, especially if the datasets are large and ICA takes a long time.
 
@@ -427,7 +427,7 @@ With some `ggplot()` skills, we can create customised plots. `ggplot()` is overl
 
 Underlying this is the data frame that ggplot uses. The code below shows the first few rows of the data frame for the first three segments:
 
-```{r plot_raw}
+```{r plot_table}
 
 # ggplot uses a table that looks like this:
 dat_clean |> 
@@ -652,4 +652,4 @@ summary(m1)
 
 2.  Try making the preprocessing steps into a fully automated loop.
 
-#### References
+# References
