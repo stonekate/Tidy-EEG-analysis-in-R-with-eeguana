@@ -78,7 +78,6 @@ data.frame(
 Download subject 33's data from the [Zenodo repository](https://zenodo.org/record/6992085). Why 33? They have nice, clearly identifiable noise artifacts, unlike many EEG participants. The following code saves the raw EEG recordings in [BIDS](https://bids.neuroimaging.io/index.html) format, where each subject's data is in its own directory. Edit the paths below and make directories as per your needs:
 
 ```{r download}
-
 #| eval: FALSE
 
 rawdata <- c("https://zenodo.org/records/6992085/files/33.eeg?download=1",
@@ -220,7 +219,6 @@ channels_tbl(dat) <- select(channels_tbl(dat), .channel) |>
 For word or sentence processing experiments, a common band pass filter is 0.1 to 30 Hz [@luck2005a]. We apply it here to all channels except the eye channels. We don’t segment yet, because discontinuities in the signal create artifacts at the edges of a segment. The default is a finite impulse response (FIR) filter, but you can change it to various methods of infinite impulse response (IIR) filtering, including the Butterworth filter. `eeguana` also has options for high or low pass-only filters (`eeg_filt_low_pass`, `eeg_filt_high_pass`). @luck2005a has a thorough chapter (Ch. 5) on filtering.
 
 ```{r filter}
-
 #| cache: TRUE
 
 dat_filt <- eeg_filt_band_pass(dat, -EOGH, -EOGV, .freq = c(.01, 30))
