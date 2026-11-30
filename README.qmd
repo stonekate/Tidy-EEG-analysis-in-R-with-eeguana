@@ -93,7 +93,7 @@ for(r in rawdata){
 
 ```
 
-`eeguana` can read file types from most EEG recording software. Today's data was recorded in BrainVision, so has three files per participant: `33.vhdr`,`33.vmrk`, and `33.eeg`. The header file (`33.vhdr`) contains the metadata and links to the other two files, the marker file (`.vmrk`) contains the triggers and other events in the samples, and the EEG file (`.eeg`) contains the signals at every sample for every channel recorded. Loading the header file (`.vhdr`) will therefore automatically load all files.
+`eeguana` can read file types from most EEG recording software. Today's data are stored in the BrainVision format, so there are three files per participant: `33.vhdr`, `33.vmrk`, and `33.eeg`. The header file (`33.vhdr`) contains the metadata and links to the other two files, the marker file (`.vmrk`) contains the triggers and other events in the samples, and the EEG file (`.eeg`) contains the signals at every sample for every channel recorded. Loading the header file (`.vhdr`) will therefore automatically load all files.
 
 For now we will load one subject, but later you can build this into a loop to load and preprocess all subjects:
 
