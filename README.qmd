@@ -590,7 +590,7 @@ One thing to consider at this step is the level of averaging you want to do. Bel
 ```{r save_mean}
 
 df_region_avg <- dat_clean |>
-  transmute(posterior = chs_mean(Cz, CP1, CP2, P3, Pz, P4, na.rm = TRUE)) |>
+  eeg_transmute(posterior = chs_mean(Cz, CP1, CP2, P3, Pz, P4, na.rm = TRUE)) |>
   as_tibble() 
 
 write_csv(df_region_avg, paste0(sub_path, "_plottingdata.csv"))
@@ -608,7 +608,7 @@ cleanfile <- paste0(sub_path, "_clean.rds")
 dat_clean <- readRDS(cleanfile)
 
 df_N400 <- dat_clean |>
-  transmute(posterior = chs_mean(Cz, CP1, CP2, P3, Pz, P4, POz, na.rm = TRUE)) |>
+  eeg_transmute(posterior = chs_mean(Cz, CP1, CP2, P3, Pz, P4, POz, na.rm = TRUE)) |>
   as_tibble() |>
   subset(between(.time, .3, .5)) |>
   group_by(.recording, segment, condition, i.description) |>
