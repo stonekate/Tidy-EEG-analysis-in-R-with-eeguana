@@ -114,7 +114,7 @@ dat <- read_vhdr(filename, .recording = subjects[1])
 
 ```
 
-An `eeguana` data object is a type of list, called an `eeg_lst`, and has three tables. There shouldn't be any need (and it is strongly discouraged) to edit the tables directly; instead, use the provided functions. 
+An `eeguana` data object is a type of list, called an `eeg_lst`, and has three tables. There shouldn't be any need (and it is strongly discouraged) to edit the tables directly; instead, use the provided functions.
 
 The `.events` table stores triggers and markers from the recording software. It can be accessed and manipulated with `events_tbl(dat)`, and stores information about the artifacts detected.
 
@@ -205,7 +205,7 @@ It is sometimes the case that the recording software doesn't include the online 
 
 ```{r add_reference}
 
-dat <- dat |> eeg_mutate(M2 = channel_dbl(0))
+dat <- dat |> eeg_mutate(M1 = channel_dbl(0))
 
 ```
 
@@ -224,12 +224,12 @@ channels_tbl(dat) <- select(channels_tbl(dat), .channel) |>
 
 ## Signal filtering
 
-For word or sentence processing experiments, a common band pass filter is 0.1 to 30 Hz [@luck2005a]. We apply it here to all channels except the eye channels. We don’t segment yet, because discontinuities in the signal create artifacts at the edges of a segment. The default is a finite impulse response (FIR) filter, but you can change it to various methods of infinite impulse response (IIR) filtering, including the Butterworth filter. `eeguana` also has options for high or low pass-only filters (`eeg_filt_low_pass`, `eeg_filt_high_pass`). @luck2005a has a thorough chapter (Ch. 5) on filtering.
+For word or sentence processing experiments, a common band pass filter is 0.01 to 30 Hz [@luck2005a]. We apply it here to all channels except the eye channels. We don’t segment yet, because discontinuities in the signal create artifacts at the edges of a segment. The default is a finite impulse response (FIR) filter, but you can change it to various methods of infinite impulse response (IIR) filtering, including the Butterworth filter. `eeguana` also has options for high or low pass-only filters (`eeg_filt_low_pass`, `eeg_filt_high_pass`). @luck2005a has a thorough chapter (Ch. 5) on filtering.
 
 ```{r filter}
 #| cache: TRUE
 
-dat_filt <- eeg_filt_band_pass(dat, -EOGH, -EOGV, .freq = c(.01, 30))
+dat_filt <- eeg_filt_band_pass(dat, .freq = c(.01, 30))
 
 ```
 
@@ -277,6 +277,8 @@ dat_s <- eeg_segment(dat_filt,
 
 Now we can run ICA, excluding the eye and reference electrodes, and ignoring the artifacts (artifacts are ignored by default). Setting a seed means you'll get the same component IDs each time you run it. If the ICA fails, try a different seed.
 
+You might consider saving an intermediate file at this point, especially if the datasets are large and ICA takes a long time.
+
 ```{r ica}
 #| cache: TRUE
 
@@ -285,6 +287,12 @@ set.seed(123)
 dat_ica <- dat_s |>
   eeg_ica(-EOGH, -EOGV, -M1, -M2, .method = adapt_fast_ICA, 
           .ignore = .type == "artifact")
+
+# save the file
+saveRDS(dat_ica, paste0(sub_path, "_ica.rds"))
+
+# if the ICA takes too long, you can load this pre-prepared file:
+# dat_ica <- readRDS(paste0(sub_path, "_ica.rds"))
 
 ```
 
@@ -302,7 +310,7 @@ We can also look at the correlation with the eye channels. Note that there are v
 
 ```{r summary_ica}
 
-head(eeg_ica_summary_tbl(dat_ica))
+head(eeg_ica_summary_tbl(dat_ica) |> arrange(desc(cor)))
 
 ```
 
@@ -317,17 +325,14 @@ to_remove <- eeg_browse(dat_ica)
 
 ![](ica_browse.png){width="40%" height="60%"}
 
-The clearest eye component is ICA3, so remove just that one. You might consider saving an intermediate file at this point, especially if the datasets are large and ICA takes a long time.
+The clearest eye component is ICA4, so remove just that one.
 
 ```{r remove_ica}
 
 dat_icaed <- dat_ica |>
   # eeg_ica_keep(-to_remove$`1`[1]) |>
-  eeg_ica_keep(-ICA3) |>
+  eeg_ica_keep(-ICA4) |>
   as_eeg_lst()
-
-# save the corrected file
-saveRDS(dat_icaed, paste0(sub_path, "_ica.rds"))
 
 # log the component(s) removed
 write_csv(
@@ -374,7 +379,7 @@ dat_seg <- dat_icaed |>
 
 ## Artifact rejection
 
-Now we clean any remaining artifacts out of the target epochs. You can do this via manual inspection in the data viewer, or automatise it using the `eeg_artif_minmax()` and `eeg_artif_step()` functions. See [the artifact detection vignette](https://bruno.nicenboim.me/eeguana/articles/artifacts.html) for more information on how these functions work. 
+Now we clean any remaining artifacts out of the target epochs. You can do this via manual inspection in the data viewer, or automatise it using the `eeg_artif_minmax()` and `eeg_artif_step()` functions. See [the artifact detection vignette](https://bruno.nicenboim.me/eeguana/articles/artifacts.html) for more information on how these functions work.
 
 ```{r artifact}
 
@@ -597,7 +602,7 @@ write_csv(df_region_avg, paste0(sub_path, "_plottingdata.csv"))
 
 ```
 
-# Analysis
+# Creating analysis data
 
 As for the plotting data, to adhere to BIDS, the first step is to compute a file of ERP data per participant. These separate files are read in later in a loop. Contrary to the plotting data above, here we compute one average EEG amplitude value per trial for the whole N400 time window (300-500 ms), rather than extract EEG amplitude at every time point. This is a common way of analysing the N400, but there are other methods.
 
@@ -619,45 +624,22 @@ write_csv(df_N400, paste0(sub_path, "_n400data.csv"))
 
 ```
 
-These files can then be loaded iteratively to create the group analysis dataframe:
 
-```{r analysis_compile}
-#| eval: FALSE
+# Statistical analysis
 
-# subjects <- c(33)
-# 
-# data_n400 <- data.frame()
-# 
-# for(s in subjects){
-#   
-#   datafile <- paste0(data_path, s, "/", s, "_n400data.csv")
-#   
-#   dat <- read_csv(datafile)
-#   
-#   data_n400 <- bind_rows(data_n400, dat)
-#   
-# }
-
-```
-
-An analysis can then be carried out using your preferred method. Here we use a linear mixed effects model from `lme4`.
+An analysis can be carried out using your preferred method. Here we use a linear mixed effects model from `lme4`:
 
 ```{r analysis}
 #| eval: FALSE
 
 m1 <- lmer(mean_amplitude ~ condition +
-             (condition | .recording) + 
              (condition | segment),
-           data = data_n400)
+           data = filter(data_n400, i.description %in% c("s13", "s23", "s33", "s43")))
 
 summary(m1)
 
 ```
 
-# Extension exercises
-
-1.  Try the above on a dataset with less clear eye artifacts: subject 10. How did you decide which component, if any, to remove? How could you automate this?
-
-2.  Try making the preprocessing steps into a fully automated loop.
+Normally we would do the analysis on more than one subject, so to see the above in a semi-automated pre-processing loop, see the tutorial [here](preprocessing_loop.md).
 
 # References

@@ -13,9 +13,8 @@ used to download the raw EEG data from Zenodo.
 
 The `job` package is handy as it allows you to run long code chunks in
 the background while you continue working in the console. `job` is on
-CRAN so can be installed with `install.packages()`. `lme4` is also on
-CRAN and is used in the final stages of the tutorial for plotting and
-analysis.
+CRAN, so it can be installed with `install.packages()`. `lme4` is also
+on CRAN and is used in the final stage of the tutorial for the analysis.
 
 ``` r
 
@@ -28,6 +27,9 @@ library(eeguana)
 library(job)
 library(lme4)
 library(knitr)
+
+# each subject's files go in data/eeg/sub-<number>/
+data_path <- "data/eeg/sub-"
 ```
 
 The data used in the tutorial come from an experiment manipulating
@@ -38,7 +40,8 @@ stimulus quartet.
 
 <div id="tbl-table1">
 
-Table 1
+Table 1: Example stimulus from Stone, Nicenboim et al. (2023). The
+target word is bolded.
 
 <div class="cell-output-display">
 
@@ -48,9 +51,6 @@ Table 1
 | b | strong | low | On Annett’s terrace shone in summer too much sun in order to sit outside. Therefore she bought herself | a.<sub>MASC</sub> large.<sub>MASC</sub> <b>hat</b>.<sub>MASC</sub> and … |
 | c | weak | low | Annett likes it really cozy when she finds some time for herself. Therefore she bought herself | a.<sub>MASC</sub> large.<sub>MASC</sub> <b>umbrella</b>.<sub>MASC</sub> and … |
 | d | weak | low | Annett likes it really cozy when she finds some time for herself. Therefore she bought herself | a.<sub>MASC</sub> large.<sub>MASC</sub> <b>hat</b>.<sub>MASC</sub> and … |
-
-Example stimulus from Stone, Nicenboim et al. (2023). The target word is
-bolded.
 
 </div>
 
@@ -67,28 +67,27 @@ subject’s data is in its own directory. Edit the paths below and make
 directories as per your needs:
 
 ``` r
-
-#| eval: FALSE
-
 rawdata <- c("https://zenodo.org/records/6992085/files/33.eeg?download=1",
              "https://zenodo.org/records/6992085/files/33.vhdr?download=1",
              "https://zenodo.org/records/6992085/files/33.vmrk?download=1")
 
-for(r in rawdata){
-  
-  curl::curl_download(r, paste0("data/eeg/sub-33/", sub("\\?.*$", "", basename(r))))
+sub_dir <- paste0(data_path, 33, "/")
 
+dir.create(sub_dir, recursive = TRUE)
+
+for(r in rawdata){
+  curl::curl_download(r, paste0(sub_dir, sub("\\?.*$", "", basename(r))))
 }
 ```
 
 `eeguana` can read file types from most EEG recording software. Today’s
-data was recorded in BrainVision, so has three files per participant:
-`33.vhdr`,`33.vmrk`, and `33.eeg`. The header file (`33.vhdr`) contains
-the metadata and links to the other two files, the marker file (`.vmrk`)
-contains the triggers and other events in the samples, and the EEG file
-(`.eeg`) contains the signals at every sample for every channel
-recorded. Loading the header file (`.vhdr`) will therefore automatically
-load all files.
+data are stored in the BrainVision format, so there are three files per
+participant: `33.vhdr`, `33.vmrk`, and `33.eeg`. The header file
+(`33.vhdr`) contains the metadata and links to the other two files, the
+marker file (`.vmrk`) contains the triggers and other events in the
+samples, and the EEG file (`.eeg`) contains the signals at every sample
+for every channel recorded. Loading the header file (`.vhdr`) will
+therefore automatically load all files.
 
 For now we will load one subject, but later you can build this into a
 loop to load and preprocess all subjects:
@@ -97,26 +96,40 @@ loop to load and preprocess all subjects:
 
 subjects <- 33
 
-filename <- paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], ".vhdr")
+# start of every file name of this subject: data/eeg/sub-33/33
+sub_path <- paste0(data_path, subjects[1], "/", subjects[1])
+
+filename <- paste0(sub_path, ".vhdr")
 
 dat <- read_vhdr(filename, .recording = subjects[1])
 ```
 
-An `eeguana` data object, called an `eeg_lst`, has three tables. The
-first is the `.signal` table, where the EEG amplitudes for each
-electrodes are stored. There shouldn’t be any need (and it is strongly
-discouraged) to edit the `.signal` table. The `.events` table stores
-triggers and markers from the recording software. It is useful to see,
-but is also not usually edited manually.
+An `eeguana` data object is a type of list, called an `eeg_lst`, and has
+three tables. There shouldn’t be any need (and it is strongly
+discouraged) to edit the tables directly; instead, use the provided
+functions.
 
-Finally, the `.segments` table is where epoched segments are stored.
-Segments will start/end anywhere a boundary is marked in the data,
-either during the recording process (e.g., the recording was paused to
-check some electrodes), or during preprocessing (e.g., you might be
-working with a dataset that has already had breaks or non-relevant
-conditions/blocks removed). Any epoching you do during processing will
-also be reflected in the `.segments` table and any new variables you
-create will be stored here:
+The `.events` table stores triggers and markers from the recording
+software. It can be accessed and manipulated with `events_tbl(dat)`, and
+stores information about the artifacts detected.
+
+The `.segments` table is where epoched segments are stored. Segments
+will start/end anywhere a boundary is marked in the data, either during
+the recording process (e.g., the recording was paused to check some
+electrodes), or during preprocessing (e.g., you might be working with a
+dataset that has already had breaks or non-relevant conditions/blocks
+removed). Any epoching you do during processing will also be reflected
+in the `.segments` table and any new variables you create will be stored
+here. The function `segments_tbl()` displays only this table.
+
+Finally, the `.signal` table is where the EEG amplitudes for each
+electrode are stored. The function `signal_tbl()` displays only this
+table, and `eeg_` functions can be used to manipulate it; these
+functions might have side effects for the `.segments` and `.events`
+tables. The function `channels_tbl()` displays only the channel
+information, which is a component of the `.signal` table.
+
+An overview of the data object can be obtained with `dat`:
 
 ``` r
 
@@ -254,7 +267,7 @@ inspection in the data viewer, which opens a separate browser window:
 eeg_browse(dat)
 ```
 
-<img src="eeg_browse.png" style="height:50.0%" />
+<img src="eeg_browse.png" style="width:40.0%;height:50.0%" />
 
 # Pre-processing
 
@@ -266,28 +279,31 @@ pre-processing before you, so you can remove them from the data.
 Note that `eeguana` uses the style of `dplyr` verbs like `mutate` and
 `summarise` for the EEG data (`eeg_mutate` and `eeg_summarise`). These
 commands always return an entire `eeg_lst` object so that they can be
-piped using `magrittr`’s pipe, `|>`.
+piped using `magrittr`’s pipe, `%>%`, or R’s native pipe, `|>`.
 
 ``` r
 
-dat <- dat |> eeg_events_to_NA(.type == "Bad Interval") # or whatever the intervals are marked as
+# or whatever the intervals are marked as
+dat <- dat |> eeg_events_to_NA(.type == "Bad Interval") 
 ```
 
 ## Downsampling
 
 To increase computational speed, EEG data is commonly downsampled from
-its original recording rate. Alternatively, there may be discrepancies
-in the original recording rate that need to be fixed (e.g., the EEG was
-accidentally recorded using a different experiment’s parameters). This
-step could be skipped, however, if compute is not an issue.
+its original recording rate. Another reason is that there may be
+discrepancies in the original recording rate that need to be fixed
+(e.g., the EEG was accidentally recorded using a different experiment’s
+parameters). This step could be skipped, however, if computation time is
+not an issue. The code below only downsamples recordings made at 1000
+Hz; our data were recorded at 512 Hz, so they stay unchanged.
 
 ``` r
 
-if(summary(dat)$sampling_rate == 1000){
-  
-  dat <- eeg_downsample(dat, q = 2)
-  
-  message("Downsampling to ", summary(dat)$sampling_rate, " Hz")
+if(sampling_rate(dat) == 1000){
+
+  dat <- eeg_downsample(dat, .q = 2)
+
+  message("Downsampling to ", sampling_rate(dat), " Hz")
   
 }
 ```
@@ -325,7 +341,7 @@ here:
 
 ``` r
 
-dat <- dat |> eeg_mutate(M2 = channel_dbl(0))
+dat <- dat |> eeg_mutate(M1 = channel_dbl(0))
 ```
 
 ## Add channel positions
@@ -334,7 +350,7 @@ If channel spatial positions are not contained in the raw data, you can
 add them manually. `layout_32_1020` is already an object in `eeguana`,
 but you could add your own.
 
-Fieldtrip has a [range of standard
+FieldTrip has a [range of standard
 layouts](https://www.fieldtriptoolbox.org/template/layout/) which can be
 exported as a text file and imported into R as a data frame or tibble.
 The data frame can then be added to the channel table as below.
@@ -345,23 +361,20 @@ channels_tbl(dat) <- select(channels_tbl(dat), .channel) |>
   left_join(layout_32_1020)
 ```
 
-## Filtering
+## Signal filtering
 
 For word or sentence processing experiments, a common band pass filter
-is 0.1 to 30 Hz (**Luck2005a?**). We apply it here to all channels
-except the eye channels. We don’t segment yet, because discontinuities
-in the signal create artifacts at the edges of a segment. The default is
-a finite impulse response (FIR) filter, but you can change it to various
+is 0.01 to 30 Hz (Luck 2005). We apply it here to all channels except
+the eye channels. We don’t segment yet, because discontinuities in the
+signal create artifacts at the edges of a segment. The default is a
+finite impulse response (FIR) filter, but you can change it to various
 methods of infinite impulse response (IIR) filtering, including the
 Butterworth filter. `eeguana` also has options for high or low pass-only
-filters (`eeg_filt_low_pass`, `eeg_filt_high_pass`). (Luck 2005) has a
+filters (`eeg_filt_low_pass`, `eeg_filt_high_pass`). Luck (2005) has a
 thorough chapter (Ch. 5) on filtering.
 
 ``` r
-
-#| cache: TRUE
-
-dat_filt <- eeg_filt_band_pass(dat, -EOGH, -EOGV, .freq = c(.01, 30))
+dat_filt <- eeg_filt_band_pass(dat, .freq = c(.01, 30))
 ```
 
 Inspect the data after filtering:
@@ -375,7 +388,8 @@ eeg_browse(dat_filt)
 It is typical to compute a new, average reference for the offline data,
 because the online reference is often only a single electrode, which can
 bias the data depending on its location. Here we use the typical
-reference of the average of the left and right mastoid electrodes:
+reference of the average of the left and right mastoid electrodes
+(excluding the eye electrodes):
 
 ``` r
 
@@ -385,28 +399,25 @@ dat_filt <- dat_filt |>
 
 ## Removing eye artifacts with independent component analysis (ICA)
 
-There are various ways to remove or correct eye-blink and -movement
-artifact from EEG data; here we use ICA (Hyvärinen and Oja 2000). We
-want to apply ICA to as much data as possible, but to “representative”
-data, i.e., to reading of the experimental stimuli rather than reading
-of the instructions or taking a break. For the same reason, we want to
-the ignore artifacts that we are sure do not represent brain activity
-because they have extreme amplitudes.
+There are various ways to remove or correct artifacts caused by eye
+blinks and movements in EEG data; here we use ICA (Hyvärinen and Oja
+2000). We want to apply ICA to as much data as possible, but to
+“representative” data, i.e., to reading of the experimental stimuli
+rather than reading of the instructions or taking a break. For the same
+reason, we want to ignore the artifacts that we are sure do not
+represent brain activity because they have extreme amplitudes.
 
 First we cut the data into segments that reflect whole sentences using
 `eeg_segment()`. We use the experimental sentence beginning `s131` and
-end `s132` triggers, meaning that every else is excluded.
+end `s132` triggers, meaning that everything else is excluded.
 
 Optional: Mark large artifacts with `eeg_artif_minmax()`: the definition
-of a large artifact here is a differences of 200 microvolts between
-peaks in a 200 ms time window. Optional because some people have very
-large amplitude blinks and marking these as artifacts may actually
-impede ICA.
+of a large artifact here is a peak-to-peak difference of more than 200
+microvolts within a 200 ms time window. Optional because some people
+have very large amplitude blinks and marking these as artifacts may
+actually impede ICA.
 
 ``` r
-
-#| cache: TRUE
-
 dat_s <- eeg_segment(dat_filt, 
                         .description == "s131", 
                         .end = .description == "s132") |>
@@ -417,24 +428,30 @@ dat_s <- eeg_segment(dat_filt,
                    .unit = "ms")
 ```
 
-Now we can run ICA, removing the eye and reference electrodes, and
+Now we can run ICA, excluding the eye and reference electrodes, and
 ignoring the artifacts (artifacts are ignored by default). Setting a
 seed means you’ll get the same component IDs each time you run it. If
 the ICA fails, try a different seed.
 
+You might consider saving an intermediate file at this point, especially
+if the datasets are large and ICA takes a long time.
+
 ``` r
-
-#| cache: TRUE
-
 set.seed(123)
 
 dat_ica <- dat_s |>
   eeg_ica(-EOGH, -EOGV, -M1, -M2, .method = adapt_fast_ICA, 
           .ignore = .type == "artifact")
+
+# save the file
+saveRDS(dat_ica, paste0(sub_path, "_ica.rds"))
+
+# if the ICA takes too long, you can load this pre-prepared file:
+# dat_ica <- readRDS(paste0(sub_path, "_ica.rds"))
 ```
 
-We can manually inspect the ICA components with the code below. Steven
-J. Luck’s lab has a [good
+We can manually inspect the ICA components with the code below. The
+Swartz Center for Computational Neuroscience (SCCN) has a [good
 guide](https://labeling.ucsd.edu/tutorial/labels) to manually
 identifying different components.
 
@@ -451,15 +468,15 @@ respectively:
 
 ``` r
 
-head(eeg_ica_summary_tbl(dat_ica))
-##    .recording    EOG   .ICA           cor        var
-##         <num> <char> <char>         <num>      <num>
-## 1:         33   EOGH   ICA3 -0.0305647831 0.41338653
-## 2:         33   EOGV   ICA3  0.0009800926 0.41338653
-## 3:         33   EOGV   ICA4 -0.0107957553 0.05264505
-## 4:         33   EOGH   ICA4  0.0016088465 0.05264505
-## 5:         33   EOGH  ICA13  0.0463245646 0.03958037
-## 6:         33   EOGV  ICA13 -0.0199493848 0.03958037
+head(eeg_ica_summary_tbl(dat_ica) |> arrange(desc(cor)))
+##    .recording    EOG   .ICA        cor         var
+##         <num> <char> <char>      <num>       <num>
+## 1:         33   EOGV   ICA8 0.21663938 0.019160902
+## 2:         33   EOGH  ICA12 0.07822812 0.005969459
+## 3:         33   EOGH   ICA5 0.07120470 0.013858926
+## 4:         33   EOGH   ICA2 0.07029795 0.014940168
+## 5:         33   EOGV   ICA9 0.06974592 0.015745100
+## 6:         33   EOGV  ICA10 0.06963589 0.008069124
 ```
 
 It might be unclear from the above which component, if any, reflects eye
@@ -471,26 +488,21 @@ browser):
 to_remove <- eeg_browse(dat_ica)
 ```
 
-<img src="ica_browse.png" style="height:60.0%" />
+<img src="ica_browse.png" style="width:40.0%;height:60.0%" />
 
-The clearest eye component is ICA3, so remove just that one. You might
-consider saving an intermediate file at this point, especially if the
-datasets are large and ICA takes a long time.
+The clearest eye component is ICA4, so remove just that one.
 
 ``` r
 
 dat_icaed <- dat_ica |>
   # eeg_ica_keep(-to_remove$`1`[1]) |>
-  eeg_ica_keep(-ICA3) |>
+  eeg_ica_keep(-ICA4) |>
   as_eeg_lst()
-
-# save the corrected file
-saveRDS(dat_icaed, paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_ica.rds"))
 
 # log the component(s) removed
 write_csv(
   data.frame(removed_components = "ICA3"), 
-  paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_ica_removed.csv")
+  paste0(sub_path, "_ica_removed.csv")
   )
 ```
 
@@ -510,15 +522,24 @@ eeg_browse(dat_icaed)
 ## Epoching
 
 Before we do the final artifact rejection step, we can cut down the data
-to just the target stimulus; in our case, the target word. Target words
-are indicated by the triggers `sab`-`sab`, where `a` indicates one of
-the four conditions and `b` the word number in the critical region. The
+to the words of the critical region, which includes the target word.
+These words are indicated by the triggers `s10` to `s44`: the first
+digit (1 to 4) indicates one of the four conditions, and the second
+digit (0 to 4) the position of the word in the critical region. The
 `.lim` argument defines the size of the epoch; in our case, 200 ms
-before stimulus onset to 1000 ms after onset. We keep a pre-stimulus
-period because this is later used as a baseline.
+before stimulus onset to 1000 ms after onset. (By default, the unit is
+seconds.) We keep a pre-stimulus period because this is later used as a
+baseline.
 
 We can also use `dplyr`-like verbs to give the epochs more meaningful
 labels.
+
+Each time we segment, `eeg_segment()` copies the type and description of
+the event that starts each segment into the `.segments` table, as the
+columns `type` and `description`. Because we already segmented the data
+once before the ICA, these columns hold the sentence trigger (`s131`),
+and the triggers of this second segmentation are stored as `i.type` and
+`i.description` instead.
 
 ``` r
 
@@ -541,7 +562,10 @@ dat_seg <- dat_icaed |>
 
 Now we clean any remaining artifacts out of the target epochs. You can
 do this via manual inspection in the data viewer, or automatise it using
-the `eeg_artif_minmax` and `eeg_artif_step` functions.
+the `eeg_artif_minmax()` and `eeg_artif_step()` functions. See [the
+artifact detection
+vignette](https://bruno.nicenboim.me/eeguana/articles/artifacts.html)
+for more information on how these functions work.
 
 ``` r
 
@@ -558,14 +582,13 @@ bad <- filter(events_tbl(dat_art), .type == "artifact") |>
 affected_conds <- filter(segments_tbl(dat_art), .id %in% bad) |>
   pull(condition)
 
-# make artifacts NA
+# set every channel of a segment with an artifact to NA
 dat_clean <- dat_art |>
-  eeg_events_to_NA(.type == "artifact", .entire_seg = TRUE, .all_chs = FALSE, .drop_events = TRUE)
+  eeg_events_to_NA(.type == "artifact", .entire_seg = TRUE, .n_chs = 1, .drop_events = TRUE)
 
 # save the rejected segment IDs (good for reproducibility and reporting proportion of data excluded)
 write_csv(data.frame(rejected_segs = bad, cond = affected_conds), 
-          paste0("./data/eeg/sub-", 
-                 subjects[1], "/", subjects[1], "_rejected_segs.csv"))
+          paste0(sub_path, "_rejected_segs.csv"))
 ```
 
 One last check to make sure the file is nice and clean:
@@ -582,7 +605,7 @@ of -200 ms as sometimes the edge value of the epoch is cut off:
 
 ``` r
 
-dat_clean <- eeg_baseline(dat_clean, .lim = -199, .unit = "milliseconds")
+dat_clean <- eeg_baseline(dat_clean, .lim = -199, .unit = "ms")
 ```
 
 ## Save the file
@@ -591,18 +614,21 @@ The fully pre-processed file can now be saved:
 
 ``` r
 
-saveRDS(dat_clean, paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_clean.rds"))
+saveRDS(dat_clean, paste0(sub_path, "_clean.rds"))
 ```
 
 # Computing and visualising the ERP
 
-With some `ggplot` skills, we can create customised plots. `ggplot` is
-overloaded to work on an `eeg_lst` by first downsampling the signal when
-necessary, and converting it to a long-format data frame that is feed
-into `ggplot`. This object can then be customised. Notice that the
-channels, or component names are in a `.key` column and their amplitude
-in `.value` column, and instead of samples there are now `.time` in
+With some `ggplot()` skills, we can create customised plots. `ggplot()`
+is overloaded to work on an `eeg_lst` by first downsampling the signal
+when necessary, and converting it to a long-format data frame that is
+fed into `ggplot()`. This object can then be customised. Notice that the
+channel or component names are in a `.key` column, their amplitude is in
+a `.value` column, and the samples are replaced by a `.time` column in
 seconds.
+
+Underlying this is the data frame that ggplot uses. The code below shows
+the first few rows of the data frame for the first three segments:
 
 ``` r
 
@@ -611,13 +637,13 @@ dat_clean |>
   eeg_filter(.id %in% 1:3) |>
   as.data.frame() |> 
   head()
-##        .time .id .key    .value .recording segment     type description
-## 1 -0.1992188   1  Fp1 0.5928886         33       1 Stimulus        s131
-## 2 -0.1972656   1  Fp1 2.5120526         33       1 Stimulus        s131
-## 3 -0.1953125   1  Fp1 4.0986944         33       1 Stimulus        s131
-## 4 -0.1933594   1  Fp1 5.2512439         33       1 Stimulus        s131
-## 5 -0.1914062   1  Fp1 5.9203137         33       1 Stimulus        s131
-## 6 -0.1894531   1  Fp1 6.1084475         33       1 Stimulus        s131
+##        .time .id .key      .value .recording segment     type description
+## 1 -0.1992188   1  Fp1 -2.41047735         33       1 Stimulus        s131
+## 2 -0.1972656   1  Fp1 -1.91704552         33       1 Stimulus        s131
+## 3 -0.1953125   1  Fp1 -1.26986415         33       1 Stimulus        s131
+## 4 -0.1933594   1  Fp1 -0.58186717         33       1 Stimulus        s131
+## 5 -0.1914062   1  Fp1  0.05339101         33       1 Stimulus        s131
+## 6 -0.1894531   1  Fp1  0.57110567         33       1 Stimulus        s131
 ##     i.type i.description condition
 ## 1 Stimulus           s20         b
 ## 2 Stimulus           s20         b
@@ -625,6 +651,11 @@ dat_clean |>
 ## 4 Stimulus           s20         b
 ## 5 Stimulus           s20         b
 ## 6 Stimulus           s20         b
+```
+
+Here we plot the raw data directly:
+
+``` r
 
 # plot by electrode:
 dat_clean |>
@@ -632,7 +663,7 @@ dat_clean |>
   ggplot(aes(x = .time, y = .value)) +
   geom_line(alpha = .1, aes(group = .id, color = condition)) +
   stat_summary(
-    fun = "mean", geom = "line", alpha = 1, size = 1.5,
+    fun = "mean", geom = "line", alpha = 1, linewidth = 1.5,
     aes(color = condition)
   ) +
   facet_wrap(~.key) +
@@ -651,10 +682,6 @@ relevant channels and whether missing values should be omitted from the
 calculations.
 
 ``` r
-
-#| fig.height: 3
-#| fig.width: 5
-
 dat_clean |>
   eeg_transmute(
     Frontal = chs_mean(across(starts_with("F")), na.rm = TRUE), 
@@ -663,7 +690,7 @@ dat_clean |>
   ggplot(aes(x = .time, y = .value)) +
   geom_line(alpha = .1, aes(group = .id, color = condition)) +
   stat_summary(
-    fun = "mean", geom = "line", alpha = 1, size = 1,
+    fun = "mean", geom = "line", alpha = 1, linewidth = 1,
     aes(color = condition)
   ) +
   scale_x_continuous(breaks = seq(0, 1, .25), labels = seq(0, 1, .25)) +
@@ -677,10 +704,6 @@ We can also calculate the ERPs and then plot them in their layout (and
 we’ll add the same theme that plot uses for `eeg_lst`s):
 
 ``` r
-
-#| fig.height: 7
-#| fig.width: 5
-
 erps <- dat_clean |>
   eeg_group_by(.sample, condition) |>
   eeg_summarize(across_ch(mean, na.rm = TRUE))
@@ -704,11 +727,11 @@ erps_plot |> plot_in_layout()
 
 Another possibility is to create a topographic plot, by first extracting
 segments that include only the N400 window, creating a table with
-interpolated amplitudes and using the `ggplot` `plot_topo()`.
+interpolated amplitudes and using the `plot_topo()`.
 
 ``` r
 dat_clean |>
-  filter(condition %in% c("a","b","c","d")) |>
+  eeg_filter(condition %in% c("a","b","c","d")) |>
   eeg_filter(between(as_time(.sample, .unit = "s"), .3, .5)) |>
   eeg_group_by(condition) |>
   eeg_summarize(across_ch(mean, na.rm = TRUE)) |>
@@ -726,12 +749,12 @@ the data in long data frame format first.
 
 ``` r
 
-dat_clean <- readRDS(paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_clean.rds"))
+dat_clean <- readRDS(paste0(sub_path, "_clean.rds"))
 
 
 df_avg <- dat_clean |>
   # calculate average amplitude over the N400 region
-  transmute(posterior = chs_mean(Cz, CP1, CP2, P3, Pz, P4, na.rm = TRUE)) |>
+  eeg_transmute(posterior = chs_mean(Cz, CP1, CP2, P3, Pz, P4, na.rm = TRUE)) |>
   as_tibble() |>
   # average amplitude across trials
   group_by(.time, .key, i.description, condition) |>
@@ -742,28 +765,28 @@ head(df_avg)
 ## # Groups:   .time, .key, i.description [6]
 ##    .time .key      i.description condition amplitude
 ##    <dbl> <chr>     <chr>         <chr>         <dbl>
-## 1 -0.199 posterior s10           a            -4.32 
-## 2 -0.199 posterior s11           a            -2.24 
-## 3 -0.199 posterior s12           a            -3.55 
-## 4 -0.199 posterior s13           a            -3.15 
-## 5 -0.199 posterior s14           a             0.764
-## 6 -0.199 posterior s20           b            -4.31
+## 1 -0.199 posterior s10           a            -0.415
+## 2 -0.199 posterior s11           a             0.323
+## 3 -0.199 posterior s12           a            -2.48 
+## 4 -0.199 posterior s13           a            -1.94 
+## 5 -0.199 posterior s14           a             0.641
+## 6 -0.199 posterior s20           b            -0.148
 ```
 
-Then we can use the dataframe with `ggplot`:
+Then we can use the dataframe with `ggplot()`:
 
 ``` r
 df_avg |>
   filter(i.description %in% c("s13","s23","s33","s43")) |>
   ggplot(aes(.time, amplitude)) +
-  geom_line(aes(colour = condition), size = 1) +
+  geom_line(aes(colour = condition), linewidth = 1) +
   geom_vline(xintercept = 0, linetype = "dotted") +
   geom_hline(yintercept = 0, linetype = "dotted") +
   # set lower and upper y-axis limits - negative is typically plotted up:
   ylim(11, -20) +
   # add axis labels
   ylab(expression(paste("Amplitude (", mu, "V)"))) +
-  xlab("Time (ms)") +
+  xlab("Time (s)") +
   # some aesthetic things
   theme_light() +
   theme(panel.background = element_blank(),
@@ -783,7 +806,7 @@ BIDS guidelines. These can then be loaded in a loop and a grand average
 computed. Alternatively, to avoid creating an extra file, you could load
 the clean EEG `.rds` files in a loop and create plotting data
 iteratively. Or, load and bind all the `.rds` files together into one
-large `eeg_lst` object using `eeg_bind`. However, either of these
+large `eeg_lst` object using `eeg_bind()`. However, either of these
 options could be computationally heavy depending on the size of your
 files.
 
@@ -796,83 +819,57 @@ grand average.
 ``` r
 
 df_region_avg <- dat_clean |>
-  transmute(posterior = chs_mean(Cz, CP1, CP2, P3, Pz, P4, na.rm = TRUE)) |>
+  eeg_transmute(posterior = chs_mean(Cz, CP1, CP2, P3, Pz, P4, na.rm = TRUE)) |>
   as_tibble() 
 
-write_csv(df_region_avg, paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_plottingdata.csv"))
+write_csv(df_region_avg, paste0(sub_path, "_plottingdata.csv"))
 ```
 
-# Analysis
+# Creating analysis data
 
 As for the plotting data, to adhere to BIDS, the first step is to
 compute a file of ERP data per participant. These separate files are
 read in later in a loop. Contrary to the plotting data above, here we
-compute one average EEG amplitude value per item for the whole N400 time
-window (300-500 ms), rather than extract EEG amplitude at every time
-point. This is a common way of analysing the N400, but there are other
-methods.
+compute one average EEG amplitude value per trial for the whole N400
+time window (300-500 ms), rather than extract EEG amplitude at every
+time point. This is a common way of analysing the N400, but there are
+other methods.
 
 ``` r
 
-cleanfile <- paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_clean.rds")
+cleanfile <- paste0(sub_path, "_clean.rds")
 
 dat_clean <- readRDS(cleanfile)
 
 df_N400 <- dat_clean |>
-  transmute(posterior = chs_mean(Cz, CP1, CP2, P3, Pz, P4, POz, na.rm = TRUE)) |>
+  eeg_transmute(posterior = chs_mean(Cz, CP1, CP2, P3, Pz, P4, POz, na.rm = TRUE)) |>
   as_tibble() |>
   subset(between(.time, .3, .5)) |>
   group_by(.recording, segment, condition, i.description) |>
   summarise(mean_amplitude = mean(.value, na.rm = TRUE)) |>
   arrange(.recording, segment, condition)
 
-write_csv(df_N400, paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_n400data.csv"))
+write_csv(df_N400, paste0(sub_path, "_n400data.csv"))
 ```
 
-These files can then be loaded iteratively to create the group analysis
-dataframe:
+# Statistical analysis
+
+An analysis can be carried out using your preferred method. Here we use
+a linear mixed effects model from `lme4`:
 
 ``` r
-
-#| eval: FALSE
-
-# subjects <- c(33)
-# 
-# data_n400 <- data.frame()
-# 
-# for(s in subjects){
-#   
-#   datafile <- paste0("./data/eeg/sub-", subjects[s], 
-#                      "/", subjects[s], "_data.csv")
-#   
-#   dat <- read_csv(datafile)
-#   
-#   data_n400 <- bind_rows(data_n400, dat)
-#   
-# }
-```
-
-An analysis can then be carried out using your preferred method. Here we
-use a linear mixed effects model from `lme4`.
-
-``` r
-m1 <- lmer(.value ~ condition + 
-             (condition | .recording) + 
+m1 <- lmer(mean_amplitude ~ condition +
              (condition | segment),
-           data = data_n400)
+           data = filter(data_n400, i.description %in% c("s13", "s23", "s33", "s43")))
 
 summary(m1)
 ```
 
-# Extension exercises
+Normally we would do the analysis on more than one subject, so to see
+the above in a semi-automated pre-processing loop, see the tutorial
+[here](preprocessing_loop.md).
 
-1.  Try the above on a dataset with less clear eye artifacts:
-    subject 10. How did you decide which component, if any, to remove?
-    How could you automate this?
-
-2.  Try making the preprocessing steps into a fully automated loop.
-
-#### References
+# References
 
 <div id="refs" class="references csl-bib-body hanging-indent">
 
