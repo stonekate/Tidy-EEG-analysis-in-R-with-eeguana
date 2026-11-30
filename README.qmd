@@ -628,8 +628,8 @@ These files can then be loaded iteratively to create the group analysis datafram
 # 
 # for(s in subjects){
 #   
-#   datafile <- paste0("./data/eeg/sub-", subjects[s], 
-#                      "/", subjects[s], "_data.csv")
+#   datafile <- paste0("./data/eeg/sub-", s,
+#                      "/", s, "_n400data.csv")
 #   
 #   dat <- read_csv(datafile)
 #   
