@@ -85,10 +85,10 @@ rawdata <- c("https://zenodo.org/records/6992085/files/33.eeg?download=1",
              "https://zenodo.org/records/6992085/files/33.vhdr?download=1",
              "https://zenodo.org/records/6992085/files/33.vmrk?download=1")
 
-for(r in rawdata){
-  
-  curl::curl_download(r, paste0("data/eeg/sub-33/", sub("\\?.*$", "", basename(r))))
+dir.create("data/eeg/sub-33/", recursive = TRUE)
 
+for(r in rawdata){
+  curl::curl_download(r, paste0("data/eeg/sub-33/", sub("\\?.*$", "", basename(r))))
 }
 
 ```
@@ -385,9 +385,9 @@ bad <- filter(events_tbl(dat_art), .type == "artifact") |>
 affected_conds <- filter(segments_tbl(dat_art), .id %in% bad) |>
   pull(condition)
 
-# make artifacts NA
+# set every channel of a segment with an artifact to NA
 dat_clean <- dat_art |>
-  eeg_events_to_NA(.type == "artifact", .entire_seg = TRUE, .all_chs = FALSE, .drop_events = TRUE)
+  eeg_events_to_NA(.type == "artifact", .entire_seg = TRUE, .n_chs = 1, .drop_events = TRUE)
 
 # save the rejected segment IDs (good for reproducibility and reporting proportion of data excluded)
 write_csv(data.frame(rejected_segs = bad, cond = affected_conds), 
