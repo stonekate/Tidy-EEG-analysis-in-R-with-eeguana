@@ -49,6 +49,9 @@ library(job)
 library(lme4)
 library(knitr)
 
+# each subject's files go in data/eeg/sub-<number>/
+data_path <- "data/eeg/sub-"
+
 ```
 
 The data used in the tutorial come from an experiment manipulating predictability (high/low cloze) and constraint (strong/weak, as measured with entropy) of a target word [@stoneUnderstandingEffectsConstraint2023]. @tbl-table1 gives an example stimulus quartet.
@@ -84,10 +87,12 @@ rawdata <- c("https://zenodo.org/records/6992085/files/33.eeg?download=1",
              "https://zenodo.org/records/6992085/files/33.vhdr?download=1",
              "https://zenodo.org/records/6992085/files/33.vmrk?download=1")
 
-dir.create("data/eeg/sub-33/", recursive = TRUE)
+sub_dir <- paste0(data_path, 33, "/")
+
+dir.create(sub_dir, recursive = TRUE)
 
 for(r in rawdata){
-  curl::curl_download(r, paste0("data/eeg/sub-33/", sub("\\?.*$", "", basename(r))))
+  curl::curl_download(r, paste0(sub_dir, sub("\\?.*$", "", basename(r))))
 }
 
 ```
@@ -100,7 +105,10 @@ For now we will load one subject, but later you can build this into a loop to lo
 
 subjects <- 33
 
-filename <- paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], ".vhdr")
+# start of every file name of this subject: data/eeg/sub-33/33
+sub_path <- paste0(data_path, subjects[1], "/", subjects[1])
+
+filename <- paste0(sub_path, ".vhdr")
 
 dat <- read_vhdr(filename, .recording = subjects[1])
 
@@ -319,12 +327,12 @@ dat_icaed <- dat_ica |>
   as_eeg_lst()
 
 # save the corrected file
-saveRDS(dat_icaed, paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_ica.rds"))
+saveRDS(dat_icaed, paste0(sub_path, "_ica.rds"))
 
 # log the component(s) removed
 write_csv(
   data.frame(removed_components = "ICA3"), 
-  paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_ica_removed.csv")
+  paste0(sub_path, "_ica_removed.csv")
   )
 
 ```
@@ -343,6 +351,8 @@ eeg_browse(dat_icaed)
 Before we do the final artifact rejection step, we can cut down the data to the words of the critical region, which includes the target word. These words are indicated by the triggers `s10` to `s44`: the first digit (1 to 4) indicates one of the four conditions, and the second digit (0 to 4) the position of the word in the critical region. The `.lim` argument defines the size of the epoch; in our case, 200 ms before stimulus onset to 1000 ms after onset. (By default, the unit is seconds.) We keep a pre-stimulus period because this is later used as a baseline.
 
 We can also use `dplyr`-like verbs to give the epochs more meaningful labels.
+
+Each time we segment, `eeg_segment()` copies the type and description of the event that starts each segment into the `.segments` table, as the columns `type` and `description`. Because we already segmented the data once before the ICA, these columns hold the sentence trigger (`s131`), and the triggers of this second segmentation are stored as `i.type` and `i.description` instead.
 
 ```{r epoch}
 
@@ -387,8 +397,7 @@ dat_clean <- dat_art |>
 
 # save the rejected segment IDs (good for reproducibility and reporting proportion of data excluded)
 write_csv(data.frame(rejected_segs = bad, cond = affected_conds), 
-          paste0("./data/eeg/sub-", 
-                 subjects[1], "/", subjects[1], "_rejected_segs.csv"))
+          paste0(sub_path, "_rejected_segs.csv"))
 
 ```
 
@@ -407,7 +416,7 @@ Finally, we correct the post-stimulus signal using the average of the pre-stimul
 
 ```{r baseline}
 
-dat_clean <- eeg_baseline(dat_clean, .lim = -199, .unit = "milliseconds")
+dat_clean <- eeg_baseline(dat_clean, .lim = -199, .unit = "ms")
 
 ```
 
@@ -417,7 +426,7 @@ The fully pre-processed file can now be saved:
 
 ```{r save_eeg}
 
-saveRDS(dat_clean, paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_clean.rds"))
+saveRDS(dat_clean, paste0(sub_path, "_clean.rds"))
 
 ```
 
@@ -447,7 +456,7 @@ dat_clean |>
   ggplot(aes(x = .time, y = .value)) +
   geom_line(alpha = .1, aes(group = .id, color = condition)) +
   stat_summary(
-    fun = "mean", geom = "line", alpha = 1, size = 1.5,
+    fun = "mean", geom = "line", alpha = 1, linewidth = 1.5,
     aes(color = condition)
   ) +
   facet_wrap(~.key) +
@@ -472,7 +481,7 @@ dat_clean |>
   ggplot(aes(x = .time, y = .value)) +
   geom_line(alpha = .1, aes(group = .id, color = condition)) +
   stat_summary(
-    fun = "mean", geom = "line", alpha = 1, size = 1,
+    fun = "mean", geom = "line", alpha = 1, linewidth = 1,
     aes(color = condition)
   ) +
   scale_x_continuous(breaks = seq(0, 1, .25), labels = seq(0, 1, .25)) +
@@ -514,7 +523,7 @@ Another possibility is to create a topographic plot, by first extracting segment
 #| fig.height: 2
 
 dat_clean |>
-  filter(condition %in% c("a","b","c","d")) |>
+  eeg_filter(condition %in% c("a","b","c","d")) |>
   eeg_filter(between(as_time(.sample, .unit = "s"), .3, .5)) |>
   eeg_group_by(condition) |>
   eeg_summarize(across_ch(mean, na.rm = TRUE)) |>
@@ -530,12 +539,12 @@ For more specialised plots or analyses, it might be necessary to extract the dat
 
 ```{r plot_data_long}
 
-dat_clean <- readRDS(paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_clean.rds"))
+dat_clean <- readRDS(paste0(sub_path, "_clean.rds"))
 
 
 df_avg <- dat_clean |>
   # calculate average amplitude over the N400 region
-  transmute(posterior = chs_mean(Cz, CP1, CP2, P3, Pz, P4, na.rm = TRUE)) |>
+  eeg_transmute(posterior = chs_mean(Cz, CP1, CP2, P3, Pz, P4, na.rm = TRUE)) |>
   as_tibble() |>
   # average amplitude across trials
   group_by(.time, .key, i.description, condition) |>
@@ -554,7 +563,7 @@ Then we can use the dataframe with `ggplot()`:
 df_avg |>
   filter(i.description %in% c("s13","s23","s33","s43")) |>
   ggplot(aes(.time, amplitude)) +
-  geom_line(aes(colour = condition), size = 1) +
+  geom_line(aes(colour = condition), linewidth = 1) +
   geom_vline(xintercept = 0, linetype = "dotted") +
   geom_hline(yintercept = 0, linetype = "dotted") +
   # set lower and upper y-axis limits - negative is typically plotted up:
@@ -584,7 +593,7 @@ df_region_avg <- dat_clean |>
   transmute(posterior = chs_mean(Cz, CP1, CP2, P3, Pz, P4, na.rm = TRUE)) |>
   as_tibble() 
 
-write_csv(df_region_avg, paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_plottingdata.csv"))
+write_csv(df_region_avg, paste0(sub_path, "_plottingdata.csv"))
 
 ```
 
@@ -594,7 +603,7 @@ As for the plotting data, to adhere to BIDS, the first step is to compute a file
 
 ```{r analysis_data}
 
-cleanfile <- paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_clean.rds")
+cleanfile <- paste0(sub_path, "_clean.rds")
 
 dat_clean <- readRDS(cleanfile)
 
@@ -606,7 +615,7 @@ df_N400 <- dat_clean |>
   summarise(mean_amplitude = mean(.value, na.rm = TRUE)) |>
   arrange(.recording, segment, condition)
 
-write_csv(df_N400, paste0("./data/eeg/sub-", subjects[1], "/", subjects[1], "_n400data.csv"))
+write_csv(df_N400, paste0(sub_path, "_n400data.csv"))
 
 ```
 
@@ -621,8 +630,7 @@ These files can then be loaded iteratively to create the group analysis datafram
 # 
 # for(s in subjects){
 #   
-#   datafile <- paste0("./data/eeg/sub-", s,
-#                      "/", s, "_n400data.csv")
+#   datafile <- paste0(data_path, s, "/", s, "_n400data.csv")
 #   
 #   dat <- read_csv(datafile)
 #   
