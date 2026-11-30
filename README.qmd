@@ -162,15 +162,15 @@ dat <- dat |> eeg_events_to_NA(.type == "Bad Interval")
 
 ## Downsampling
 
-To increase computational speed, EEG data is commonly downsampled from its original recording rate. Alternatively, there may be discrepancies in the original recording rate that need to be fixed (e.g., the EEG was accidentally recorded using a different experiment's parameters). This step could be skipped, however, if compute is not an issue.
+To increase computational speed, EEG data is commonly downsampled from its original recording rate. Alternatively, there may be discrepancies in the original recording rate that need to be fixed (e.g., the EEG was accidentally recorded using a different experiment's parameters). This step could be skipped, however, if compute is not an issue. The code below only downsamples recordings made at 1000 Hz; our data were recorded at 512 Hz, so they stay unchanged.
 
 ```{r downsample}
 
-if(summary(dat)$sampling_rate == 1000){
-  
-  dat <- eeg_downsample(dat, q = 2)
-  
-  message("Downsampling to ", summary(dat)$sampling_rate, " Hz")
+if(sampling_rate(dat) == 1000){
+
+  dat <- eeg_downsample(dat, .q = 2)
+
+  message("Downsampling to ", sampling_rate(dat), " Hz")
   
 }
 
