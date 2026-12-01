@@ -501,7 +501,7 @@ to_remove <- eeg_browse(dat_ica)
 
 <img src="ica_browse.png" style="width:60.0%;height:80.0%" />
 
-The clearest eye component is ICA3, which corresponds with the highest
+The clearest eye component is ICA4, which corresponds with the highest
 correlated component in the summary table above, so remove just that
 one.
 
@@ -509,12 +509,12 @@ one.
 
 dat_icaed <- dat_ica |>
   # eeg_ica_keep(-to_remove$`1`[1]) |>
-  eeg_ica_keep(-ICA3) |>
+  eeg_ica_keep(-ICA4) |>
   as_eeg_lst()
 
 # log the component(s) removed
 write_csv(
-  data.frame(removed_components = "ICA3"), 
+  data.frame(removed_components = "ICA4"), 
   paste0(sub_path, "_ica_removed.csv")
   )
 ```
@@ -652,20 +652,20 @@ dat_clean |>
   eeg_filter(.id %in% 1:3) |>
   as.data.frame() |> 
   head()
-##        .time .id .key    .value .recording segment     type description
-## 1 -0.1992188   1  Fp1 -2.706891         33       1 Stimulus        s131
-## 2 -0.1972656   1  Fp1 -2.560657         33       1 Stimulus        s131
-## 3 -0.1953125   1  Fp1 -2.273323         33       1 Stimulus        s131
-## 4 -0.1933594   1  Fp1 -1.929107         33       1 Stimulus        s131
-## 5 -0.1914062   1  Fp1 -1.594554         33       1 Stimulus        s131
-## 6 -0.1894531   1  Fp1 -1.307343         33       1 Stimulus        s131
-##     i.type i.description condition
-## 1 Stimulus           s20         b
-## 2 Stimulus           s20         b
-## 3 Stimulus           s20         b
-## 4 Stimulus           s20         b
-## 5 Stimulus           s20         b
-## 6 Stimulus           s20         b
+##        .time .id .key   .value .recording segment     type description   i.type
+## 1 -0.1992188   1  Fp1 3.179204         33       1 Stimulus        s131 Stimulus
+## 2 -0.1972656   1  Fp1 4.586898         33       1 Stimulus        s131 Stimulus
+## 3 -0.1953125   1  Fp1 5.771751         33       1 Stimulus        s131 Stimulus
+## 4 -0.1933594   1  Fp1 6.647212         33       1 Stimulus        s131 Stimulus
+## 5 -0.1914062   1  Fp1 7.174463         33       1 Stimulus        s131 Stimulus
+## 6 -0.1894531   1  Fp1 7.360104         33       1 Stimulus        s131 Stimulus
+##   i.description condition
+## 1           s20         b
+## 2           s20         b
+## 3           s20         b
+## 4           s20         b
+## 5           s20         b
+## 6           s20         b
 ```
 
 Here we plot the raw data directly:
@@ -782,12 +782,12 @@ head(df_avg)
 ## # Groups:   .time, .key, i.description [6]
 ##    .time .key      i.description condition amplitude
 ##    <dbl> <chr>     <chr>         <chr>         <dbl>
-## 1 -0.199 posterior s10           a             0.300
-## 2 -0.199 posterior s11           a             1.09 
-## 3 -0.199 posterior s12           a            -1.94 
-## 4 -0.199 posterior s13           a            -1.21 
-## 5 -0.199 posterior s14           a             0.436
-## 6 -0.199 posterior s20           b            -0.229
+## 1 -0.199 posterior s10           a             0.134
+## 2 -0.199 posterior s11           a             1.18 
+## 3 -0.199 posterior s12           a            -2.23 
+## 4 -0.199 posterior s13           a            -1.56 
+## 5 -0.199 posterior s14           a             0.211
+## 6 -0.199 posterior s20           b            -0.398
 ```
 
 Then we can use the dataframe with `ggplot()`:

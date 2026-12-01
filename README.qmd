@@ -316,18 +316,18 @@ to_remove <- eeg_browse(dat_ica)
 
 ![](ica_browse.png){width="60%" height="80%"}
 
-The clearest eye component is ICA3, which corresponds with the highest correlated component in the summary table above, so remove just that one.
+The clearest eye component is ICA4, which corresponds with the highest correlated component in the summary table above, so remove just that one.
 
 ```{r remove_ica}
 
 dat_icaed <- dat_ica |>
   # eeg_ica_keep(-to_remove$`1`[1]) |>
-  eeg_ica_keep(-ICA3) |>
+  eeg_ica_keep(-ICA4) |>
   as_eeg_lst()
 
 # log the component(s) removed
 write_csv(
-  data.frame(removed_components = "ICA3"), 
+  data.frame(removed_components = "ICA4"), 
   paste0(sub_path, "_ica_removed.csv")
   )
 

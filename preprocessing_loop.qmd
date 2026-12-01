@@ -181,7 +181,7 @@ for(s in subjects){
 
   comps <- comps_to_remove[[as.character(s)]]
 
-  dat_ica <- readRDS(paste0(sub_path, "_ica_fit.rds"))
+  dat_ica <- readRDS(paste0(sub_path, "_ica.rds"))
 
   if(length(comps) > 0){
     dat_ica <- dat_ica |> eeg_ica_keep(-all_of(comps))
