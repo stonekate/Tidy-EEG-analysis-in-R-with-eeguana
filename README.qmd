@@ -1,6 +1,6 @@
 ---
 title: "Tidy EEG analysis in R with eeguana"
-author: "Kate Stone & Bruno Nicenboim"
+author: "Bruno Nicenboim & Kate Stone"
 format: gfm
 editor: visual
 bibliography: references.bib
@@ -28,9 +28,7 @@ For this tutorial, you need to install `eeguana` via `devtools`. Instructions fo
 
 The `job` package is handy as it allows you to run long code chunks in the background while you continue working in the console. `job` is on CRAN, so it can be installed with `install.packages()`. `lme4` is also on CRAN and is used in the final stage of the tutorial for the analysis.
 
-```{r}
-#| echo: FALSE
-#| eval: FALSE
+```{r, echo=FALSE, eval=FALSE}
 
 # devtools::install_github("bnicenboim/eeguana")
 # devtools::install_github("bnicenboim/eeguana@experimental-fast")
@@ -56,8 +54,7 @@ data_path <- "data/eeg/sub-"
 
 The data used in the tutorial come from an experiment manipulating predictability (high/low cloze) and constraint (strong/weak, as measured with entropy) of a target word [@stoneUnderstandingEffectsConstraint2023]. @tbl-table1 gives an example stimulus quartet.
 
-```{r}
-#| echo: FALSE
+```{r, echo=FALSE}
 #| label: tbl-table1
 #| tbl-cap: "Example stimulus from Stone, Nicenboim et al. (2023). The target word is bolded."
 
@@ -80,8 +77,7 @@ data.frame(
 
 Download subject 33's data from the [Zenodo repository](https://zenodo.org/record/6992085). Why 33? They have nice, clearly identifiable noise artifacts, unlike many EEG participants. The following code saves the raw EEG recordings in [BIDS](https://bids.neuroimaging.io/index.html) format, where each subject's data is in its own directory. Edit the paths below and make directories as per your needs:
 
-```{r download}
-#| eval: FALSE
+```{r download, eval=FALSE}
 
 rawdata <- c("https://zenodo.org/records/6992085/files/33.eeg?download=1",
              "https://zenodo.org/records/6992085/files/33.vhdr?download=1",
@@ -143,14 +139,13 @@ channel_names(dat)
 
 It is always a good idea to look at the data. You can do this via manual inspection in the data viewer, which opens a separate browser window:
 
-```{r browse}
-#| eval: FALSE
+```{r browse, eval=FALSE}
 
 eeg_browse(dat)
 
 ```
 
-![](eeg_browse.png){width="40%" height="50%"}
+![](eeg_browse.png){width="60%" height="70%"}
 
 # Pre-processing
 
@@ -226,8 +221,7 @@ channels_tbl(dat) <- select(channels_tbl(dat), .channel) |>
 
 For word or sentence processing experiments, a common band pass filter is 0.01 to 30 Hz [@luck2005a]. We apply it here to all channels except the eye channels. We don’t segment yet, because discontinuities in the signal create artifacts at the edges of a segment. The default is a finite impulse response (FIR) filter, but you can change it to various methods of infinite impulse response (IIR) filtering, including the Butterworth filter. `eeguana` also has options for high or low pass-only filters (`eeg_filt_low_pass`, `eeg_filt_high_pass`). @luck2005a has a thorough chapter (Ch. 5) on filtering.
 
-```{r filter}
-#| cache: TRUE
+```{r filter, cache=TRUE}
 
 dat_filt <- eeg_filt_band_pass(dat, .freq = c(.01, 30))
 
@@ -235,8 +229,7 @@ dat_filt <- eeg_filt_band_pass(dat, .freq = c(.01, 30))
 
 Inspect the data after filtering:
 
-```{r browse_filter}
-#| eval: FALSE
+```{r browse_filter, eval=FALSE}
 
 eeg_browse(dat_filt)
 
@@ -261,8 +254,7 @@ First we cut the data into segments that reflect whole sentences using `eeg_segm
 
 Optional: Mark large artifacts with `eeg_artif_minmax()`: the definition of a large artifact here is a peak-to-peak difference of more than 200 microvolts within a 200 ms time window. Optional because some people have very large amplitude blinks and marking these as artifacts may actually impede ICA.
 
-```{r ica_prep}
-#| cache: TRUE
+```{r ica_prep, cache=TRUE}
 
 dat_s <- eeg_segment(dat_filt, 
                         .description == "s131", 
@@ -279,14 +271,16 @@ Now we can run ICA, excluding the eye and reference electrodes, and ignoring the
 
 You might consider saving an intermediate file at this point, especially if the datasets are large and ICA takes a long time.
 
-```{r ica}
-#| cache: TRUE
+```{r ica, cache=TRUE}
 
 set.seed(123)
 
 dat_ica <- dat_s |>
   eeg_ica(-EOGH, -EOGV, -M1, -M2, .method = adapt_fast_ICA, 
-          .ignore = .type == "artifact")
+          .ignore = .type == "artifact",
+          # this is to speed up the ICA for this tutorial, 
+          # but don't use it for real analysis:
+          .config = list(maxiter = 50, eps = 1e-3))
 
 # save the file
 saveRDS(dat_ica, paste0(sub_path, "_ica.rds"))
@@ -298,9 +292,7 @@ saveRDS(dat_ica, paste0(sub_path, "_ica.rds"))
 
 We can manually inspect the ICA components with the code below. The Swartz Center for Computational Neuroscience (SCCN) has a [good guide](https://labeling.ucsd.edu/tutorial/labels) to manually identifying different components.
 
-```{r plot_ica}
-#| fig.width: 5
-#| fig.height: 5
+```{r plot_ica, fig.width=5, fig.height=5}
 
 dat_ica |> plot_components()
 
@@ -316,22 +308,21 @@ head(eeg_ica_summary_tbl(dat_ica) |> arrange(desc(cor)))
 
 It might be unclear from the above which component, if any, reflects eye artifact. So we can look more closely at the components that are likely to be related to eye movements using the data viewer (opens in a web browser):
 
-```{r browse_ica}
-#| eval: FALSE
+```{r browse_ica, eval=FALSE}
 
 to_remove <- eeg_browse(dat_ica)
 
 ```
 
-![](ica_browse.png){width="40%" height="60%"}
+![](ica_browse.png){width="60%" height="80%"}
 
-The clearest eye component is ICA4, so remove just that one.
+The clearest eye component is ICA3, which corresponds with the highest correlated component in the summary table above, so remove just that one.
 
 ```{r remove_ica}
 
 dat_icaed <- dat_ica |>
   # eeg_ica_keep(-to_remove$`1`[1]) |>
-  eeg_ica_keep(-ICA4) |>
+  eeg_ica_keep(-ICA3) |>
   as_eeg_lst()
 
 # log the component(s) removed
@@ -344,8 +335,7 @@ write_csv(
 
 Visually inspect the data to see that eye movement correction has adequately cleaned the data. If not, it may be necessary to re-inspect the data and see if another component might also reflect eye movement. It sometimes also happens that none of the components do a good job of correcting eye movement and it is not a good idea to just keep removing components. If eye artifact is not adequately corrected with ICA, you can hope that the next step (artifact rejection) removes the affected segments, or consider excluding the participant.
 
-```{r browse_icaed}
-#| eval: FALSE
+```{r browse_icaed, eval=FALSE}
 
 eeg_browse(dat_icaed)
 
@@ -381,7 +371,7 @@ dat_seg <- dat_icaed |>
 
 Now we clean any remaining artifacts out of the target epochs. You can do this via manual inspection in the data viewer, or automatise it using the `eeg_artif_minmax()` and `eeg_artif_step()` functions. See [the artifact detection vignette](https://bruno.nicenboim.me/eeguana/articles/artifacts.html) for more information on how these functions work.
 
-```{r artifact}
+```{r artifact, cache=TRUE}
 
 # mark artifacts
 dat_art <- dat_seg |>
@@ -408,8 +398,7 @@ write_csv(data.frame(rejected_segs = bad, cond = affected_conds),
 
 One last check to make sure the file is nice and clean:
 
-```{r browse_clean}
-#| eval: FALSE
+```{r browse_clean, eval=FALSE}
 
 eeg_browse(dat_clean)
 
@@ -497,9 +486,7 @@ dat_clean |>
 
 We can also calculate the ERPs and then plot them in their layout (and we’ll add the same theme that plot uses for `eeg_lst`s):
 
-```{r plot_inlayout}
-#| fig.height: 7
-#| fig.width: 5
+```{r plot_inlayout, fig.height=7, fig.width=7}
 
 erps <- dat_clean |>
   eeg_group_by(.sample, condition) |>
@@ -523,9 +510,7 @@ erps_plot |> plot_in_layout()
 
 Another possibility is to create a topographic plot, by first extracting segments that include only the N400 window, creating a table with interpolated amplitudes and using the `plot_topo()`.
 
-```{r plot_topo}
-#| fig.width: 7
-#| fig.height: 2
+```{r plot_topo, fig.width=7, fig.height=2}
 
 dat_clean |>
   eeg_filter(condition %in% c("a","b","c","d")) |>
@@ -561,9 +546,7 @@ head(df_avg)
 
 Then we can use the dataframe with `ggplot()`:
 
-```{r plot_mean}
-#| fig.height: 3
-#| fig.width: 5
+```{r plot_mean, fig.height=3, fig.width=5}
 
 df_avg |>
   filter(i.description %in% c("s13","s23","s33","s43")) |>
@@ -572,7 +555,7 @@ df_avg |>
   geom_vline(xintercept = 0, linetype = "dotted") +
   geom_hline(yintercept = 0, linetype = "dotted") +
   # set lower and upper y-axis limits - negative is typically plotted up:
-  ylim(11, -20) +
+  ylim(11, -11) +
   # add axis labels
   ylab(expression(paste("Amplitude (", mu, "V)"))) +
   xlab("Time (s)") +
@@ -624,13 +607,11 @@ write_csv(df_N400, paste0(sub_path, "_n400data.csv"))
 
 ```
 
-
 # Statistical analysis
 
 An analysis can be carried out using your preferred method. Here we use a linear mixed effects model from `lme4`:
 
-```{r analysis}
-#| eval: FALSE
+```{r analysis, eval=FALSE}
 
 m1 <- lmer(mean_amplitude ~ condition +
              (condition | segment),

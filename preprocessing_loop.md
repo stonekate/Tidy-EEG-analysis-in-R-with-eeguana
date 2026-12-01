@@ -1,5 +1,5 @@
 # Pre-processing several subjects in a loop
-Kate Stone & Bruno Nicenboim
+Bruno Nicenboim & Kate Stone
 
 # Getting started
 
@@ -12,18 +12,19 @@ We can’t do everything in a single loop, because we choose the ICA
 components to remove by looking at them. We therefore split the work
 into four stages:
 
-1.  A loop downloads the raw data of each subject.
-2.  A loop pre-processes the data of each subject, runs ICA, and saves
-    the result.
-3.  We inspect the saved ICA of each subject and select the components
-    to remove in the data viewer.
-4.  A loop removes those components, epochs and cleans the data, and
-    binds all the subjects together into one `eeg_lst`.
+1.  A loop that downloads the raw data of each subject.
+2.  A loop that pre-processes the data of each subject, runs ICA, and
+    saves the result.
+3.  A step to inspect the saved ICA of each subject and select the
+    components to remove in the data viewer.
+4.  A loop that removes those components, epochs and cleans the data,
+    and binds all the subjects together into one `eeg_lst`.
 
 At the end, we fit a linear mixed effects model to the data of all the
 subjects.
 
 ``` r
+
 library(dplyr)
 library(readr)
 library(tidyr)
@@ -53,6 +54,7 @@ already there, so we can run it again after adding subjects, or after a
 download fails.
 
 ``` r
+
 for(s in subjects){
 
   sub_dir <- paste0(data_path, s, "/")
@@ -75,20 +77,21 @@ for(s in subjects){
 # From the raw data to ICA
 
 ICA is the slowest step, so we save its output for each subject in a
-file called `_ica_fit.rds`. If the file already exists, the loop skips
-that subject. We can then stop the loop and restart it later, or add new
+file called `_ica.rds`. If the file already exists, the loop skips that
+subject. We can then stop the loop and restart it later, or add new
 subjects, without repeating the work that is already done.
 
 At the end of each iteration, we remove the large objects so that the
 memory doesn’t fill up with the data of the previous subjects.
 
 ``` r
+
 for(s in subjects){
 
   # start of every file name of this subject: data/eeg/sub-33/33
   sub_path <- paste0(data_path, s, "/", s)
 
-  icafile <- paste0(sub_path, "_ica_fit.rds")
+  icafile <- paste0(sub_path, "_ica.rds")
 
   # skip the subjects that already have an ICA file
   if(file.exists(icafile)) next
@@ -147,13 +150,14 @@ and we save the list so that we don’t have to repeat the inspection in a
 new R session.
 
 ``` r
+
 comps_to_remove <- list()
 
 for(s in subjects){
 
   sub_path <- paste0(data_path, s, "/", s)
 
-  dat_ica <- readRDS(paste0(sub_path, "_ica_fit.rds"))
+  dat_ica <- readRDS(paste0(sub_path, "_ica.rds"))
 
   comps_to_remove[[as.character(s)]] <- eeg_browse(dat_ica)[[1]]
 }
@@ -245,7 +249,13 @@ for(s in subjects){
 channel information differs between subjects, e.g., if one subject was
 recorded with a different layout.
 
+*Note*: If you have a lot of subjects, binding them all together may
+result in an object that is too large to manage in R. In that case, you
+might consider extracting the necessary data from individual subjects
+and combining it in a dataframe.
+
 ``` r
+
 dat_all <- eeg_bind(dat_list)
 
 saveRDS(dat_all, "data/eeg/all_clean.rds")
@@ -259,6 +269,7 @@ in the main tutorial. For example, we can compute the grand average ERPs
 by condition:
 
 ``` r
+
 erps <- dat_all |>
   eeg_group_by(.sample, condition) |>
   eeg_summarize(across_ch(mean, na.rm = TRUE))
@@ -273,6 +284,7 @@ subjects, we get the group analysis dataframe in one step, and the
 `.recording` column identifies the subject:
 
 ``` r
+
 data_n400 <- dat_all |>
   eeg_transmute(posterior = chs_mean(Cz, CP1, CP2, P3, Pz, P4, POz, na.rm = TRUE)) |>
   as_tibble() |>
@@ -290,6 +302,7 @@ only be estimated with many subjects, so the model below needs more than
 the two subjects of our example.
 
 ``` r
+
 m1 <- lmer(mean_amplitude ~ condition +
              (condition | .recording) 
              #+ 
@@ -329,6 +342,7 @@ conditions. We keep the columns that identify a stimulus and the columns
 with its text:
 
 ``` r
+
 stimuli <- read_tsv("experimental_stimuli.tsv") |>
   select(item, condition = cond_label, context:continuation)
 
@@ -362,6 +376,7 @@ stimuli have no continuation, and `values_drop_na = TRUE` removes those
 empty rows.
 
 ``` r
+
 stimuli_long <- stimuli |>
   pivot_longer(context:continuation,
                names_to = "region",
@@ -393,6 +408,7 @@ split the text at the spaces, which gives us one row per word. These are
 the words of the first stimulus:
 
 ``` r
+
 words <- stimuli_long |>
   mutate(word = str_replace_all(word, "_", " "),
          word = str_squish(word)) |>
@@ -444,6 +460,7 @@ critical region. We number their positions from 0 to 4, as in the second
 digit of the triggers.
 
 ``` r
+
 library(pangoling)
 
 regions <- c("pre_critical", "determiner", "adj", "noun", "post_noun")
@@ -469,6 +486,7 @@ with one Python installation, so `causal_words_pred()` fails if
 From here on, we only need the file that the chunk saved:
 
 ``` r
+
 lp_critical <- read_csv("stimuli_lp.csv")
 ```
 
@@ -478,6 +496,7 @@ the rows of the first item in the conditions a and b, which differ in
 the noun:
 
 ``` r
+
 lp_critical |>
   filter(item == 1, condition %in% c("a", "b"))
 ## # A tibble: 10 × 6
@@ -509,6 +528,7 @@ which are in the same Zenodo repository as the EEG data, with one file
 per subject:
 
 ``` r
+
 logs_zip <- "data/eeg/opensesame_logs.zip"
 
 if(!file.exists(logs_zip)){

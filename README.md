@@ -1,5 +1,5 @@
 # Tidy EEG analysis in R with eeguana
-Kate Stone & Bruno Nicenboim
+Bruno Nicenboim & Kate Stone
 
 <!-- README.md is rendered from README.qmd. Edit README.qmd and render to update README.md -->
 
@@ -67,6 +67,7 @@ subject’s data is in its own directory. Edit the paths below and make
 directories as per your needs:
 
 ``` r
+
 rawdata <- c("https://zenodo.org/records/6992085/files/33.eeg?download=1",
              "https://zenodo.org/records/6992085/files/33.vhdr?download=1",
              "https://zenodo.org/records/6992085/files/33.vmrk?download=1")
@@ -264,10 +265,11 @@ It is always a good idea to look at the data. You can do this via manual
 inspection in the data viewer, which opens a separate browser window:
 
 ``` r
+
 eeg_browse(dat)
 ```
 
-<img src="eeg_browse.png" style="width:40.0%;height:50.0%" />
+<img src="eeg_browse.png" style="width:60.0%;height:70.0%" />
 
 # Pre-processing
 
@@ -374,12 +376,14 @@ filters (`eeg_filt_low_pass`, `eeg_filt_high_pass`). Luck (2005) has a
 thorough chapter (Ch. 5) on filtering.
 
 ``` r
+
 dat_filt <- eeg_filt_band_pass(dat, .freq = c(.01, 30))
 ```
 
 Inspect the data after filtering:
 
 ``` r
+
 eeg_browse(dat_filt)
 ```
 
@@ -418,6 +422,7 @@ have very large amplitude blinks and marking these as artifacts may
 actually impede ICA.
 
 ``` r
+
 dat_s <- eeg_segment(dat_filt, 
                         .description == "s131", 
                         .end = .description == "s132") |>
@@ -437,11 +442,15 @@ You might consider saving an intermediate file at this point, especially
 if the datasets are large and ICA takes a long time.
 
 ``` r
+
 set.seed(123)
 
 dat_ica <- dat_s |>
   eeg_ica(-EOGH, -EOGV, -M1, -M2, .method = adapt_fast_ICA, 
-          .ignore = .type == "artifact")
+          .ignore = .type == "artifact",
+          # this is to speed up the ICA for this tutorial, 
+          # but don't use it for real analysis:
+          .config = list(maxiter = 50, eps = 1e-3))
 
 # save the file
 saveRDS(dat_ica, paste0(sub_path, "_ica.rds"))
@@ -456,6 +465,7 @@ guide](https://labeling.ucsd.edu/tutorial/labels) to manually
 identifying different components.
 
 ``` r
+
 dat_ica |> plot_components()
 ```
 
@@ -469,14 +479,14 @@ respectively:
 ``` r
 
 head(eeg_ica_summary_tbl(dat_ica) |> arrange(desc(cor)))
-##    .recording    EOG   .ICA        cor         var
-##         <num> <char> <char>      <num>       <num>
-## 1:         33   EOGV   ICA8 0.21663938 0.019160902
-## 2:         33   EOGH  ICA12 0.07822812 0.005969459
-## 3:         33   EOGH   ICA5 0.07120470 0.013858926
-## 4:         33   EOGH   ICA2 0.07029795 0.014940168
-## 5:         33   EOGV   ICA9 0.06974592 0.015745100
-## 6:         33   EOGV  ICA10 0.06963589 0.008069124
+##    .recording    EOG   .ICA       cor          var
+##         <num> <char> <char>     <num>        <num>
+## 1:         33   EOGV   ICA4 0.8011520 9.172472e-04
+## 2:         33   EOGH   ICA6 0.4564662 2.669079e-03
+## 3:         33   EOGV   ICA9 0.3019482 4.173098e-04
+## 4:         33   EOGV  ICA21 0.2555611 8.431818e-05
+## 5:         33   EOGV  ICA28 0.1771737 3.775499e-03
+## 6:         33   EOGV  ICA18 0.1632097 1.753928e-04
 ```
 
 It might be unclear from the above which component, if any, reflects eye
@@ -485,18 +495,21 @@ to be related to eye movements using the data viewer (opens in a web
 browser):
 
 ``` r
+
 to_remove <- eeg_browse(dat_ica)
 ```
 
-<img src="ica_browse.png" style="width:40.0%;height:60.0%" />
+<img src="ica_browse.png" style="width:60.0%;height:80.0%" />
 
-The clearest eye component is ICA4, so remove just that one.
+The clearest eye component is ICA3, which corresponds with the highest
+correlated component in the summary table above, so remove just that
+one.
 
 ``` r
 
 dat_icaed <- dat_ica |>
   # eeg_ica_keep(-to_remove$`1`[1]) |>
-  eeg_ica_keep(-ICA4) |>
+  eeg_ica_keep(-ICA3) |>
   as_eeg_lst()
 
 # log the component(s) removed
@@ -516,6 +529,7 @@ can hope that the next step (artifact rejection) removes the affected
 segments, or consider excluding the participant.
 
 ``` r
+
 eeg_browse(dat_icaed)
 ```
 
@@ -594,6 +608,7 @@ write_csv(data.frame(rejected_segs = bad, cond = affected_conds),
 One last check to make sure the file is nice and clean:
 
 ``` r
+
 eeg_browse(dat_clean)
 ```
 
@@ -637,13 +652,13 @@ dat_clean |>
   eeg_filter(.id %in% 1:3) |>
   as.data.frame() |> 
   head()
-##        .time .id .key      .value .recording segment     type description
-## 1 -0.1992188   1  Fp1 -2.41047735         33       1 Stimulus        s131
-## 2 -0.1972656   1  Fp1 -1.91704552         33       1 Stimulus        s131
-## 3 -0.1953125   1  Fp1 -1.26986415         33       1 Stimulus        s131
-## 4 -0.1933594   1  Fp1 -0.58186717         33       1 Stimulus        s131
-## 5 -0.1914062   1  Fp1  0.05339101         33       1 Stimulus        s131
-## 6 -0.1894531   1  Fp1  0.57110567         33       1 Stimulus        s131
+##        .time .id .key    .value .recording segment     type description
+## 1 -0.1992188   1  Fp1 -2.706891         33       1 Stimulus        s131
+## 2 -0.1972656   1  Fp1 -2.560657         33       1 Stimulus        s131
+## 3 -0.1953125   1  Fp1 -2.273323         33       1 Stimulus        s131
+## 4 -0.1933594   1  Fp1 -1.929107         33       1 Stimulus        s131
+## 5 -0.1914062   1  Fp1 -1.594554         33       1 Stimulus        s131
+## 6 -0.1894531   1  Fp1 -1.307343         33       1 Stimulus        s131
 ##     i.type i.description condition
 ## 1 Stimulus           s20         b
 ## 2 Stimulus           s20         b
@@ -704,6 +719,7 @@ We can also calculate the ERPs and then plot them in their layout (and
 we’ll add the same theme that plot uses for `eeg_lst`s):
 
 ``` r
+
 erps <- dat_clean |>
   eeg_group_by(.sample, condition) |>
   eeg_summarize(across_ch(mean, na.rm = TRUE))
@@ -730,6 +746,7 @@ segments that include only the N400 window, creating a table with
 interpolated amplitudes and using the `plot_topo()`.
 
 ``` r
+
 dat_clean |>
   eeg_filter(condition %in% c("a","b","c","d")) |>
   eeg_filter(between(as_time(.sample, .unit = "s"), .3, .5)) |>
@@ -765,17 +782,18 @@ head(df_avg)
 ## # Groups:   .time, .key, i.description [6]
 ##    .time .key      i.description condition amplitude
 ##    <dbl> <chr>     <chr>         <chr>         <dbl>
-## 1 -0.199 posterior s10           a            -0.415
-## 2 -0.199 posterior s11           a             0.323
-## 3 -0.199 posterior s12           a            -2.48 
-## 4 -0.199 posterior s13           a            -1.94 
-## 5 -0.199 posterior s14           a             0.641
-## 6 -0.199 posterior s20           b            -0.148
+## 1 -0.199 posterior s10           a             0.300
+## 2 -0.199 posterior s11           a             1.09 
+## 3 -0.199 posterior s12           a            -1.94 
+## 4 -0.199 posterior s13           a            -1.21 
+## 5 -0.199 posterior s14           a             0.436
+## 6 -0.199 posterior s20           b            -0.229
 ```
 
 Then we can use the dataframe with `ggplot()`:
 
 ``` r
+
 df_avg |>
   filter(i.description %in% c("s13","s23","s33","s43")) |>
   ggplot(aes(.time, amplitude)) +
@@ -783,7 +801,7 @@ df_avg |>
   geom_vline(xintercept = 0, linetype = "dotted") +
   geom_hline(yintercept = 0, linetype = "dotted") +
   # set lower and upper y-axis limits - negative is typically plotted up:
-  ylim(11, -20) +
+  ylim(11, -11) +
   # add axis labels
   ylab(expression(paste("Amplitude (", mu, "V)"))) +
   xlab("Time (s)") +
@@ -858,6 +876,7 @@ An analysis can be carried out using your preferred method. Here we use
 a linear mixed effects model from `lme4`:
 
 ``` r
+
 m1 <- lmer(mean_amplitude ~ condition +
              (condition | segment),
            data = filter(data_n400, i.description %in% c("s13", "s23", "s33", "s43")))
